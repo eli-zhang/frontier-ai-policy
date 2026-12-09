@@ -1,0 +1,74 @@
+{
+ "rows": [
+  {
+   "law_id": "ca_sb53",
+   "law": "California SB 53",
+   "agency_short": "Cal OES",
+   "enforcer_short": "California Attorney General",
+   "can_halt": "No",
+   "first_public": "2027-01-01",
+   "receiver": "Cal OES receives incident reports and risk summaries. The Attorney General enforces.",
+   "can_do": "Review reports. Share them with the Legislature, the Governor, the federal government or other state agencies. Publish a yearly anonymized summary. The Attorney General can sue for a civil penalty when a developer fails to report, fails to publish a required document, makes a false statement, or does not follow its own framework.",
+   "limits": "The state has little power to ask follow-up questions, investigate, or order a fix or a shutdown. It relies on voluntary cooperation, court orders and general emergency powers. The penalty section names large frontier developers only.",
+   "public_output": "Yearly anonymized Cal OES report, starting January 1, 2027. Yearly Attorney General report on whistleblower disclosures. Yearly Department of Technology review of the definitions.",
+   "sort": 1,
+   "source_name": "GovOps, AI Safety in 2026 and Beyond",
+   "source_url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf"
+  },
+  {
+   "law_id": "ny_raise",
+   "law": "New York RAISE Act",
+   "agency_short": "DFS oversight office",
+   "enforcer_short": "New York Attorney General",
+   "can_halt": "No",
+   "first_public": "2028-01-01",
+   "receiver": "An office inside the Department of Financial Services receives filings. The Attorney General enforces.",
+   "can_do": "Receive reports, write rules, keep a registry of large frontier developers and charge them for its costs. Share reports with other government bodies, including the Attorney General. Fine $1,000 a day for not filing a disclosure statement. The Attorney General can sue for civil penalties.",
+   "limits": "The office cannot request, audit or inspect anything beyond the required filings. No independent audit is required. The penalty section names large frontier developers only.",
+   "public_output": "Public list of registered developers. Yearly anonymized report with recommendations, starting January 1, 2028.",
+   "sort": 2,
+   "source_name": "New York Senate, S.8828 bill text",
+   "source_url": "https://www.nysenate.gov/legislation/bills/2025/S8828"
+  },
+  {
+   "law_id": "il_sb315",
+   "law": "Illinois SB 315",
+   "agency_short": "IEMA-OHS and Attorney General",
+   "enforcer_short": "Illinois Attorney General",
+   "can_halt": "No",
+   "first_public": "2029-01-01",
+   "receiver": "IEMA-OHS receives incident reports, risk summaries, audit reports and disclosure statements. The Attorney General also receives incident and audit reports, and enforces.",
+   "can_do": "Receive reports and independent audit results. Keep a public registry. Fine $1,000 a day for disclosure-statement violations. The Attorney General can sue for civil penalties. With the Attorney General, the Agency can accept a federal regime as a substitute only if it includes third-party audits.",
+   "limits": "We found no power to order a fix or a shutdown. Published frameworks and audits do not start until January 1, 2028.",
+   "public_output": "Public list of filers. Public audit summaries. Yearly anonymized report with recommended updates, starting January 1, 2029.",
+   "sort": 3,
+   "source_name": "Illinois General Assembly, Public Act 104-0538",
+   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538"
+  },
+  {
+   "law_id": "eu_aia",
+   "law": "EU AI Act",
+   "agency_short": "EU AI Office",
+   "enforcer_short": "European Commission",
+   "can_halt": "Yes",
+   "first_public": "",
+   "receiver": "The EU AI Office, part of the European Commission.",
+   "can_do": "Request documents and information. Run its own evaluations of a model, including through its interface or source code. Require the provider to take measures. Restrict, withdraw or recall a model from the EU market. Fine the provider.",
+   "limits": "The detailed day counts sit in a voluntary Code of Practice. Models used only inside a company are generally outside the rules.",
+   "public_output": "No routine public incident report.",
+   "sort": 4,
+   "source_name": "EUR-Lex, Regulation (EU) 2024/1689 (AI Act)",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Compiled",
+   "value": "2026-12-07"
+  },
+  {
+   "label": "How",
+   "value": "Compiled by Claude from each law’s text and the two California reports."
+  }
+ ]
+}

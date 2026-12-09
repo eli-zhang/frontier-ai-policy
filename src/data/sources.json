@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "id": "src01",
+   "kind": "Law",
+   "title": "SB 53, Transparency in Frontier Artificial Intelligence Act (Chapter 138, Statutes of 2025)",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+   "used_for": "California definitions, incident deadlines, report contents, confidentiality, penalties and whistleblower rules"
+  },
+  {
+   "id": "src02",
+   "kind": "Law",
+   "title": "S.8828, RAISE Act chapter amendment (Chapter 96 of 2026)",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/bills/2025/S8828",
+   "used_for": "New York definitions, 72-hour deadline, DFS office, registration and penalties"
+  },
+  {
+   "id": "src03",
+   "kind": "Law",
+   "title": "Public Act 104-0538 (SB 315), Artificial Intelligence Safety Measures Act",
+   "publisher": "Illinois General Assembly",
+   "url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538",
+   "used_for": "Illinois duties, dates, recipients, audits and penalties"
+  },
+  {
+   "id": "src04",
+   "kind": "Law",
+   "title": "Regulation (EU) 2024/1689, the AI Act",
+   "publisher": "EUR-Lex (Publications Office of the EU)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+   "used_for": "EU duties for general-purpose AI models with systemic risk, serious incident reporting and AI Office powers"
+  },
+  {
+   "id": "src05",
+   "kind": "Law",
+   "title": "Public Act 26-15 (SB 5)",
+   "publisher": "Connecticut General Assembly",
+   "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+   "used_for": "Connecticut frontier whistleblower sections and dates"
+  },
+  {
+   "id": "src06",
+   "kind": "Law",
+   "title": "SB 813, independent verification organizations",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB813",
+   "used_for": "California verifier framework"
+  },
+  {
+   "id": "src07",
+   "kind": "Law",
+   "title": "AB 1405, AI auditor registry",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1405",
+   "used_for": "California auditor registry dates"
+  },
+  {
+   "id": "src08",
+   "kind": "Law",
+   "title": "HB 797, independent verification organizations study",
+   "publisher": "Virginia Legislative Information System",
+   "url": "https://lis.virginia.gov/bill-details/20261/HB797",
+   "used_for": "Virginia study law"
+  },
+  {
+   "id": "src09",
+   "kind": "Bill",
+   "title": "S.3228 text and H.5576 bill history",
+   "publisher": "Massachusetts Legislature",
+   "url": "https://malegislature.gov/Bills/194/S3228.pdf",
+   "used_for": "Massachusetts incident reporting text and status"
+  },
+  {
+   "id": "src10",
+   "kind": "Bill",
+   "title": "H.R. 9477, AI Incident Reporting Act",
+   "publisher": "GovInfo (U.S. Government Publishing Office)",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm",
+   "used_for": "Proposed federal 7-day incident reporting"
+  },
+  {
+   "id": "src11",
+   "kind": "Bill",
+   "title": "H.R. 9925, FRONTIER Act",
+   "publisher": "Congress.gov",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/9925",
+   "used_for": "Proposed federal frontier AI oversight"
+  },
+  {
+   "id": "src12",
+   "kind": "Bill",
+   "title": "S. 5576, Artificial Intelligence Risk Management and Security Act of 2026",
+   "publisher": "Congress.gov",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5576",
+   "used_for": "Proposed federal AI safety board"
+  },
+  {
+   "id": "src13",
+   "kind": "Bill",
+   "title": "A.5275 text",
+   "publisher": "New Jersey Legislature",
+   "url": "https://pub.njleg.gov/Bills/2026/A5500/5275_I1.HTM",
+   "used_for": "New Jersey pending bill"
+  },
+  {
+   "id": "src14",
+   "kind": "Executive action",
+   "title": "Executive Order 14365, Ensuring a National Policy Framework for AI",
+   "publisher": "Federal Register",
+   "url": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
+   "used_for": "Federal challenges to state AI laws"
+  },
+  {
+   "id": "src15",
+   "kind": "Executive action",
+   "title": "Executive Order 14409, Promoting Advanced AI Innovation and Security",
+   "publisher": "Federal Register",
+   "url": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security",
+   "used_for": "Voluntary pre-release access for the federal government"
+  },
+  {
+   "id": "src16",
+   "kind": "Executive action",
+   "title": "Executive Order N-9-26",
+   "publisher": "Office of the Governor of California",
+   "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+   "used_for": "Earlier verifier deadlines and the request for stronger incident reporting"
+  },
+  {
+   "id": "src17",
+   "kind": "Executive action",
+   "title": "White House Accord on Super Intelligence",
+   "publisher": "American Presidency Project (text of the Accord)",
+   "url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence",
+   "used_for": "Voluntary federal commitments"
+  },
+  {
+   "id": "src18",
+   "kind": "Official guidance",
+   "title": "General-Purpose AI Code of Practice",
+   "publisher": "European Commission",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+   "used_for": "EU serious incident day counts and report contents"
+  },
+  {
+   "id": "src19",
+   "kind": "Official guidance",
+   "title": "Key Practices for Incident Readiness and Response",
+   "publisher": "NIST, with NSA and CISA",
+   "url": "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training",
+   "used_for": "Voluntary federal incident-response practices"
+  },
+  {
+   "id": "src20",
+   "kind": "Official guidance",
+   "title": "Transparency in Frontier AI Act reporting page",
+   "publisher": "Cal OES",
+   "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/",
+   "used_for": "The California reporting portal and what can be filed"
+  },
+  {
+   "id": "src21",
+   "kind": "Government report",
+   "title": "TFAIA Annual Report 2027",
+   "publisher": "California Department of Technology",
+   "url": "https://www.cdt.ca.gov/wp-content/uploads/2026/11/CDT-TFAIA-Annual-Report-2027.pdf",
+   "used_for": "How the California law works in practice; 2026 incidents; the lack of a federal statute"
+  },
+  {
+   "id": "src22",
+   "kind": "Government report",
+   "title": "AI Safety in 2026 and Beyond",
+   "publisher": "California Government Operations Agency",
+   "url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf",
+   "used_for": "Gaps in reporting today and the recommended changes"
+  },
+  {
+   "id": "src23",
+   "kind": "Announcement",
+   "title": "Governor Newsom signs SB 53",
+   "publisher": "Office of the Governor of California",
+   "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53/",
+   "used_for": "SB 53 signing date"
+  },
+  {
+   "id": "src24",
+   "kind": "Announcement",
+   "title": "Governor Hochul signs the RAISE Act",
+   "publisher": "Office of the Governor of New York",
+   "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+   "used_for": "RAISE Act signing date"
+  },
+  {
+   "id": "src25",
+   "kind": "Announcement",
+   "title": "Governor Newsom signs SB 813 and AB 1405",
+   "publisher": "Office of the Governor of California",
+   "url": "https://www.gov.ca.gov/2026/09/09/governor-newsom-signs-first-in-the-nation-ai-safeguards-to-protect-californians-calls-on-the-federal-government-to-do-its-part/",
+   "used_for": "SB 813 and AB 1405 signing date"
+  },
+  {
+   "id": "src26",
+   "kind": "Announcement",
+   "title": "Senate passes economic development bill",
+   "publisher": "Massachusetts Senate",
+   "url": "https://malegislature.gov/PressRoom/Detail?pressReleaseId=1453",
+   "used_for": "Massachusetts Senate vote"
+  },
+  {
+   "id": "src27",
+   "kind": "News",
+   "title": "Massachusetts Legislature lame duck: unfinished legislation",
+   "publisher": "The Boston Globe",
+   "url": "https://www.bostonglobe.com/2026/11/13/metro/massachusetts-legislature-lame-duck-unfinished-legislation/",
+   "used_for": "The January 5, 2027 end of the Massachusetts session"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Compiled",
+   "value": "2026-12-07"
+  },
+  {
+   "label": "How",
+   "value": "List of the documents read for this dashboard."
+  }
+ ]
+}

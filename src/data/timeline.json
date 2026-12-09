@@ -1,0 +1,334 @@
+{
+ "rows": [
+  {
+   "id": "t01",
+   "date": "2025-08-02",
+   "lane": "EU",
+   "law_id": "eu_aia",
+   "event": "EU duties for general-purpose AI models begin, including serious incident reporting",
+   "status": "enacted",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+   "kind": "effect"
+  },
+  {
+   "id": "t02",
+   "date": "2025-09-29",
+   "lane": "California",
+   "law_id": "ca_sb53",
+   "event": "California SB 53 signed",
+   "status": "enacted",
+   "source_url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53/",
+   "kind": "signed"
+  },
+  {
+   "id": "t03",
+   "date": "2025-12-11",
+   "lane": "Federal",
+   "law_id": "us_eo14365",
+   "event": "Executive Order 14365 directs challenges to state AI laws",
+   "status": "enacted",
+   "source_url": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
+   "kind": "signed"
+  },
+  {
+   "id": "t04",
+   "date": "2025-12-19",
+   "lane": "New York",
+   "law_id": "ny_raise",
+   "event": "New York RAISE Act signed",
+   "status": "enacted",
+   "source_url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+   "kind": "signed"
+  },
+  {
+   "id": "t05",
+   "date": "2026-01-01",
+   "lane": "California",
+   "law_id": "ca_sb53",
+   "event": "California SB 53 takes effect: 15-day incident reporting to Cal OES begins",
+   "status": "enacted",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+   "kind": "effect"
+  },
+  {
+   "id": "t06",
+   "date": "2026-03-27",
+   "lane": "New York",
+   "law_id": "ny_raise",
+   "event": "RAISE Act rewritten to match California’s definitions",
+   "status": "enacted",
+   "source_url": "https://www.nysenate.gov/legislation/bills/2025/S8828",
+   "kind": "signed"
+  },
+  {
+   "id": "t07",
+   "date": "2026-05-27",
+   "lane": "Other states",
+   "law_id": "ct_sb5",
+   "event": "Connecticut SB 5 signed",
+   "status": "enacted",
+   "source_url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2026&bill_num=SB-5",
+   "kind": "signed"
+  },
+  {
+   "id": "t08",
+   "date": "2026-06-02",
+   "lane": "Federal",
+   "law_id": "us_eo14409",
+   "event": "Executive Order 14409: voluntary pre-release access for the government",
+   "status": "enacted",
+   "source_url": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security",
+   "kind": "signed"
+  },
+  {
+   "id": "t09",
+   "date": "2026-06-25",
+   "lane": "Federal",
+   "law_id": "us_hr9477",
+   "event": "AI Incident Reporting Act introduced in the House",
+   "status": "pending",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm",
+   "kind": "other"
+  },
+  {
+   "id": "t10",
+   "date": "2026-07-06",
+   "lane": "Illinois",
+   "law_id": "il_sb315",
+   "event": "Illinois SB 315 signed",
+   "status": "enacted",
+   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538",
+   "kind": "signed"
+  },
+  {
+   "id": "t11",
+   "date": "2026-07-23",
+   "lane": "Federal",
+   "law_id": "us_frontier",
+   "event": "FRONTIER Act introduced in the House",
+   "status": "pending",
+   "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/9925",
+   "kind": "other"
+  },
+  {
+   "id": "t12",
+   "date": "2026-07-24",
+   "lane": "Other states",
+   "law_id": "ma_s3228",
+   "event": "Massachusetts Senate passes frontier AI provisions",
+   "status": "pending",
+   "source_url": "https://malegislature.gov/PressRoom/Detail?pressReleaseId=1453",
+   "kind": "other"
+  },
+  {
+   "id": "t13",
+   "date": "2026-08-02",
+   "lane": "EU",
+   "law_id": "eu_aia",
+   "event": "EU Commission enforcement and fines begin",
+   "status": "enacted",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+   "kind": "effect"
+  },
+  {
+   "id": "t14",
+   "date": "2026-09-09",
+   "lane": "California",
+   "law_id": "ca_sb813",
+   "event": "California SB 813 and AB 1405 signed",
+   "status": "enacted",
+   "source_url": "https://www.gov.ca.gov/2026/09/09/governor-newsom-signs-first-in-the-nation-ai-safeguards-to-protect-californians-calls-on-the-federal-government-to-do-its-part/",
+   "kind": "signed"
+  },
+  {
+   "id": "t15",
+   "date": "2026-09-18",
+   "lane": "California",
+   "law_id": "ca_sb813",
+   "event": "Executive Order N-9-26 moves up verifier deadlines and asks for stronger incident reporting",
+   "status": "enacted",
+   "source_url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+   "kind": "signed"
+  },
+  {
+   "id": "t16",
+   "date": "2026-09-29",
+   "lane": "Federal",
+   "law_id": "us_accord",
+   "event": "White House Accord on Super Intelligence signed (voluntary)",
+   "status": "enacted",
+   "source_url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence",
+   "kind": "signed"
+  },
+  {
+   "id": "t17",
+   "date": "2026-10-01",
+   "lane": "Other states",
+   "law_id": "ct_sb5",
+   "event": "Connecticut frontier whistleblower protections take effect",
+   "status": "enacted",
+   "source_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+   "kind": "effect"
+  },
+  {
+   "id": "t18",
+   "date": "2026-11-16",
+   "lane": "California",
+   "law_id": "ca_govops",
+   "event": "California report recommends 48-hour reporting and covering loss of control without injury",
+   "status": "pending",
+   "source_url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf",
+   "kind": "other"
+  },
+  {
+   "id": "t19",
+   "date": "2027-01-01",
+   "lane": "New York",
+   "law_id": "ny_raise",
+   "event": "New York RAISE Act takes effect: 72-hour incident reporting to DFS begins",
+   "status": "enacted",
+   "source_url": "https://www.nysenate.gov/legislation/bills/2025/S8828",
+   "kind": "effect"
+  },
+  {
+   "id": "t20",
+   "date": "2027-01-01",
+   "lane": "Illinois",
+   "law_id": "il_sb315",
+   "event": "Illinois SB 315 takes effect: 72-hour incident reporting and disclosure statements begin",
+   "status": "enacted",
+   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538",
+   "kind": "effect"
+  },
+  {
+   "id": "t21",
+   "date": "2027-01-01",
+   "lane": "California",
+   "law_id": "ca_sb53",
+   "event": "Yearly Cal OES incident summaries and Attorney General whistleblower reports begin",
+   "status": "enacted",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+   "kind": "effect"
+  },
+  {
+   "id": "t22",
+   "date": "2027-01-01",
+   "lane": "California",
+   "law_id": "ca_sb813",
+   "event": "California SB 813 and AB 1405 take effect",
+   "status": "enacted",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB813",
+   "kind": "effect"
+  },
+  {
+   "id": "t23",
+   "date": "2027-01-01",
+   "lane": "Other states",
+   "law_id": "ct_sb5",
+   "event": "Connecticut: large frontier developers need an anonymous internal reporting process",
+   "status": "enacted",
+   "source_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+   "kind": "effect"
+  },
+  {
+   "id": "t24",
+   "date": "2027-01-05",
+   "lane": "Other states",
+   "law_id": "ma_s3228",
+   "event": "Massachusetts session ends; the frontier AI provisions die unless passed",
+   "status": "pending",
+   "source_url": "https://www.bostonglobe.com/2026/11/13/metro/massachusetts-legislature-lame-duck-unfinished-legislation/",
+   "kind": "other"
+  },
+  {
+   "id": "t25",
+   "date": "2027-05-01",
+   "lane": "California",
+   "law_id": "ca_sb813",
+   "event": "California must publish criteria for independent verification organizations",
+   "status": "enacted",
+   "source_url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+   "kind": "other"
+  },
+  {
+   "id": "t26",
+   "date": "2027-07-01",
+   "lane": "Other states",
+   "law_id": "ma_s3228",
+   "event": "Massachusetts provisions would take effect, if enacted",
+   "status": "pending",
+   "source_url": "https://malegislature.gov/Bills/194/S3228.pdf",
+   "kind": "effect"
+  },
+  {
+   "id": "t27",
+   "date": "2027-08-02",
+   "lane": "EU",
+   "law_id": "eu_aia",
+   "event": "EU deadline for models that were already on the market before August 2025",
+   "status": "enacted",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+   "kind": "other"
+  },
+  {
+   "id": "t28",
+   "date": "2027-12-01",
+   "lane": "California",
+   "law_id": "ca_sb813",
+   "event": "California AI auditor registry due",
+   "status": "enacted",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1405",
+   "kind": "other"
+  },
+  {
+   "id": "t29",
+   "date": "2028-01-01",
+   "lane": "Illinois",
+   "law_id": "il_sb315",
+   "event": "Illinois: published frameworks and yearly independent audits begin",
+   "status": "enacted",
+   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538",
+   "kind": "effect"
+  },
+  {
+   "id": "t30",
+   "date": "2028-01-01",
+   "lane": "New York",
+   "law_id": "ny_raise",
+   "event": "Yearly DFS incident reports begin",
+   "status": "enacted",
+   "source_url": "https://www.nysenate.gov/legislation/bills/2025/S8828",
+   "kind": "effect"
+  },
+  {
+   "id": "t31",
+   "date": "2029-01-01",
+   "lane": "Illinois",
+   "law_id": "il_sb315",
+   "event": "Yearly Illinois agency reports begin",
+   "status": "enacted",
+   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538",
+   "kind": "effect"
+  },
+  {
+   "id": "t32",
+   "date": "2029-01-01",
+   "lane": "California",
+   "law_id": "ca_sb813",
+   "event": "California: only registered auditors may sell covered AI audits",
+   "status": "enacted",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1405",
+   "kind": "effect"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Compiled",
+   "value": "2026-12-07"
+  },
+  {
+   "label": "How",
+   "value": "Dates read from the sources linked in each row."
+  }
+ ]
+}
