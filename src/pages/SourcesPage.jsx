@@ -14,7 +14,7 @@ export default function SourcesPage() {
       <section className="fr-section">
         <h2 className="fr-h2">Notes on method</h2>
         <ul className="fr-list fr-method">
-          <li>Research snapshot as of December 7, 2026. Information was aggregated using artificial intelligence and may contain inaccuracies.</li>
+          <li>Research snapshot as of December 10, 2026. Information was aggregated using artificial intelligence and may contain inaccuracies.</li>
           <li>California’s statute site and Congress.gov block automated reading, so those pages were checked against the state reports, the Governor’s announcements and other official copies.</li>
         </ul>
       </section>

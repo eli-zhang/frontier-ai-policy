@@ -10,7 +10,7 @@ export function Pillar({ icon, title, children }) {
   const I = Icon[icon];
   return (
     <div className="fr-pillar">
-      <div className="fr-pillar-head"><span className="fr-icon"><I /></span><h4>{title}</h4></div>
+      <div className="fr-pillar-head"><h4>{title}</h4></div>
       <div className="fr-pillar-body">{children}</div>
     </div>
   );

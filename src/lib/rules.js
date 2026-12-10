@@ -58,8 +58,9 @@
         ? 'Even if this passes, it would not be active on that date. It would start around ' + longDate(law.starts) + '.'
         : 'This law is not active on that date. It starts ' + longDate(law.starts) + '.'], notes: pending ? [law.status_note] : [] });
     }
-    if (i.compute !== 'gt26') {
-      var rs = ['The model was trained with 10^26 operations or fewer, so it is not a “frontier model” here. Incidents on smaller models do not have to be reported.'];
+    var low25 = law.compute_exp === 25;
+    if (low25 ? i.compute === 'lt25' : i.compute !== 'gt26') {
+      var rs = ['The model was trained with 10^' + (low25 ? 25 : 26) + ' operations or fewer, so it is not a “frontier model” here. Incidents on smaller models do not have to be reported.'];
       if (law.id === 'ca_sb53') rs.push('California encourages, but does not require, reports about smaller models.');
       return out('out', { reasons: rs });
     }
@@ -136,22 +137,60 @@
     return out('wouldmaybe', { reasons: ['Tick at least one box under “What happened”.'], notes: [law.status_note] });
   }
 
+  // California AB 1 (ASSURE Act), as introduced December 7, 2026.
+  function evalCaAb1(law, i) {
+    var notes = [law.status_note];
+    var start = parseDate(law.starts), when = parseDate(i.date);
+    if (start !== null && when !== null && when < start) {
+      return out('wouldearly', { reasons: ['Even if this passes, its reporting duties would not apply on that date. They would start around ' + longDate(law.starts) + '.'], notes: notes });
+    }
+    var base = { deadline: law.deadline, dshort: law.deadline_short, recipient: law.recipient, notes: notes };
+    var sure = [], maybe = [];
+    if (i.loc) sure.push('Loss of control would count even with no injury.');
+    if (i.weights) sure.push('Unauthorized access to, change of or transfer of unreleased model weights would count, with no injury needed.');
+    if (i.cyber) sure.push('Impairing a computer system the developer does not own would count.');
+    if (i.deception) sure.push('Weakening safeguards by concealing actions or deceiving people would count, with no injury needed.');
+    if (hurt(i)) sure.push('Death or serious physical injury to even one person would count.');
+    if (i.property === 'over1b') sure.push('Property damage at this scale would count (the bill’s dollar line is still blank, but well below this).');
+    if (i.nearmiss) sure.push('A near miss would count: an event that was substantially likely to become a critical safety incident without timely intervention.');
+    if (i.cbrn && !sure.length) maybe.push('Weapons help is a “dangerous capability”. It is an incident if it led to harm or nearly did; otherwise it may not be.');
+    if (i.property === 'under1b' && !sure.length) maybe.push('Property damage counts above an amount the introduced text leaves blank.');
+    var small = i.compute === 'lt25';
+    if (small) {
+      if (!sure.length && !maybe.length) return out('wouldnot', { reasons: ['Tick at least one box under “What happened”.'], notes: notes });
+      var o1 = out('wouldmaybe', base);
+      o1.reasons = ['Below 10^25 operations, the model would be covered only if it has dangerous capabilities.'].concat(sure, maybe);
+      return o1;
+    }
+    if (sure.length) {
+      var o = out('would', base);
+      o.reasons = sure.concat(maybe);
+      if (i.imminent && law.imminent) o.also.push(law.imminent);
+      o.also.push('Tell any third party materially affected by the incident within 48 hours.');
+      o.also.push('Publish the report on the developer’s website within 30 days, with redactions allowed.');
+      return o;
+    }
+    if (maybe.length) { var m = out('wouldmaybe', base); m.reasons = maybe; return m; }
+    return out('wouldnot', { reasons: ['Tick at least one box under “What happened”.'], notes: notes });
+  }
+
   function evaluate(law, i) {
     if (law.family === 'tfaia') return evalTfaia(law, i);
     if (law.family === 'eu') return evalEu(law, i);
     if (law.family === 'ca_proposal') return evalCaProposal(law, i);
+    if (law.family === 'ca_ab1') return evalCaAb1(law, i);
     if (law.family === 'hr9477') return evalHr9477(law, i);
     return out('info', { deadline: law.deadline, recipient: law.recipient, reasons: [law.trigger], notes: [law.status_note] });
   }
 
   var LABELS = {
     yes: 'Report required', maybe: 'Depends', no: 'No report required', out: 'Not covered', early: 'Not active yet',
-    would: 'Would be required', wouldnot: 'Would not be required', wouldmaybe: 'Would depend on details', wouldlikely: 'Likely required, if enacted',
-    wouldearly: 'Would not apply yet', voluntary: 'Voluntary', info: 'Pending'
+    would: 'Would be required', wouldnot: 'Would not be required', wouldmaybe: 'Would depend on details', wouldlikely: 'Likely required',
+    wouldearly: 'Would not apply yet', voluntary: 'Voluntary', info: 'Proposed'
   };
   var SHORT = {
     yes: 'Yes', maybe: 'Depends', no: 'No', out: 'Not covered', early: 'Not active',
-    would: 'Would be', wouldnot: 'Would not', wouldmaybe: 'Depends', wouldlikely: 'Likely', wouldearly: 'Not yet', voluntary: 'Voluntary', info: 'Pending'
+    would: 'Would be', wouldnot: 'Would not', wouldmaybe: 'Depends', wouldlikely: 'Likely', wouldearly: 'Not yet', voluntary: 'Voluntary', info: 'Proposed'
   };
 
   function lawState(law, now) {

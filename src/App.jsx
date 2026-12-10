@@ -20,7 +20,7 @@ const START = {
 export default function App() {
   const { page, sub } = useRoute();
   const [asof, setAsof] = useState(todayIso);
-  const [showPending, setShowPending] = useState(true);
+  const [showPending, setShowPending] = useState(false);
   const [inp, setInp] = useState(START);
   const shared = { asof, showPending, sub };
   const body = {
@@ -35,10 +35,12 @@ export default function App() {
     <>
       <ScrollToTop page={page} />
       <NavBar page={page} />
+      {page !== 'sources' && page !== 'filings' && (
+        <div className="ctl-band"><div className="ctl-band-in">
+          <ControlBar asof={asof} setAsof={setAsof} showPending={showPending} setShowPending={setShowPending} noDate={page === 'agencies'} />
+        </div></div>
+      )}
       <main className="site">
-        {page !== 'sources' && page !== 'filings' && page !== 'agencies' && (
-          <ControlBar asof={asof} setAsof={setAsof} showPending={showPending} setShowPending={setShowPending} />
-        )}
         <div className="fr">{body}</div>
       </main>
       <Footer />

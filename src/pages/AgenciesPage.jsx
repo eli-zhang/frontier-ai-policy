@@ -3,10 +3,10 @@ import { shortDate, bySort, ExtLink } from '../lib/util.jsx';
 import { Pillar } from '../components/Bits.jsx';
 import { replaceRoute, slugOf } from '../router.jsx';
 
-const Halt = ({ v, long }) => <span className={'fr-badge ' + (v === 'Yes' ? 'fr-b-live' : 'fr-b-no')}>{long ? (v === 'Yes' ? 'Can order changes' : 'Cannot order a fix') : v}</span>;
+const Halt = ({ v, long, pending }) => <span className={'fr-verdict ' + (v === 'Yes' ? 'fr-v-yes' : v === 'No' ? 'fr-v-no' : 'fr-v-no fr-v-wait')}>{long ? (v === 'Yes' ? (pending ? 'Could order changes' : 'Can order changes') : v === 'No' ? (pending ? 'Could not order a fix' : 'Cannot order a fix') : 'Not confirmed') : v}</span>;
 
-export default function AgenciesPage({ sub }) {
-  const rows = DATA.powers.slice().sort(bySort);
+export default function AgenciesPage({ sub, showPending }) {
+  const rows = DATA.powers.filter((r) => showPending || r.grp !== 'pending').slice().sort(bySort);
   const sel = rows.find((r) => slugOf(r.law_id) === sub) || rows[0];
   const pick = (r) => replaceRoute('agencies-' + slugOf(r.law_id));
   return (
@@ -18,15 +18,15 @@ export default function AgenciesPage({ sub }) {
           <tbody>{rows.map((r) => (
             <tr key={r.law_id} className={sel.law_id === r.law_id ? 'is-on' : undefined} tabIndex={0} aria-selected={sel.law_id === r.law_id}
               onClick={() => pick(r)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); } }}>
-              <td><span className="fr-ledger-name">{r.law}</span><span className="fr-ledger-sub">Enforced by {r.enforcer_short}</span></td>
+              <td><span className="fr-ledger-name">{r.law}</span><span className="fr-ledger-sub">{(r.grp === 'pending' ? 'Proposed · ' : '') + (r.enforcer_short && r.enforcer_short !== 'Not confirmed' && r.enforcer_short !== 'Not specified' ? (r.grp === 'pending' ? 'enforced by ' : 'Enforced by ') + r.enforcer_short : 'enforcer not confirmed')}</span></td>
               <td>{r.agency_short}</td>
               <td><Halt v={r.can_halt} /></td>
-              <td className="fr-mono fr-nowrap">{r.first_public ? shortDate(r.first_public) : 'None'}</td>
+              <td className="fr-mono fr-nowrap">{r.first_public ? shortDate(r.first_public) : r.grp === 'pending' ? '—' : 'None'}</td>
             </tr>))}</tbody>
         </table></div>
         <aside className="fr-card fr-inspector" aria-label="Selected law">
           <header className="fr-insp-head">
-            <div className="fr-insp-top"><span className="fr-eyebrow">{('Reports go to ' + sel.agency_short).toUpperCase()}</span><Halt v={sel.can_halt} long /></div>
+            <div className="fr-insp-top"><span className="fr-eyebrow">{((sel.grp === 'pending' ? 'Proposed · ' : '') + 'Reports go to ' + sel.agency_short).toUpperCase()}</span><Halt v={sel.can_halt} long pending={sel.grp === 'pending'} /></div>
             <h3 className="fr-insp-title">{sel.law}</h3>
           </header>
           <Pillar icon="send" title="Who receives reports"><p className="fr-pillar-text">{sel.receiver}</p></Pillar>

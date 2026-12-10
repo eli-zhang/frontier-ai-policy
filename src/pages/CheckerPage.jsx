@@ -63,7 +63,7 @@ function PlacePicker({ where, onChange }) {
   const summary = all ? 'Everywhere' : chosen.length ? chosen.map(([, l]) => l).join(', ') : 'No places selected';
   return (
     <div className="fr-field">
-      <span className="fr-field-label" id="place-label">The model is developed, deployed or operated in</span>
+      <span className="fr-field-label" id="place-label">Developed, deployed or operated in</span>
       <div className={'fr-dd' + (open ? ' is-open' : '')}>
         <button type="button" className="fr-dd-btn" aria-expanded={open} aria-controls="place-panel" aria-labelledby="place-label place-summary" onClick={() => setOpen(!open)}>
           <span id="place-summary" className="fr-dd-summary">{summary}</span>
@@ -90,6 +90,7 @@ function PlacePicker({ where, onChange }) {
 function tone(code) {
   if (code === 'yes' || code === 'would') return 'fr-v-yes';
   if (['maybe', 'wouldmaybe', 'wouldlikely', 'voluntary'].includes(code)) return 'fr-v-maybe';
+  if (code === 'early' || code === 'wouldearly') return 'fr-v-no fr-v-wait';
   return 'fr-v-no';
 }
 
@@ -103,7 +104,7 @@ function ResultCard({ law, r, open, toggle }) {
         <span className={'fr-verdict ' + tone(r.code)}>{LABELS[r.code] || r.code}</span>
       </button>
       {open && <div className="fr-res-body" id={bodyId}>
-      {r.reasons.length > 0 && <ul className="fr-why">{r.reasons.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul>}
+      {r.reasons.length > 0 && <div className="fr-why">{r.reasons.map((t, i) => <p key={i}><Rich text={t} /></p>)}</div>}
       {(r.deadline || r.recipient || r.also.length > 0) && (
         <dl className="fr-dl">
           {r.deadline && <><dt>Deadline</dt><dd>{r.deadline}</dd></>}
@@ -126,15 +127,19 @@ function Groups({ items, pending, openIds, toggle }) {
     ['is-muted', pending ? 'Would not require a report' : 'No report required', items.filter((x) => weight(x.r.code) === 'is-muted')]
   ].filter((s) => s[2].length);
   return sets.map(([cls, title, list]) => (
-    <div key={cls} className={'fr-group ' + cls}>
-      <p className="fr-group-h"><span className="fr-group-dot" aria-hidden="true" />{title} <span className="fr-mono">({list.length})</span></p>
+    <div key={cls} className={'fr-group ' + cls} aria-label={title} role="group">
       {list.map((x) => <ResultCard key={x.law.id} {...x} open={openIds.has(x.law.id)} toggle={() => toggle(x.law.id)} />)}
     </div>
   ));
 }
 
-function Check({ id, label, inp, set }) {
-  return <label className="fr-opt"><input type="checkbox" checked={!!inp[id]} onChange={(e) => set({ [id]: e.target.checked })} /> {label}</label>;
+function Check({ id, label, tip, inp, set }) {
+  return (
+    <label className="fr-opt">
+      <input type="checkbox" checked={!!inp[id]} aria-describedby={tip ? 'tip-' + id : undefined} onChange={(e) => set({ [id]: e.target.checked })} />
+      <span className="fr-opt-text"><span>{label}</span>{tip && <span role="tooltip" id={'tip-' + id} className="fr-tip-box">{tip}</span>}</span>
+    </label>
+  );
 }
 
 export default function Checker({ asof, showPending, inp, setInp }) {
@@ -143,7 +148,11 @@ export default function Checker({ asof, showPending, inp, setInp }) {
   const toggle = (id) => setOpenIds((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const set = (patch) => setInp({ ...inp, ...patch });
   const full = { ...inp, compute: bucket(inp.exp), date: asof };
-  const now = reportingLaws().map((l) => ({ law: l, r: evaluate(l, full) }));
+  // Laws already active on the chosen date come first; the rest keep their usual order.
+  const isActive = (l) => !!l.starts && l.starts <= full.date;
+  const now = reportingLaws()
+    .slice().sort((a, b) => (isActive(b) ? 1 : 0) - (isActive(a) ? 1 : 0))
+    .map((l) => ({ law: l, r: evaluate(l, full) }));
   const later = checkedPending().map((l) => ({ law: l, r: evaluate(l, full) }));
   const visibleIds = now.concat(showPending ? later : []).map((x) => x.law.id);
   const allOpen = visibleIds.every((id) => openIds.has(id));
@@ -155,30 +164,32 @@ export default function Checker({ asof, showPending, inp, setInp }) {
           <ComputeSlider value={inp.exp} onChange={(v) => set({ exp: v })} />
           <PlacePicker where={inp.where} onChange={(w) => set({ where: w })} />
           <fieldset className="fr-field">
-            <legend>What happened (tick all that apply)</legend>
-            <Check id="loc" inp={inp} set={set} label="Loss of control: the model acted outside its developer’s control, for example it left its test environment or resisted shutdown" />
-            <Check id="weights" inp={inp} set={set} label="Model weights were accessed, changed or taken without permission, including by the model itself" />
-            <Check id="deception" inp={inp} set={set} label="The model used deception to get around its developer’s controls or monitoring" />
-            <Check id="cyber" inp={inp} set={set} label="The model carried out a cyberattack or serious crime without meaningful human oversight" />
-            <Check id="cbrn" inp={inp} set={set} label="The model gave expert-level help with a chemical, biological, radiological or nuclear weapon" />
-            <Check id="nearmiss" inp={inp} set={set} label="Near miss: a safeguard failed, but the problem was caught before any harm" />
+            <legend>What happened (select all that apply)</legend>
+            <Check id="loc" inp={inp} set={set} label="Loss of control" tip="The model acted outside its developer’s control, for example it left its test environment or resisted shutdown." />
+            <Check id="weights" inp={inp} set={set} label="Model weights stolen or changed" tip="Model weights were accessed, changed or taken without permission, including by the model itself." />
+            <Check id="deception" inp={inp} set={set} label="Deceived its developer" tip="The model used deception to get around its developer’s controls or monitoring." />
+            <Check id="cyber" inp={inp} set={set} label="Cyberattack or serious crime" tip="The model carried out a cyberattack or a serious crime, such as theft or extortion, without meaningful human oversight." />
+            <Check id="cbrn" inp={inp} set={set} label="Weapons help" tip="The model gave expert-level help with a chemical, biological, radiological or nuclear weapon." />
+            <Check id="nearmiss" inp={inp} set={set} label="Near miss" tip="A safeguard failed, but the problem was caught before anyone was harmed." />
           </fieldset>
+          <div className="fr-row2">
           <div className="fr-field">
-            <label htmlFor="f-people">People harmed as a result</label>
+            <label htmlFor="f-people">People harmed</label>
             <select className="dash-select" id="f-people" value={inp.people} onChange={(e) => set({ people: e.target.value })}>
               <option value="none">No one</option>
               <option value="injury">Bodily injury, no deaths</option>
               <option value="death">At least one death</option>
-              <option value="mass">More than 50 people killed or seriously injured</option>
+              <option value="mass">Over 50 killed or seriously injured</option>
             </select>
           </div>
           <div className="fr-field">
-            <label htmlFor="f-property">Property damage or loss</label>
+            <label htmlFor="f-property">Property damage</label>
             <select className="dash-select" id="f-property" value={inp.property} onChange={(e) => set({ property: e.target.value })}>
               <option value="none">None or trivial</option>
               <option value="under1b">Some, up to $1 billion</option>
               <option value="over1b">More than $1 billion</option>
             </select>
+          </div>
           </div>
           <div className="fr-field">
             <label htmlFor="f-large">Developer’s revenue last year, with affiliates</label>
@@ -187,14 +198,21 @@ export default function Checker({ asof, showPending, inp, setInp }) {
               <option value="no">$500 million or less</option>
             </select>
           </div>
+          <details className="fr-more">
+            <summary>
+              <span className="fr-more-caret" aria-hidden="true" />
+              Other facts
+              {(() => { const n = ['catrisk', 'intest', 'imminent', 'infra', 'internal'].filter((k) => inp[k]).length; return n ? <span className="fr-more-count">{n} selected</span> : null; })()}
+            </summary>
           <fieldset className="fr-field">
-            <legend>Other facts</legend>
+            <legend className="fr-sr">Other facts</legend>
             <Check id="catrisk" inp={inp} set={set} label="The event shows a materially increased catastrophic risk (the developer’s judgment)" />
             <Check id="intest" inp={inp} set={set} label="It happened inside a test designed to draw out this behavior" />
             <Check id="imminent" inp={inp} set={set} label="There is still an imminent risk of death or serious physical injury" />
             <Check id="infra" inp={inp} set={set} label="Critical infrastructure was seriously and irreversibly disrupted" />
             <Check id="internal" inp={inp} set={set} label="The model was only used inside the company and never released" />
           </fieldset>
+          </details>
         </form>
         <div className="fr-cards" aria-live="polite">
           {!shown ? (
@@ -205,7 +223,6 @@ export default function Checker({ asof, showPending, inp, setInp }) {
                   {now.concat(showPending ? later : []).map(({ law }) => (
                     <li key={law.id}>
                       <span className="fr-reveal-name">{law.short}</span>
-                      <span className="fr-reveal-dl">{law.deadline_short ? 'Report within ' + law.deadline_short : ''}</span>
                       <LawBadge law={law} asof={asof} />
                     </li>
                   ))}
@@ -223,7 +240,7 @@ export default function Checker({ asof, showPending, inp, setInp }) {
               <Groups items={now} openIds={openIds} toggle={toggle} />
               {showPending && (
                 <div className="fr-cards fr-later">
-                  <h3 className="fr-h3">If pending bills and proposals became law</h3>
+                  <h3 className="fr-h3">If proposed bills became law</h3>
                   <Groups items={later} pending openIds={openIds} toggle={toggle} />
                 </div>
               )}

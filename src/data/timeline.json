@@ -171,16 +171,6 @@
    "kind": "effect"
   },
   {
-   "id": "t18",
-   "date": "2026-11-16",
-   "lane": "California",
-   "law_id": "ca_govops",
-   "event": "California report recommends 48-hour reporting and covering loss of control without injury",
-   "status": "pending",
-   "source_url": "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf",
-   "kind": "other"
-  },
-  {
    "id": "t19",
    "date": "2027-01-01",
    "lane": "New York",
@@ -249,6 +239,76 @@
    "status": "enacted",
    "source_url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
    "kind": "other"
+  },
+  {
+   "id": "t33",
+   "date": "2026-12-07",
+   "lane": "California",
+   "law_id": "ca_ab1",
+   "event": "California AB 1 (ASSURE Act) introduced: 24-hour incident reports, no injury needed",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
+   "kind": "other"
+  },
+  {
+   "id": "t34",
+   "date": "2026-12-07",
+   "lane": "California",
+   "law_id": "ca_sb27",
+   "event": "California SB 27 introduced: would lower SB 53’s line to 10^25 operations",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
+   "kind": "other"
+  },
+  {
+   "id": "t37",
+   "date": "2026-12-07",
+   "lane": "California",
+   "law_id": "ca_sb13",
+   "event": "California SB 13 (AI Safety Act) introduced",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB13",
+   "kind": "other"
+  },
+  {
+   "id": "t38",
+   "date": "2026-12-07",
+   "lane": "California",
+   "law_id": "ca_sb11",
+   "event": "California SB 11 (self-improvement moratorium) introduced",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB11",
+   "kind": "other"
+  },
+  {
+   "id": "t35",
+   "date": "2027-03-31",
+   "lane": "California",
+   "law_id": "ca_ab1",
+   "event": "AB 1: first quarterly risk reports to Cal OES due, if enacted",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
+   "kind": "other"
+  },
+  {
+   "id": "t39",
+   "date": "2027-05-05",
+   "lane": "California",
+   "law_id": "ca_sb27",
+   "event": "SB 27: first monthly frontier visibility reports due, if enacted",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
+   "kind": "other"
+  },
+  {
+   "id": "t36",
+   "date": "2027-04-01",
+   "lane": "California",
+   "law_id": "ca_sb27",
+   "event": "SB 27 compute cap and deployment lag would begin, if enacted",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
+   "kind": "effect"
   },
   {
    "id": "t26",
@@ -324,7 +384,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "2026-12-07"
+   "value": "2026-12-10"
   },
   {
    "label": "How",

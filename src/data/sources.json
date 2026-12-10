@@ -97,12 +97,44 @@
    "used_for": "Proposed federal AI safety board"
   },
   {
+   "id": "src28",
+   "kind": "Bill",
+   "title": "AB 1, ASSURE Act (2027–28), as introduced",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
+   "used_for": "Proposed 24-hour incident reports, wider incident definition, embedded evaluators"
+  },
+  {
+   "id": "src29",
+   "kind": "Bill",
+   "title": "SB 27, very large frontier developers (2027–28), as introduced",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
+   "used_for": "Proposed 10^25 line for SB 53, compute cap, monthly visibility reports"
+  },
+  {
+   "id": "src30",
+   "kind": "Bill",
+   "title": "SB 13, AI Safety Act (2027–28), as introduced",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB13",
+   "used_for": "Proposed independent verification organization oversight"
+  },
+  {
+   "id": "src31",
+   "kind": "Bill",
+   "title": "SB 11, self-improvement moratorium (2027–28), as introduced",
+   "publisher": "California Legislature",
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB11",
+   "used_for": "Proposed pause on automated recursive self-improvement"
+  },
+  {
    "id": "src13",
    "kind": "Bill",
    "title": "A.5275 text",
    "publisher": "New Jersey Legislature",
    "url": "https://pub.njleg.gov/Bills/2026/A5500/5275_I1.HTM",
-   "used_for": "New Jersey pending bill"
+   "used_for": "New Jersey proposed bill"
   },
   {
    "id": "src14",
@@ -220,7 +252,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "2026-12-07"
+   "value": "2026-12-10"
   },
   {
    "label": "How",

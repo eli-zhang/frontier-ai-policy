@@ -26,7 +26,7 @@ function useWidth(ref) {
 export const KIND_LABEL = { signed: 'Signed', effect: 'Takes effect', other: 'Other step' };
 const KIND_COLOR = { signed: 'var(--c2)', effect: 'var(--c1)', other: 'var(--color-fg-muted)' };
 
-// Diamond = signed, circle = takes effect, square = other step. Pending marks are dashed outlines.
+// Diamond = signed, circle = takes effect, square = other step. Proposed-bill marks are dashed outlines.
 function Mark({ kind, big, pending }) {
   const fill = pending ? 'var(--color-bg)' : KIND_COLOR[kind];
   const stroke = pending ? 'var(--color-fg-muted)' : KIND_COLOR[kind];
@@ -129,7 +129,17 @@ function Chart({ rows, asof }) {
       {tip && (
         <div className="fr-tip" role="status" style={{ width: tw, left: Math.max(8, Math.min(W - tw - 8, tip.x - tw / 2)), top: y(tip.lane) + 14 }}>
           <div className="fr-tip-head">{tip.lane}</div>
-          {tip.items.map((r) => <p key={r.id} className="fr-tip-row"><b>{shortDate(r.date)}{r.status === 'pending' ? ' (pending)' : ''}</b> <span className={'fr-kind fr-kind-' + r.kind}>{KIND_LABEL[r.kind]}</span> {r.event}{r.kind === 'signed' && effectOf(r) ? <span className="fr-tip-eff">Takes effect {shortDate(effectOf(r).date)}</span> : null}</p>)}
+          {tip.items.map((r) => (
+            <div key={r.id} className="fr-tip-row">
+              <p className="fr-tip-meta">
+                <span className="fr-tip-date">{shortDate(r.date)}</span>
+                <span className={'fr-kind fr-kind-' + r.kind}><Swatch kind={r.kind} />{KIND_LABEL[r.kind]}</span>
+                {r.status === 'pending' && <span className="fr-tip-prop">Proposed</span>}
+              </p>
+              <p className="fr-tip-event">{r.event}</p>
+              {r.kind === 'signed' && effectOf(r) ? <p className="fr-tip-eff">Takes effect {shortDate(effectOf(r).date)}</p> : null}
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -146,8 +156,8 @@ function DateTable({ rows, past }) {
       <thead><tr><th scope="col">Date</th><th scope="col">Where</th><th scope="col">Type</th><th scope="col">{past ? 'What happened' : 'What happens'}</th></tr></thead>
       <tbody>{rows.map((r) => (
         <tr key={r.id} className={r.status === 'pending' ? 'fr-row-pending' : undefined}>
-          <td className="fr-mono fr-nowrap">{shortDate(r.date)}</td><td>{r.lane}</td><td className="fr-nowrap"><span className={'fr-kind fr-kind-' + r.kind}>{KIND_LABEL[r.kind]}</span></td>
-          <td>{r.event}{r.status === 'pending' && <span className="fr-tag">Pending</span>}</td>
+          <td className="fr-mono fr-nowrap">{shortDate(r.date)}</td><td>{r.lane}</td><td className="fr-nowrap"><span className={'fr-kind fr-kind-' + r.kind}><Swatch kind={r.kind} />{KIND_LABEL[r.kind]}</span></td>
+          <td>{r.event}{r.status === 'pending' && <span className="fr-tag">Proposed</span>}</td>
         </tr>))}</tbody>
     </table></div>
   );
@@ -175,7 +185,7 @@ export default function TimelinePage({ asof, showPending }) {
           <span><Swatch kind="signed" /> Signed</span>
           <span><Swatch kind="effect" /> Takes effect</span>
           <span><Swatch kind="other" /> Other step</span>
-          {showPending && <span><Swatch kind="effect" pending /> Pending (dashed)</span>}
+          {showPending && <span><Swatch kind="effect" pending /> Proposed (dashed)</span>}
           <span>Numbers mark several dates close together</span>
         </p>
       </div>
