@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DATA, lawGroup, GROUP_LABEL } from '../lib/model.js';
 import { shortDate, bySort, Rich, ExtLink } from '../lib/util.jsx';
 import { LawBadge, Pillar, Pairs } from '../components/Bits.jsx';
+import { usePaged, Pager } from '../components/Pager.jsx';
 import { replaceRoute, slugOf } from '../router.jsx';
 
 export default function LawsPage({ asof, showPending, sub }) {
@@ -18,6 +19,7 @@ export default function LawsPage({ asof, showPending, sub }) {
     (!qq || [l.short, l.name, l.jurisdiction, l.recipient, l.covered, l.trigger, l.enforcer].some((v) => String(v || '').toLowerCase().includes(qq))));
   const sel = all.find((l) => slugOf(l.id) === sub) || all[0];
   const pick = (l) => replaceRoute('laws-' + slugOf(l.id));
+  const pg = usePaged(list, [st, jur, qq, showPending, asof].join('|'), Math.max(0, list.indexOf(sel)));
   const groups = ['all', 'live', 'wait'].concat(showPending ? ['pending'] : []);
   const count = (g) => all.filter((l) => g === 'all' || lawGroup(l, asof) === g).length;
   const kind = (l) => (l.grp === 'pending' ? (l.level === 'State' ? 'State bill' : 'Federal bill') : (l.level === 'EU' ? 'EU regulation' : 'State law'));
@@ -35,12 +37,11 @@ export default function LawsPage({ asof, showPending, sub }) {
       </div>
       <div className="fr-ledger-wrap fr-laws-wrap">
         <div className="fr-ledger-col">
-          <p className="fr-count">Showing {list.length} of {all.length}</p>
           <div className="fr-scroll"><table className="fr-table fr-ledger">
             <thead><tr><th scope="col">Law</th><th scope="col">Deadline</th><th scope="col">Status</th></tr></thead>
             <tbody>
               {list.length === 0 && <tr><td colSpan="3" className="fr-empty">No laws match these filters. Clear a filter or the search to see them all.</td></tr>}
-              {list.map((l) => (
+              {pg.rows.map((l) => (
                 <tr key={l.id} className={sel && sel.id === l.id ? 'is-on' : undefined} tabIndex={0} aria-selected={sel && sel.id === l.id}
                   onClick={() => pick(l)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(l); } }}>
                   <td><span className="fr-ledger-name">{l.short}</span><span className="fr-ledger-sub">{l.jurisdiction}{l.grp === 'pending' ? (l.level === 'Federal' ? ' · Federal bill' : ' · State bill') : ''}</span></td>
@@ -50,6 +51,7 @@ export default function LawsPage({ asof, showPending, sub }) {
               ))}
             </tbody>
           </table></div>
+          <Pager p={pg} label="laws" id="laws-pager" />
         </div>
         {sel && (
           <aside className="fr-card fr-inspector" aria-label="Selected law">
