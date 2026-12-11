@@ -2,6 +2,9 @@
   "name": "frontier-ai-policy",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Send every address that isn't a file (/timeline, /laws/ca-sb53, ...) to index.html,
+    // so the app can show the right page.
+    "not_found_handling": "single-page-application"
   }
 }

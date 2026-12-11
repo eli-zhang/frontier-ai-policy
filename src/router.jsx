@@ -1,5 +1,9 @@
-// A small hash router. The host keeps only a plain #name in the address,
-// so routes are #checker, #laws, #laws-ca-sb53 and so on (no #/paths).
+// A small router with clean addresses: /, /timeline, /laws, /laws/ca-sb53 and so on.
+// Inside the code a route is still named "page" or "page-sub" (laws-ca-sb53);
+// toPath() turns that name into an address.
+//
+// The Claude artifact preview cannot serve paths other than its own, so a build made
+// with VITE_ROUTER=hash keeps the old #name addresses there.
 import { useEffect, useState } from 'react';
 
 export const PAGES = [
@@ -12,39 +16,84 @@ export const PAGES = [
 ];
 const IDS = PAGES.map((p) => p.id);
 const EVT = 'fr-route';
+const HASH = import.meta.env.VITE_ROUTER === 'hash';
+
+// "laws-ca-sb53" -> { page: "laws", sub: "ca-sb53" }; anything unknown is the home page.
+function split(name) {
+  const dash = name.indexOf('-');
+  const page = dash < 0 ? name : name.slice(0, dash);
+  const sub = dash < 0 ? '' : name.slice(dash + 1);
+  if (page === 'checker') return { page: 'home', sub: 'checker' };
+  return IDS.includes(page) && page !== 'home' ? { page, sub } : { page: 'home', sub: '' };
+}
+
+// Route name -> address.
+export function toPath(name) {
+  const { page, sub } = split(String(name || ''));
+  if (HASH) return page === 'home' ? '#' : '#' + page + (sub ? '-' + sub : '');
+  return page === 'home' ? '/' : '/' + page + (sub ? '/' + sub : '');
+}
+
+function readHash() {
+  try { return decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return ''; }
+}
 
 function parse() {
-  let h = '';
-  try { h = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { h = ''; }
-  const dash = h.indexOf('-');
-  const page = dash < 0 ? h : h.slice(0, dash);
-  const sub = dash < 0 ? '' : h.slice(dash + 1);
-  if (page === 'checker') return { page: 'home', sub: 'checker' };
-  return IDS.includes(page) ? { page, sub } : { page: 'home', sub: '' };
+  if (HASH) return split(readHash());
+  // Old #name links (from before clean addresses) move to the matching path.
+  const old = readHash();
+  if (old && /^[a-z]/.test(old)) {
+    const target = toPath(old);
+    try { window.history.replaceState(null, '', target); } catch (e) { /* ignore */ }
+    return split(old);
+  }
+  const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  if (!parts.length || parts[0] === 'index.html') return { page: 'home', sub: '' };
+  return split(parts[0] + (parts[1] ? '-' + parts[1] : ''));
 }
 
 export function useRoute() {
   const [route, setRoute] = useState(parse);
   useEffect(() => {
     const on = () => setRoute(parse());
+    window.addEventListener('popstate', on);
     window.addEventListener('hashchange', on);
     window.addEventListener(EVT, on);
-    return () => { window.removeEventListener('hashchange', on); window.removeEventListener(EVT, on); };
+    return () => {
+      window.removeEventListener('popstate', on);
+      window.removeEventListener('hashchange', on);
+      window.removeEventListener(EVT, on);
+    };
   }, []);
   return route;
 }
 
-// Replace the current address without adding a history entry (used for selections).
-export function replaceRoute(name) {
-  try { window.history.replaceState(null, '', '#' + name); } catch (e) { /* ignore */ }
+function go(name, replace) {
+  const target = toPath(name);
+  try {
+    if (HASH && target === '#') window.history[replace ? 'replaceState' : 'pushState'](null, '', window.location.pathname + window.location.search);
+    else window.history[replace ? 'replaceState' : 'pushState'](null, '', target);
+  } catch (e) { /* ignore */ }
   window.dispatchEvent(new Event(EVT));
 }
 
+// Go to a page, adding a history entry.
+export const navigate = (name) => go(name, false);
+
+// Replace the current address without adding a history entry (used for selections).
+export const replaceRoute = (name) => go(name, true);
+
 export function Link({ to, className, children, onClick, ...rest }) {
-  return <a href={'#' + to} className={className} onClick={onClick} {...rest}>{children}</a>;
+  const click = (e) => {
+    if (onClick) onClick(e);
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigate(to);
+  };
+  return <a href={toPath(to)} className={className} onClick={click} {...rest}>{children}</a>;
 }
 
-// Like the reference site's ScrollToTop: jump to the top when the page changes.
+// Jump to the top when the page changes.
 export function ScrollToTop({ page }) {
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
   return null;
