@@ -156,7 +156,7 @@ function DateTable({ rows, past }) {
       <thead><tr><th scope="col">Date</th><th scope="col">Where</th><th scope="col">Type</th><th scope="col">{past ? 'What happened' : 'What happens'}</th></tr></thead>
       <tbody>{rows.map((r) => (
         <tr key={r.id} className={r.status === 'pending' ? 'fr-row-pending' : undefined}>
-          <td className="fr-mono fr-nowrap">{shortDate(r.date)}</td><td>{r.lane}</td><td className="fr-nowrap"><span className={'fr-kind fr-kind-' + r.kind}><Swatch kind={r.kind} />{KIND_LABEL[r.kind]}</span></td>
+          <td className="fr-mono fr-nowrap">{shortDate(r.date)}</td><td>{r.lane}</td><td className="fr-nowrap">{KIND_LABEL[r.kind]}</td>
           <td>{r.event}{r.status === 'pending' && <span className="fr-tag">Proposed</span>}</td>
         </tr>))}</tbody>
     </table></div>

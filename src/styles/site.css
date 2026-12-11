@@ -658,7 +658,7 @@ fieldset.fr-field{gap:10px}
 .fr-tip-eff{display:block;margin-top:4px!important;font-size:13px;font-weight:500;color:var(--color-fg-muted)}
 
 /* Active state laws count in blue */
-.fr-tile-num.fr-c-ok{color:var(--c1)}
+.fr-tile-num.fr-c-ok,.fr-tile-num.fr-c-primary{color:var(--c1)}
 
 /* Laws and Agency powers: narrower list, wider reading panel */
 @container (min-width: 900px) { .fr-ledger-wrap.fr-laws-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
