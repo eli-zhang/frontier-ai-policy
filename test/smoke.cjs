@@ -11,7 +11,8 @@ const js = fs.readdirSync(path.join(dist, 'assets'))
   .filter((f) => f.endsWith('.js'))
   .map((f) => fs.readFileSync(path.join(dist, 'assets', f), 'utf8'))
   .join('\n');
-html = html.replace('</body>', '<script>' + js.replace(/<\/script/g, '<\\/script') + '</script></body>');
+// A function replacer, so a "$&" or "$'" in the minified code is inserted literally.
+html = html.replace('</body>', () => '<script>' + js.replace(/<\/script/g, '<\\/script') + '</script></body>');
 
 let errors = 0;
 const vc = new VirtualConsole();

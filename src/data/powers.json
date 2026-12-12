@@ -157,6 +157,22 @@
    "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm"
   },
   {
+   "law_id": "us_safe_ai",
+   "grp": "pending",
+   "law": "SAFE AI Act (draft)",
+   "agency_short": "CAISI (Commerce Department)",
+   "enforcer_short": "CAISI",
+   "can_halt": "Yes",
+   "first_public": "",
+   "receiver": "CAISI, the Center for AI Standards and Innovation, would become its own unit in the Commerce Department with a Senate-confirmed director. It would receive incident reports and pass them to Congress (within 7 days for weight access or crossed capability thresholds) and to agencies such as CISA within 24 hours.",
+   "can_do": "Examine a developer for cause after an incident report, with examiners stationed on site. Require reports, records and access to model weights, and issue subpoenas. Order a developer to halt work beyond its own safety limits, require a safety case, and tighten reporting. In an emergency the Commerce Secretary could order a temporary halt to training or deployment, or a recall; the order lapses after 72 hours unless a court extends it, for up to 90 days.",
+   "limits": "A discussion draft, not yet introduced. Penalties come only after a findings letter and a chance to fix the problem. Most of the oversight sections would end after 10 years unless renewed.",
+   "public_output": "Incident reports would be confidential and exempt from public records requests, though they can be shared with Congress, courts and states under agreements.",
+   "sort": 12.5,
+   "source_name": "Rep. Sara Jacobs, SAFE AI Act discussion draft (PDF)",
+   "source_url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf"
+  },
+  {
    "law_id": "us_frontier",
    "grp": "pending",
    "law": "FRONTIER Act",

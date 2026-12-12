@@ -316,7 +316,10 @@ a{color:var(--fr-primary)}
 .fr-tip-btn:focus-visible{outline:2px solid var(--fr-primary);outline-offset:1px}
 .fr-tip-box{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--color-fg);color:var(--color-bg);font-size:var(--cds-font-size-caption);font-weight:400;line-height:1.4;box-shadow:0 4px 14px rgb(0 0 0 / .18);z-index:20;visibility:hidden;opacity:0;transition:opacity .12s;pointer-events:none}
 .fr-info:hover .fr-tip-box,.fr-tip-btn:focus-visible + .fr-tip-box{visibility:visible;opacity:1}
-.fr-res-bar{display:flex;justify-content:flex-end}
+/* wrap-reverse: when the count and the button no longer fit on one line, the count drops below. */
+.fr-res-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap-reverse}
+.fr-res-tally{margin:0;font-size:15px;line-height:1.5;color:var(--color-fg)}
+.fr-res-bar .fr-btn{margin-left:auto}
 .fr-res-toggle{width:100%;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:var(--cds-gap-sm)}
 .fr-res-toggle .fr-card-title{flex:1 1 auto;min-width:0}
 .fr-res-toggle:focus-visible{outline:2px solid var(--fr-primary);outline-offset:4px;border-radius:4px}
@@ -687,3 +690,71 @@ fieldset.fr-field{gap:10px}
 .fr-pager-of{color:var(--color-fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:520px){.fr-pager-nav{width:100%;justify-content:space-between;margin-left:0}}
 @media (max-width:520px){.fr-ledger td.fr-nowrap{white-space:normal}.fr-ledger .fr-badge{white-space:normal;align-items:flex-start}.fr-ledger .fr-badge::before{margin-top:5px}}
+
+/* "Step through real incidents" on the Dashboard */
+.fr-ex-body{padding:18px 20px 20px;display:grid;gap:10px}
+.fr-ex-title{margin:0;font-size:20px;font-weight:700;line-height:1.3}
+.fr-ex-meta{margin:0;font-size:13px;color:var(--color-fg-muted)}
+.fr-ex-text{margin:0;font-size:14px;line-height:1.6;max-width:80ch}
+.fr-ex-label{font-weight:600}
+.fr-ex-how>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--fr-primary);width:fit-content}
+.fr-ex-how>summary:focus-visible{outline:3px solid var(--fr-gold);outline-offset:2px}
+.fr-ex-notes{display:grid;gap:6px;margin-top:8px;font-size:14px;line-height:1.6;max-width:80ch}
+.fr-ex-notes p{margin:0}
+.fr-ex-notes sup{line-height:0}
+.fr-ex-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:4px}
+.fr-ex-actions .fr-btn-go{min-height:42px}
+.fr-ex-done{margin:0;font-size:14px;font-weight:600}
+.fr-ex-src{font-size:14px}
+
+/* Real incidents: closed by default; the closed state is the panel's own header bar */
+.fr-more-caret.is-open{transform:rotate(45deg) translate(-2px,-1px)}
+/* The whole header bar opens and closes the panel; the step controls sit on top at the right */
+
+/* Checker side panel: tabs for "Describe an incident" and "Examples". The panel carries the
+   form's box; the form inside it has none of its own. */
+.fr-side{background:light-dark(#F9F9F9,#171B20);border:1px solid var(--color-border-line);min-width:0}
+.fr-side>.fr-form{background:none;border:0}
+.fr-side>[hidden]{display:none!important}
+.fr-side-tabs{display:flex;border-bottom:1px solid var(--color-border-line)}
+.fr-side-tab{flex:1;min-height:48px;padding:12px 10px 9px;border:0;border-bottom:3px solid transparent;background:color-mix(in oklab,var(--color-fg) 5%,var(--color-bg));color:var(--color-fg-muted);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.fr-side-tab+.fr-side-tab{border-left:1px solid var(--color-border-line)}
+.fr-side-tab:hover{color:var(--color-fg)}
+.fr-side-tab.is-on{background:transparent;color:var(--color-fg);font-weight:600;border-bottom-color:var(--c1)}
+.fr-side-tab:focus-visible{outline:3px solid var(--fr-gold);outline-offset:-3px}
+.fr-ex-list{padding:14px 28px 26px}
+.fr-ex-items{list-style:none;margin:0;padding:0}
+.fr-ex-item{border-top:1px solid var(--color-border-line)}
+.fr-ex-item:first-child{border-top:0}
+.fr-ex-item:last-child{border-bottom:1px solid var(--color-border-line)}
+.fr-ex-pick{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:3px;width:100%;padding:14px 0}
+.fr-ex-pick .fr-ex-title{font-size:15px;font-weight:500;line-height:1.4;color:var(--color-fg)}
+.fr-ex-item.is-open .fr-ex-title{font-weight:600}
+.fr-ex-pick:hover .fr-ex-title{text-decoration:underline;text-underline-offset:3px}
+.fr-ex-pick:focus-visible{outline:3px solid var(--fr-gold);outline-offset:2px}
+.fr-ex-pick .fr-ex-meta{margin:0;font-size:13px;color:var(--color-fg-muted)}
+.fr-ex-item .fr-ex-body{padding:0 0 18px;display:grid;gap:12px}
+.fr-ex-item .fr-ex-text{margin:0;font-size:14px;line-height:1.6}
+.fr-ex-item .fr-ex-how>summary{font-size:14px}
+.fr-ex-item .fr-ex-notes{font-size:13px;line-height:1.6;gap:8px;margin-top:10px}
+.fr-ex-item .fr-ex-actions{margin:0}
+.fr-ex-item .fr-ex-actions .fr-btn{min-height:38px;padding:6px 16px;font-size:14px}
+.fr-ex-loaded{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:13px;color:var(--color-fg-muted);padding-bottom:14px;border-bottom:1px solid var(--color-border-line)}
+.fr-ex-loaded-t{color:var(--color-fg);font-weight:600}
+.fr-ex-loaded-links{display:flex;gap:14px}
+.fr-linkbtn{all:unset;cursor:pointer;color:var(--fr-primary);text-decoration:underline;text-underline-offset:3px}
+.fr-linkbtn:focus-visible{outline:3px solid var(--fr-gold);outline-offset:2px}
+@media (max-width:520px){.fr-ex-list{padding:18px 18px 22px}.fr-side-tab{font-size:14px}}
+
+/* The example now in the form: a navy rule on its left and an underlined "Loaded" label. */
+.fr-ex-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fr-ex-tag{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--c1);border-bottom:2px solid var(--c1);padding-bottom:1px}
+.fr-ex-item.is-loaded{box-shadow:inset 3px 0 0 var(--c1);margin-left:-28px;padding-left:28px;margin-right:-28px;padding-right:28px;background:color-mix(in oklab,var(--c1) 5%,transparent)}
+.fr-ex-item.is-loaded .fr-ex-title{font-weight:600}
+@media (max-width:520px){.fr-ex-item.is-loaded{margin-left:-18px;padding-left:18px;margin-right:-18px;padding-right:18px}}
+
+/* The examples tab's date choice: the incident date, or the date set in the top bar. */
+.fr-ex-date{margin:0;padding:6px 0 16px;border:0;border-bottom:1px solid var(--color-border-line);display:grid;gap:8px;min-width:0}
+.fr-ex-date legend{float:left;width:100%;padding:0;margin-bottom:2px;font-size:14px;font-weight:600}
+.fr-ex-date .fr-toggle{display:flex;align-items:center;font-size:15px}
+.fr-ex-date input{margin:0;flex:none}

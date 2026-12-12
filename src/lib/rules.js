@@ -174,12 +174,45 @@
     return out('wouldnot', { reasons: ['Tick at least one box under “What happened”.'], notes: notes });
   }
 
+  // Federal SAFE AI Act, discussion draft of December 2, 2026 (Title VI, Secs. 601–606).
+  function evalSafeAi(law, i) {
+    var notes = [law.status_note];
+    var base = { deadline: law.deadline, dshort: law.deadline_short, recipient: law.recipient, notes: notes };
+    if (i.compute !== 'gt26') {
+      return out('wouldnot', { reasons: ['The draft covers models trained with at least 10^26 operations, or ones CAISI later names by their capabilities. This model is below that line.'], notes: notes });
+    }
+    var sure = [], maybe = [];
+    if (i.loc) sure.push('Loss of control would count.');
+    if (i.weights) sure.push('Unauthorized access to or exfiltration of model weights would count.');
+    if (i.cyber) sure.push('A cyberattack would count.');
+    if (i.deception) {
+      if (i.intest) maybe.push('Deceptive interference with safety research counts when it happens outside an evaluation. Inside a test it may not.');
+      else sure.push('Deceptive interference with safety research would count.');
+    }
+    if (hurt(i)) sure.push('Death or serious physical injury would count.');
+    if (i.property === 'over1b') sure.push('Property damage above $500,000 would count.');
+    if (i.property === 'under1b') maybe.push('Property damage counts if it is above $500,000.');
+    if (i.infra) sure.push('Effects on critical infrastructure would count.');
+    if (i.cbrn && !sure.length) maybe.push('Weapons help counts if it caused harm, or if it crossed a capability threshold in the developer’s own safety framework.');
+    if (i.nearmiss && !sure.length) maybe.push('Near misses are not listed on their own, though CAISI could add them by rule.');
+    if (sure.length) {
+      var o = out('would', base);
+      o.reasons = sure.concat(maybe);
+      if (i.imminent && law.imminent) o.also.push(law.imminent);
+      o.also.push('Tell affected third parties within 72 hours, and send CAISI a root-cause report within 60 days.');
+      return o;
+    }
+    if (maybe.length) { var m = out('wouldmaybe', base); m.reasons = maybe; return m; }
+    return out('wouldnot', { reasons: ['None of the draft’s incident types matches what you selected.'], notes: notes });
+  }
+
   function evaluate(law, i) {
     if (law.family === 'tfaia') return evalTfaia(law, i);
     if (law.family === 'eu') return evalEu(law, i);
     if (law.family === 'ca_proposal') return evalCaProposal(law, i);
     if (law.family === 'ca_ab1') return evalCaAb1(law, i);
     if (law.family === 'hr9477') return evalHr9477(law, i);
+    if (law.family === 'safe_ai') return evalSafeAi(law, i);
     return out('info', { deadline: law.deadline, recipient: law.recipient, reasons: [law.trigger], notes: [law.status_note] });
   }
 

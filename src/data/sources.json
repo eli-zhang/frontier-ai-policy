@@ -129,6 +129,22 @@
    "used_for": "Proposed pause on automated recursive self-improvement"
   },
   {
+   "id": "src33",
+   "kind": "Bill",
+   "title": "SAFE AI Act, discussion draft",
+   "publisher": "Office of Rep. Sara Jacobs",
+   "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+   "used_for": "Proposed federal incident reporting to CAISI within 72 hours"
+  },
+  {
+   "id": "src32",
+   "kind": "News",
+   "title": "Rogue Agent Incident Dashboard",
+   "publisher": "Nightingale",
+   "url": "https://nightingaleai.org/incidents/",
+   "used_for": "Real incidents to step through on the Dashboard"
+  },
+  {
    "id": "src13",
    "kind": "Bill",
    "title": "A.5275 text",

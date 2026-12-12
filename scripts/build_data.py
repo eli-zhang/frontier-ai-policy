@@ -46,6 +46,7 @@ EU_AIA = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
 EU_CODE = "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai"
 US_HR9477 = "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm"
 US_HR9925 = "https://www.congress.gov/bill/119th-congress/house-bill/9925"
+US_SAFE_AI = "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf"
 US_S5576 = "https://www.congress.gov/bill/119th-congress/senate-bill/5576"
 US_EO14365 = "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence"
 US_EO14409 = "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security"
@@ -195,6 +196,21 @@ laws = [
         deadline="7 days", deadline_short="7 days", deadline_hours=168, recipient="U.S. Department of Commerce",
         penalty="Up to $2 million per violation, with each day counted separately",
         family="hr9477", nexus="us", sort=12, source_name="GovInfo, H.R. 9477 text", source_url=US_HR9477),
+    law(id="us_safe_ai", grp="pending", level="Federal", jurisdiction="United States", short="SAFE AI Act (draft)",
+        name="Safe and Accountable Federal Evaluations of Artificial Intelligence Act (SAFE AI Act), discussion draft", status_base="Proposed",
+        status_note="A discussion draft from Reps. Don Beyer, Sara Jacobs and Celeste Maloy, released December 2, 2026 after an outline on November 19. Not yet introduced, so it has no bill number. Incident reporting would start 90 days after it became law.",
+        starts="", starts_note="Incident reporting would begin 90 days after enactment.",
+        citation="Discussion draft, Title VI (Secs. 601–606)",
+        covered="Models trained with at least 10^26 operations, counting later fine-tuning, plus models CAISI later designates by capability. Developers are covered if, with affiliates, they spent at least $100 million on AI training in the past 12 months. Companies that build a frontier model by modifying someone else’s are covered at $10 million.",
+        compute_exp=26,
+        trigger="Fifteen kinds of “safety incident”, including: crossing a capability threshold in the developer’s own safety framework; unauthorized access to or exfiltration of model weights; loss of control; deceptive interference with safety research; harm in a covered risk domain (weapons, offensive cyber, automated AI research, loss of control); death, serious injury or more than $500,000 in property damage; effects on critical infrastructure; cyberattacks; and other events CAISI names by rule.",
+        deadline="72 hours after discovery", deadline_short="72 hours", deadline_hours=72,
+        imminent="Within 24 hours to law enforcement if there is an imminent risk to life. Sabotage of safety research during a training run or pre-deployment test: within 1 hour (by phone is allowed), confirmed in writing within 24 hours.",
+        recipient="CAISI (Center for AI Standards and Innovation, Commerce Department)",
+        penalty="Up to $100,000 a day for filing failures, $1 million a day for breaking the safety framework or minimum requirements, and $10 million a day for knowing or willful violations or for breaking an emergency order",
+        enforcer="CAISI, with the Attorney General collecting unpaid penalties",
+        summary="Would also require published safety frameworks, 30 days’ notice before a new frontier training run and before deployment, CAISI examiners stationed at developers, notice to affected third parties within 72 hours, and a root-cause report within 60 days. It would let the Commerce Secretary order a halt or recall in an emergency, make developers liable for foreseeable harm to third parties, and leave stricter state laws in place.",
+        family="safe_ai", nexus="us", sort=12.5, source_name="Rep. Sara Jacobs, SAFE AI Act discussion draft (PDF)", source_url=US_SAFE_AI),
     law(id="us_frontier", grp="pending", level="Federal", jurisdiction="United States", short="FRONTIER Act",
         name="FRONTIER Act (H.R. 9925)", status_base="Proposed",
         status_note="Introduced July 23, 2026. It would stop states from adding new duties on frontier transparency, audits and incident reporting.",
@@ -426,6 +442,12 @@ powers = [
          limits="We did not confirm other agency powers. In the House Energy and Commerce Committee.",
          public_output="Not confirmed.",
          sort=12, source_name="GovInfo, H.R. 9477 text", source_url=US_HR9477),
+    dict(law_id="us_safe_ai", grp="pending", law="SAFE AI Act (draft)", agency_short="CAISI (Commerce Department)", enforcer_short="CAISI", can_halt="Yes", first_public="",
+         receiver="CAISI, the Center for AI Standards and Innovation, would become its own unit in the Commerce Department with a Senate-confirmed director. It would receive incident reports and pass them to Congress (within 7 days for weight access or crossed capability thresholds) and to agencies such as CISA within 24 hours.",
+         can_do="Examine a developer for cause after an incident report, with examiners stationed on site. Require reports, records and access to model weights, and issue subpoenas. Order a developer to halt work beyond its own safety limits, require a safety case, and tighten reporting. In an emergency the Commerce Secretary could order a temporary halt to training or deployment, or a recall; the order lapses after 72 hours unless a court extends it, for up to 90 days.",
+         limits="A discussion draft, not yet introduced. Penalties come only after a findings letter and a chance to fix the problem. Most of the oversight sections would end after 10 years unless renewed.",
+         public_output="Incident reports would be confidential and exempt from public records requests, though they can be shared with Congress, courts and states under agreements.",
+         sort=12.5, source_name="Rep. Sara Jacobs, SAFE AI Act discussion draft (PDF)", source_url=US_SAFE_AI),
     dict(law_id="us_frontier", grp="pending", law="FRONTIER Act", agency_short="U.S. Department of Commerce", enforcer_short="Not confirmed", can_halt="Not confirmed", first_public="",
          receiver="The U.S. Department of Commerce, under a new Under Secretary for AI Security, would receive incident reports.",
          can_do="Penalties of up to $1 million per violation per day. It would also stop states from adding new duties on frontier transparency, audits and incident reporting.",
@@ -455,6 +477,8 @@ timeline = [
     ev("t09", "2026-06-25", "Federal", "us_hr9477", "AI Incident Reporting Act introduced in the House", status="pending", src=US_HR9477),
     ev("t10", "2026-07-06", "Illinois", "il_sb315", "Illinois SB 315 signed", src=IL_PA),
     ev("t11", "2026-07-23", "Federal", "us_frontier", "FRONTIER Act introduced in the House", status="pending", src=US_HR9925),
+    ev("t40", "2026-11-19", "Federal", "us_safe_ai", "SAFE AI Act outline released by Reps. Beyer, Jacobs and Maloy", status="pending", src=US_SAFE_AI),
+    ev("t41", "2026-12-02", "Federal", "us_safe_ai", "SAFE AI Act discussion draft released: 72-hour incident reports to CAISI", status="pending", src=US_SAFE_AI),
     ev("t12", "2026-07-24", "Other states", "ma_s3228", "Massachusetts Senate passes frontier AI provisions", status="pending", src=MA_SENATE),
     ev("t13", "2026-08-02", "EU", "eu_aia", "EU Commission enforcement and fines begin", src=EU_AIA),
     ev("t14", "2026-09-09", "California", "ca_sb813", "California SB 813 and AB 1405 signed", src=CA_SB813_SIGN),
@@ -560,6 +584,10 @@ sources = [
          used_for="Proposed independent verification organization oversight"),
     dict(id="src31", kind="Bill", title="SB 11, self-improvement moratorium (2027–28), as introduced", publisher="California Legislature", url=CA_SB11,
          used_for="Proposed pause on automated recursive self-improvement"),
+    dict(id="src33", kind="Bill", title="SAFE AI Act, discussion draft", publisher="Office of Rep. Sara Jacobs", url=US_SAFE_AI,
+         used_for="Proposed federal incident reporting to CAISI within 72 hours"),
+    dict(id="src32", kind="News", title="Rogue Agent Incident Dashboard", publisher="Nightingale", url="https://nightingaleai.org/incidents/",
+         used_for="Real incidents to step through on the Dashboard"),
     dict(id="src13", kind="Bill", title="A.5275 text", publisher="New Jersey Legislature", url=NJ_A5275,
          used_for="New Jersey proposed bill"),
     # Executive actions and official guidance
@@ -633,7 +661,7 @@ for _f in filings:
     _f.update(group=_g, when_short=_w, to_short=_t, public_short=_p)
 write("filings", filings, "Compiled by Claude from the statutes and summaries linked in each row.")
 write("powers", powers, "Compiled by Claude from each law’s text and the two California reports.")
-TL_KIND = {'t33': 'other', 't34': 'other', 't35': 'other', 't36': 'effect', 't37': 'other', 't38': 'other', 't39': 'other', 't02': 'signed', 't03': 'signed', 't04': 'signed', 't06': 'signed', 't07': 'signed', 't08': 'signed', 't10': 'signed', 't14': 'signed', 't15': 'signed', 't16': 'signed', 't01': 'effect', 't05': 'effect', 't13': 'effect', 't17': 'effect', 't19': 'effect', 't20': 'effect', 't21': 'effect', 't22': 'effect', 't23': 'effect', 't26': 'effect', 't29': 'effect', 't30': 'effect', 't31': 'effect', 't32': 'effect', 't09': 'other', 't11': 'other', 't12': 'other', 't18': 'other', 't24': 'other', 't25': 'other', 't27': 'other', 't28': 'other'}
+TL_KIND = {'t40': 'other', 't41': 'other', 't33': 'other', 't34': 'other', 't35': 'other', 't36': 'effect', 't37': 'other', 't38': 'other', 't39': 'other', 't02': 'signed', 't03': 'signed', 't04': 'signed', 't06': 'signed', 't07': 'signed', 't08': 'signed', 't10': 'signed', 't14': 'signed', 't15': 'signed', 't16': 'signed', 't01': 'effect', 't05': 'effect', 't13': 'effect', 't17': 'effect', 't19': 'effect', 't20': 'effect', 't21': 'effect', 't22': 'effect', 't23': 'effect', 't26': 'effect', 't29': 'effect', 't30': 'effect', 't31': 'effect', 't32': 'effect', 't09': 'other', 't11': 'other', 't12': 'other', 't18': 'other', 't24': 'other', 't25': 'other', 't27': 'other', 't28': 'other'}
 for _r in timeline:
     _r["kind"] = TL_KIND[_r["id"]]
 write("timeline", timeline, "Dates read from the sources linked in each row.")

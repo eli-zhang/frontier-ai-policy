@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import Examples, { SideTabs, LoadedNote } from '../components/Examples.jsx';
+import { START } from '../lib/start.js';
+import { todayIso } from '../lib/util.jsx';
+import { EXAMPLES } from '../data/examples.js';
 import { evaluate, LABELS } from '../lib/rules.js';
 import { reportingLaws, checkedPending } from '../lib/model.js';
 import { Rich } from '../lib/util.jsx';
@@ -7,6 +11,18 @@ import { LawBadge } from '../components/Bits.jsx';
 const REQ = ['yes', 'would'];
 const DEP = ['maybe', 'wouldmaybe', 'wouldlikely', 'voluntary'];
 const weight = (code) => (REQ.includes(code) ? 'is-req' : DEP.includes(code) ? 'is-dep' : 'is-muted');
+
+// One line beside "Show all information": how many laws require a report, and how many depend.
+function tally(items, pending) {
+  const req = items.filter((x) => weight(x.r.code) === 'is-req').length;
+  const dep = items.filter((x) => weight(x.r.code) === 'is-dep').length;
+  const n = items.length;
+  let t = pending
+    ? req + ' of ' + n + ' proposed bills would require a report'
+    : req + ' of ' + n + (n === 1 ? ' law ' : ' laws ') + (req === 1 ? 'requires' : 'require') + ' a report';
+  if (dep) t += ', ' + dep + (pending ? ' might' : (dep === 1 ? ' depends on the details' : ' depend on the details'));
+  return t;
+}
 
 // Compute slider: exponent of training operations, with the EU and state lines marked.
 const EXP_MIN = 22, EXP_MAX = 28;
@@ -142,11 +158,27 @@ function Check({ id, label, tip, inp, set }) {
   );
 }
 
-export default function Checker({ asof, showPending, inp, setInp }) {
+export default function Checker({ asof, setAsof, showPending, inp, setInp }) {
   const [shown, setShown] = useState(false);
+  const [exIndex, setExIndex] = useState(-1);
+  const [exLoaded, setExLoaded] = useState(null);
+  // Load an example: fill in the form, move the date to when it happened, show the results.
+  const [keepDate, setKeepDate] = useState(false);
+  const loadExample = (k) => {
+    const ex = EXAMPLES[k];
+    setExIndex(k); setExLoaded(k);
+    setInp({ ...ex.inp, where: { ...ex.inp.where } });
+    if (setAsof && !keepDate) setAsof(ex.date);
+    setOpenIds(new Set());
+    setShown(true);
+  };
+  // Stepping keeps following along once an example has been loaded.
+  const [tab, setTab] = useState('form');
+  const loadAndShow = (k) => { loadExample(k); setTab('form'); };
+  const clearExample = () => { setExLoaded(null); setInp({ ...START, where: { ...START.where } }); if (setAsof) setAsof(todayIso()); setShown(false); };
   const [openIds, setOpenIds] = useState(() => new Set());
   const toggle = (id) => setOpenIds((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const set = (patch) => setInp({ ...inp, ...patch });
+  const set = (patch) => { setExLoaded(null); setInp({ ...inp, ...patch }); };
   const full = { ...inp, compute: bucket(inp.exp), date: asof };
   // Laws already active on the chosen date come first; the rest keep their usual order.
   const isActive = (l) => !!l.starts && l.starts <= full.date;
@@ -160,7 +192,13 @@ export default function Checker({ asof, showPending, inp, setInp }) {
     <section className="fr-section" id="checker" aria-labelledby="checker-h">
       <h1 className="fr-h2 home-h2" id="checker-h">What does it take for an incident to be reported?</h1>
       <div className="fr-check">
-        <form className="fr-form" id="checker-form" onSubmit={(e) => { e.preventDefault(); setShown(true); }}>
+        <div className="fr-side">
+        <SideTabs tab={tab} setTab={setTab} />
+        <div role="tabpanel" id="side-panel-examples" aria-labelledby="side-tab-examples" hidden={tab !== 'examples'}>
+          <Examples index={exIndex} loaded={exLoaded} onPick={setExIndex} onLoad={loadAndShow} keepDate={keepDate} setKeepDate={setKeepDate} />
+        </div>
+        <form className="fr-form" id="checker-form" role="tabpanel" aria-labelledby="side-tab-form" hidden={tab !== 'form'} onSubmit={(e) => { e.preventDefault(); setShown(true); }}>
+          {exLoaded !== null && <LoadedNote index={exLoaded} onBack={() => setTab('examples')} onClear={clearExample} />}
           <ComputeSlider value={inp.exp} onChange={(v) => set({ exp: v })} />
           <PlacePicker where={inp.where} onChange={(w) => set({ where: w })} />
           <fieldset className="fr-field">
@@ -214,6 +252,7 @@ export default function Checker({ asof, showPending, inp, setInp }) {
           </fieldset>
           </details>
         </form>
+        </div>
         <div className="fr-cards" aria-live="polite">
           {!shown ? (
             <div className="fr-reveal">
@@ -233,6 +272,10 @@ export default function Checker({ asof, showPending, inp, setInp }) {
           ) : (
             <>
               <div className="fr-res-bar">
+                <p className="fr-res-tally" role="status">
+                  {tally(now)}
+                  {showPending && <><br />{tally(later, true)}</>}
+                </p>
                 <button type="button" className="fr-btn" onClick={() => setOpenIds(allOpen ? new Set() : new Set(visibleIds))}>
                   {allOpen ? 'Hide all information' : 'Show all information'}
                 </button>

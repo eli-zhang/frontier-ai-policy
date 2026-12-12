@@ -111,6 +111,26 @@
    "kind": "other"
   },
   {
+   "id": "t40",
+   "date": "2026-11-19",
+   "lane": "Federal",
+   "law_id": "us_safe_ai",
+   "event": "SAFE AI Act outline released by Reps. Beyer, Jacobs and Maloy",
+   "status": "pending",
+   "source_url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+   "kind": "other"
+  },
+  {
+   "id": "t41",
+   "date": "2026-12-02",
+   "lane": "Federal",
+   "law_id": "us_safe_ai",
+   "event": "SAFE AI Act discussion draft released: 72-hour incident reports to CAISI",
+   "status": "pending",
+   "source_url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+   "kind": "other"
+  },
+  {
    "id": "t12",
    "date": "2026-07-24",
    "lane": "Other states",

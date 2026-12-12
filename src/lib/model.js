@@ -10,7 +10,7 @@ export const DATA = { laws: laws.rows, filings: filings.rows, powers: powers.row
 export const byId = (id) => DATA.laws.find((l) => l.id === id);
 export const reportingLaws = () => DATA.laws.filter((l) => l.grp === 'reporting').sort((a, b) => a.sort - b.sort);
 export const checkedPending = () => DATA.laws
-  .filter((l) => l.grp === 'pending' && ['tfaia', 'ca_ab1', 'hr9477'].includes(l.family))
+  .filter((l) => l.grp === 'pending' && ['tfaia', 'ca_ab1', 'hr9477', 'safe_ai'].includes(l.family))
   .sort((a, b) => a.sort - b.sort);
 
 // Headline numbers for a given date.
