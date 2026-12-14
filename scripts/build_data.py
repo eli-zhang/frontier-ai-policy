@@ -703,7 +703,7 @@ AMENDS = {
             "Evaluators also report to Cal OES on the developer’s compliance every year and on catastrophic risk at least every 90 days, starting by April 1, 2027. Their final reports are published, with redactions.",
             "A developer may not interfere with an evaluator’s findings or reports, and only Cal OES can remove or replace an evaluator.",
         ]),
-        ("Suspension procedure",
+        ("Model suspension procedure",
          "A developer may use or release a frontier model only while its catastrophic risk is negligible, and must be able to suspend it promptly.", [
             "Before using or releasing a frontier model, a developer must assess it for catastrophic risk and add safeguards until the chance of that risk materializing is negligible. If the developer later finds that the chance is not negligible, it must promptly suspend use and release.",
             "Every frontier developer must also have a documented protocol that lets it promptly suspend work on its frontier models and contain a critical safety incident.",

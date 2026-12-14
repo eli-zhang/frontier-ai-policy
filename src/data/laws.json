@@ -232,7 +232,7 @@
       ]
      },
      {
-      "title": "Suspension procedure",
+      "title": "Model suspension procedure",
       "summary": "A developer may use or release a frontier model only while its catastrophic risk is negligible, and must be able to suspend it promptly.",
       "items": [
        "Before using or releasing a frontier model, a developer must assess it for catastrophic risk and add safeguards until the chance of that risk materializing is negligible. If the developer later finds that the chance is not negligible, it must promptly suspend use and release.",
