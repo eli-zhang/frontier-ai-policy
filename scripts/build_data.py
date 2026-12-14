@@ -3,7 +3,7 @@
 import json, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "data")
-AS_OF = "2026-12-10"
+AS_OF = "2026-12-14"
 
 CDT = "https://www.cdt.ca.gov/wp-content/uploads/2026/11/CDT-TFAIA-Annual-Report-2027.pdf"
 GOVOPS = "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf"
@@ -68,20 +68,91 @@ FOUR_PART = ("A “critical safety incident”. Four kinds count: (1) model weig
              "in a way that shows materially increased catastrophic risk.")
 
 def law(**k):
-    base = dict(id="", grp="", level="State", jurisdiction="", short="", name="", status_base="", status_note="", facts=(),
+    base = dict(id="", grp="", level="State", jurisdiction="", short="", name="", status_base="", status_note="", introduced="", signed_label="", facts=(), measures=(),
                 signed="", starts="", starts_note="", citation="", covered="", compute_exp=None, trigger="",
                 deadline="", deadline_short="", deadline_hours=None, imminent="", recipient="", penalty="", enforcer="", summary="",
                 family="", nexus="", sort=0, source_name="", source_url="")
     base.update(k)
-    # facts: short (label, value) pairs shown under a bill's title on the Laws page, in place of its notes:
-    # when it was introduced, and a note on whether it is an urgency bill.
+    # facts: short (label, value) pairs shown under the title on the Laws page: when a bill was introduced,
+    # where it stands, whether it is an urgency bill. An enacted law's dates are shown from its own fields
+    # instead: introduced (text), signed (with signed_label, "Signed" unless set) and starts.
     base["facts"] = [list(f) for f in base["facts"]]
+    # measures: what the law or bill does, as (heading, summary, [details]) groups. Every group has a
+    # one-sentence summary; details are optional. Bills that amend SB 53 list theirs under AMENDS instead.
+    base["measures"] = [dict(title=t, summary=sm, items=list(items)) for t, sm, items in base["measures"]]
+    assert all(g["summary"] for g in base["measures"]), base["id"]
     return base
 
 laws = [
     law(id="ca_sb53", grp="reporting", jurisdiction="California", short="California SB 53",
         name="Transparency in Frontier Artificial Intelligence Act (SB 53)", status_base="Enacted",
         signed="2025-09-29", starts="2026-01-01",
+        introduced="January 7, 2025, by Senator Scott Wiener",
+        # The law's measures, in the same shape as a bill's new measures: (heading, one-sentence summary, [details]).
+        measures=[
+            ("Covered models and developers",
+             "The law covers developers of AI models trained with more than 10^26 operations, with extra duties for those with over $500 million in yearly revenue.", [
+                "A frontier model is a foundation model trained with more than 10^26 integer or floating-point operations, counting fine-tuning, reinforcement learning and other material modifications.",
+                "A frontier developer is anyone who has trained, or started training, a frontier model.",
+                "A large frontier developer is one that, with its affiliates, had more than $500 million in gross revenue in the previous calendar year.",
+                "A catastrophic risk is a foreseeable and material risk that a frontier model will materially contribute to the death or serious injury of more than 50 people, or to more than $1 billion in damage, in a single incident.",
+                "The risk must come from a model giving expert-level help with a chemical, biological, radiological or nuclear weapon, carrying out a cyberattack or a serious crime without meaningful human oversight, or evading the control of its developer or user.",
+            ]),
+            ("Critical safety incident reports",
+             "A frontier developer must report a critical safety incident to Cal OES within 15 days of discovering it.", [
+                "An incident counts when model weights are accessed, changed or taken without permission, or control of a model is lost, and death or bodily injury results.",
+                "An incident also counts when a catastrophic risk comes true, or when a model deceives its developer to get around controls or monitoring in a way that shows materially increased catastrophic risk. Deception inside a test built to draw it out does not count.",
+                "If an incident poses an imminent risk of death or serious physical injury, the developer must tell an appropriate authority, such as a law enforcement or public safety agency, within 24 hours.",
+                "Members of the public can also report incidents to Cal OES, and incident reports are exempt from public records requests.",
+                "A developer may instead follow a federal incident-reporting standard that Cal OES has designated as equivalent or stricter, after declaring that choice to Cal OES.",
+            ]),
+            ("Frontier AI frameworks",
+             "A large developer must write, follow and publish a framework describing how it manages catastrophic risk.", [
+                "The framework must cover ten topics, including capability thresholds, mitigations, third-party assessments, securing unreleased model weights, responding to incidents, internal governance and risk from internal use of models.",
+                "The developer must review the framework at least once a year and publish any material change, with its reasons, within 30 days.",
+            ]),
+            ("Transparency reports",
+             "A frontier developer must publish a transparency report when it deploys a new or substantially modified frontier model.", [
+                "Each report gives the model’s release date, supported languages, output types, intended uses and restrictions on use, with a way to contact the developer.",
+                "A large developer must also summarize its catastrophic-risk assessments, their results, the role of third-party evaluators and the other steps it took under its framework.",
+                "Published frameworks and reports may be redacted to protect trade secrets, cybersecurity, public safety or national security. The developer must describe each redaction and keep the unredacted version for five years.",
+            ]),
+            ("Internal-use risk summaries",
+             "A large developer must send Cal OES summaries of its assessments of catastrophic risk from internal use of its models.", [
+                "Summaries are due every three months, or on another reasonable schedule that the developer gives Cal OES in writing.",
+                "Cal OES must limit access to staff with a specific need to know, and the summaries are exempt from public records requests.",
+            ]),
+            ("False or misleading statements",
+             "A frontier developer may not make a materially false or misleading statement about catastrophic risk from its models or how it manages that risk.", [
+                "A large developer also may not misstate how it implements or complies with its framework.",
+                "A statement made in good faith that was reasonable under the circumstances is exempt.",
+            ]),
+            ("Whistleblower protections",
+             "A frontier developer may not prevent or punish reports of serious danger or violations by employees who work on incident risk.", [
+                "Protection covers employees responsible for assessing, managing or addressing the risk of critical safety incidents.",
+                "They may report to the Attorney General, a federal authority, a manager, or a colleague with authority to investigate or fix the issue, when they reasonably believe the developer poses a specific and substantial danger from catastrophic risk or has broken this law.",
+                "A developer must give these employees clear notice of their rights.",
+                "A large developer must offer an anonymous internal reporting process, with monthly updates to the person who reported and quarterly summaries to its officers and directors.",
+                "An employee who sues successfully can recover attorney’s fees, and a court can order temporary relief while a case is pending.",
+            ]),
+            ("Penalties and enforcement",
+             "The Attorney General can seek a civil penalty of up to $1 million per violation from a large developer.", [
+                "A penalty applies when a large developer fails to publish or send a required document, makes a prohibited false statement, fails to report an incident or does not follow its own framework.",
+                "Only the Attorney General can bring the action, and the amount depends on how severe the violation is.",
+            ]),
+            ("Yearly state reports",
+             "From January 1, 2027, three state bodies must report each year on incidents, whistleblower reports and the law’s definitions.", [
+                "Cal OES reports anonymized, aggregated information on the incidents it has reviewed to the Legislature and the Governor.",
+                "The Attorney General does the same for whistleblower reports.",
+                "The Department of Technology recommends to the Legislature whether to update the definitions of frontier model, frontier developer and large frontier developer.",
+            ]),
+            ("CalCompute",
+             "A state consortium must design CalCompute, a public cloud computing cluster for safe, ethical and equitable AI research.", [
+                "The 14-member consortium sits in the Government Operations Agency and must send its framework to the Legislature by January 1, 2027, after which it dissolves.",
+                "The consortium must try to place CalCompute within the University of California.",
+                "This part of the law takes effect only if the Legislature funds it.",
+            ]),
+        ],
         citation="Cal. Bus. & Prof. Code § 22757.10 and following; Cal. Lab. Code § 1107 and following",
         covered="Any developer that has trained, or started training, a model with more than 10^26 operations (a “frontier developer”). “Large” frontier developers, with over $500 million in revenue in the prior year counting affiliates, have extra duties.",
         compute_exp=26, trigger=FOUR_PART, deadline="15 days after discovery", deadline_short="15 days", deadline_hours=360,
@@ -91,6 +162,42 @@ laws = [
         enforcer="California Attorney General only, by civil action",
         family="tfaia", nexus="ca", sort=1, source_name="California Legislature, SB 53 (Chapter 138, Statutes of 2025)", source_url=CA_SB53),
     law(id="ny_raise", grp="reporting", jurisdiction="New York", short="New York RAISE Act",
+        facts=[("Amended", "March 27, 2026, by a chapter amendment that matched its definitions to California’s")],
+        measures=[
+            ("Covered models and developers",
+             "The law covers frontier developers whose models are developed, deployed or operating at least partly in New York, with extra duties for large developers.", [
+                "A frontier model is one trained with more than 10^26 operations.",
+                "A large frontier developer has more than $500 million in revenue.",
+                "Accredited New York colleges doing academic research are exempt.",
+             ]),
+            ("Critical safety incident reports",
+             "A frontier developer must report a critical safety incident to the state’s oversight office within 72 hours.", [
+                "The 72 hours run from when the developer determines, or reasonably believes, that an incident occurred.",
+                "The definition of an incident is the same four-part one as in California SB 53.",
+                "Reports go to a new oversight office inside the New York Department of Financial Services (DFS), which may set their format by rule. Amended reports are allowed.",
+                "If an incident poses an imminent risk of death or serious physical injury, the developer must tell an appropriate law enforcement or public safety agency within 24 hours.",
+             ]),
+            ("Disclosure statements",
+             "A large developer must file a disclosure statement with the oversight office before developing, deploying or operating a frontier model in New York.", [
+                "The statement gives the company’s identity and the names it uses, its addresses, its owners and three contact people.",
+                "It is renewed every two years, or when something material changes.",
+                "The developer also pays a share of the office’s costs, and the list of filers is public.",
+             ]),
+            ("Frameworks and transparency reports",
+             "Developers must publish the same kinds of documents as in California: a safety framework and a transparency report for each model.", [
+                "A large developer must publish a framework, review it every year and post changes within 30 days.",
+                "Every frontier developer must publish a transparency report before or when it deploys a model.",
+             ]),
+            ("Internal-use risk summaries",
+             "A large developer must send the oversight office summaries of its catastrophic-risk assessments from internal use of its models.", [
+                "Summaries are due every three months, or on another agreed schedule.",
+             ]),
+            ("Penalties and enforcement",
+             "The Attorney General can seek up to $1 million for a first violation and up to $3 million for each later one.", [
+                "Not filing a disclosure statement costs $1,000 a day.",
+                "Only the Attorney General can sue. There are no private lawsuits.",
+             ]),
+        ],
         name="Responsible AI Safety and Education (RAISE) Act, as rewritten by S.8828", status_base="Enacted",
         status_note="Signed December 19, 2025. Rewritten by a chapter amendment signed March 27, 2026 to match California’s definitions.",
         signed="2025-12-19", starts="2027-01-01",
@@ -104,6 +211,47 @@ laws = [
         enforcer="New York Attorney General, by civil action. No private lawsuits.",
         family="tfaia", nexus="ny", sort=2, source_name="New York Senate, S.8828 bill text", source_url=NYS),
     law(id="il_sb315", grp="reporting", jurisdiction="Illinois", short="Illinois SB 315",
+        measures=[
+            ("Covered models and developers",
+             "The law covers frontier developers that develop, deploy or operate a frontier model in Illinois, with extra duties for large developers.", [
+                "A frontier model is one trained with more than 10^26 operations.",
+                "A large frontier developer has more than $500 million in revenue.",
+             ]),
+            ("Critical safety incident reports",
+             "A frontier developer must report a critical safety incident to the state within 72 hours.", [
+                "The 72 hours run from when the developer learns facts that give a reasonable belief an incident occurred.",
+                "The definition of an incident is the same four-part one as in California SB 53.",
+                "Reports go to the Illinois Emergency Management Agency and Office of Homeland Security (IEMA-OHS) and to the Attorney General.",
+                "A report gives the date, why the event counts, a short plain description and whether internal use was involved.",
+                "If an incident poses an imminent risk of death or serious injury, the developer must tell the appropriate law enforcement or public safety authority within 24 hours.",
+             ]),
+            ("Disclosure statements",
+             "A large developer must file a disclosure statement with IEMA-OHS before developing, deploying or operating a frontier model in Illinois.", [
+                "The statement gives business names, Illinois office addresses, beneficial owners and contact people.",
+                "It is renewed every year, or when something material changes, and the developer pays a fee.",
+                "The list of filers is public.",
+             ]),
+            ("Independent audits",
+             "Every year, a large developer must have an independent third party audit whether it followed its own framework.", [
+                "The lead auditor signs the audit.",
+                "The developer must publish a summary and a redacted copy within 30 days of receiving the report.",
+                "Audits start on January 1, 2028.",
+             ]),
+            ("Frameworks and transparency reports",
+             "Developers must publish the same kinds of documents as in California: a safety framework and a transparency report for each model.", [
+                "A large developer must publish a framework from January 1, 2028.",
+                "Every frontier developer must publish a transparency report before or when it deploys a model, with summaries that are machine-readable.",
+             ]),
+            ("Internal-use risk summaries",
+             "A large developer must send IEMA-OHS written summaries of its catastrophic-risk assessments from internal use of its models.", [
+                "Summaries are due every three months, or on another schedule the agency agrees to.",
+             ]),
+            ("Penalties and enforcement",
+             "The Attorney General can seek up to $1 million for a first violation and up to $3 million for later ones.", [
+                "Disclosure-statement violations cost $1,000 a day, and IEMA-OHS handles those penalties.",
+                "There are no private lawsuits.",
+             ]),
+        ],
         name="Artificial Intelligence Safety Measures Act (SB 315)", status_base="Enacted",
         signed="2026-07-06", starts="2027-01-01",
         starts_note="Published safety frameworks and yearly independent audits start January 1, 2028.",
@@ -116,7 +264,33 @@ laws = [
         penalty="Up to $1 million for a first violation and up to $3 million for later ones. $1,000 a day for disclosure-statement violations.",
         enforcer="Illinois Attorney General. The Agency handles disclosure-statement penalties. No private lawsuits.",
         family="tfaia", nexus="il", sort=3, source_name="Illinois General Assembly, Public Act 104-0538", source_url=IL_PA),
-    law(id="eu_aia", grp="reporting", level="EU", jurisdiction="European Union", short="EU AI Act",
+    law(id="eu_aia", grp="reporting", level="EU", signed_label="Adopted", jurisdiction="European Union", short="EU AI Act",
+        measures=[
+            ("Covered models and providers",
+             "The Act covers providers that place a general-purpose AI model with systemic risk on the EU market.", [
+                "Systemic risk is presumed when a model was trained with more than 10^25 operations.",
+                "The European Commission can also designate models.",
+                "A provider must notify the EU AI Office without delay, and within two weeks, when a model meets or will meet the threshold.",
+                "Models already on the EU market before August 2, 2025 have until August 2, 2027.",
+             ]),
+            ("Serious incident reports",
+             "A provider must report a serious incident to the EU AI Office without undue delay, which the Code of Practice sets at 2 to 15 days.", [
+                "A serious incident is a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental-rights duties, or serious harm to property or the environment.",
+                "The Code of Practice adds serious cybersecurity breaches, such as stolen model weights or cyberattacks.",
+                "The first report is due within 2 days for critical infrastructure, 5 days for a serious cybersecurity breach, 10 days for a death and 15 days for other serious harm.",
+                "Updates follow at least every 4 weeks, and a final report within 60 days of resolution.",
+                "A report covers the start and end dates, the harm and who was affected, the chain of events, the model involved, the evidence, the response taken and recommended next steps.",
+                "Reports also go to national authorities where relevant.",
+             ]),
+            ("Documentation and evaluations",
+             "A provider must give the EU AI Office documentation of a model and its testing on request.", [
+                "The AI Office can also run its own evaluations.",
+             ]),
+            ("Penalties and enforcement",
+             "The European Commission, through the AI Office, can fine a provider up to 3% of worldwide annual turnover or €15 million, whichever is higher.", [
+                "Fines and Commission enforcement began on August 2, 2026.",
+             ]),
+        ],
         name="EU AI Act: general-purpose AI models with systemic risk", status_base="Enacted",
         signed="2024-06-13", starts="2025-08-02",
         starts_note="Fines and Commission enforcement began August 2, 2026. Models already on the EU market before August 2, 2025 have until August 2, 2027.",
@@ -131,6 +305,25 @@ laws = [
         family="eu", nexus="eu", sort=4, source_name="EUR-Lex, Regulation (EU) 2024/1689 (AI Act)", source_url=EU_AIA),
 
     law(id="ma_s3228", grp="pending", jurisdiction="Massachusetts", short="Massachusetts S.3228",
+        facts=[("Passed Senate", "July 24, 2026, inside an economic development bill"),
+               ("Status", "In a House–Senate conference committee since July 30, 2026. It dies if not passed by January 5, 2027."),
+               ("Would start", "July 2027, as reported")],
+        measures=[
+            ("Covered models and developers",
+             "The bill covers frontier developers, with extra duties for large developers.", [
+                "A frontier model is one trained with more than 10^26 operations.",
+                "A large frontier developer has more than $500 million in revenue.",
+             ]),
+            ("Critical safety incident reports",
+             "A frontier developer must report a critical safety incident to the Massachusetts Attorney General within 15 days of discovering it.", [
+                "The text follows California’s model, so we assume the same four-part definition of an incident.",
+                "We also assume a shorter notice for imminent risks, as in California.",
+             ]),
+            ("Independent evaluations",
+             "The bill requires an independent third-party evaluation of catastrophic risk at least every 120 days.", []),
+            ("Penalties and enforcement",
+             "Penalties run up to $1 million, then up to $3 million.", []),
+        ],
         name="Massachusetts frontier AI provisions (S.3228, Section 164)", status_base="Proposed",
         status_note="Passed the Senate July 24, 2026 inside an economic development bill. In a House–Senate conference committee since July 30. It dies if not passed by January 5, 2027.",
         starts="2027-07-01", starts_note="Reported start of July 2027, if enacted.",
@@ -198,6 +391,18 @@ laws = [
         summary="The pause would last until the Government Operations Agency certifies, with an independent verification organization’s check, that the developer can monitor and control AI systems that build more advanced AI.",
         family="info", nexus="ca", sort=11.8, source_name="California Legislature, SB 11 (2027–28), as introduced", source_url=CA_SB11),
     law(id="us_hr9477", grp="pending", level="Federal", jurisdiction="United States", short="AI Incident Reporting Act",
+        facts=[("Introduced", "June 25, 2026"),
+               ("Status", "Referred to the House Energy and Commerce Committee")],
+        measures=[
+            ("Covered models",
+             "The bill covers “covered models”, with thresholds that the Commerce Department would set by rule.", []),
+            ("Incident reports",
+             "A developer must report an incident to the US Department of Commerce within 7 days.", [
+                "Incidents include a model evading oversight or resisting shutdown, theft or attempted theft of model weights, offensive cyber capability, weapons uplift and near misses.",
+             ]),
+            ("Penalties and enforcement",
+             "Penalties run up to $2 million per violation, with each day counted separately.", []),
+        ],
         name="AI Incident Reporting Act (H.R. 9477)", status_base="Proposed",
         status_note="Introduced June 25, 2026 and referred to the House Energy and Commerce Committee.",
         covered="“Covered models”. The Commerce Department would set the thresholds by rule.",
@@ -206,6 +411,42 @@ laws = [
         penalty="Up to $2 million per violation, with each day counted separately",
         family="hr9477", nexus="us", sort=12, source_name="GovInfo, H.R. 9477 text", source_url=US_HR9477),
     law(id="us_safe_ai", grp="pending", level="Federal", jurisdiction="United States", short="SAFE AI Act (draft)",
+        facts=[("Draft released", "December 2, 2026, by Representatives Don Beyer, Sara Jacobs and Celeste Maloy"),
+               ("Status", "A discussion draft. It has not been introduced, so it has no bill number.")],
+        measures=[
+            ("Covered models and developers",
+             "The draft covers models trained with at least 10^26 operations and developers that spent at least $100 million on AI training in the past 12 months.", [
+                "Training compute counts later fine-tuning, and spending counts a developer’s affiliates.",
+                "CAISI, the Center for AI Standards and Innovation in the Commerce Department, can later designate other models by capability.",
+                "A company that builds a frontier model by modifying someone else’s is covered from $10 million.",
+             ]),
+            ("Safety incident reports",
+             "A developer must report a safety incident to CAISI within 72 hours of discovering it.", [
+                "Fifteen kinds of incident count, including crossing a capability threshold in the developer’s own safety framework, unauthorized access to or exfiltration of model weights, loss of control and deceptive interference with safety research.",
+                "They also include harm in a covered risk domain (weapons, offensive cyber, automated AI research, loss of control), death, serious injury or more than $500,000 in property damage, effects on critical infrastructure, cyberattacks and other events CAISI names by rule.",
+                "An imminent risk to life must be reported to law enforcement within 24 hours.",
+                "Sabotage of safety research during a training run or pre-deployment test must be reported within 1 hour, by phone if need be, and confirmed in writing within 24 hours.",
+                "A root-cause report is due within 60 days.",
+                "Incident reporting would begin 90 days after the bill became law.",
+             ]),
+            ("Safety frameworks and advance notice",
+             "A developer must publish a safety framework and give 30 days’ notice before a new frontier training run and before deployment.", []),
+            ("Embedded examiners",
+             "CAISI would station examiners at developers.", []),
+            ("Notice to affected third parties",
+             "A developer must notify affected third parties within 72 hours.", []),
+            ("Emergency orders",
+             "The Commerce Secretary may order a halt or recall in an emergency.", []),
+            ("Liability and state law",
+             "Developers would be liable for foreseeable harm to third parties, and stricter state laws would stay in place.", []),
+            ("Penalties and enforcement",
+             "CAISI can impose penalties of up to $10 million a day for the most serious violations.", [
+                "Filing failures cost up to $100,000 a day.",
+                "Breaking the safety framework or the minimum requirements costs up to $1 million a day.",
+                "Knowing or willful violations, and breaking an emergency order, cost up to $10 million a day.",
+                "The Attorney General collects unpaid penalties.",
+             ]),
+        ],
         name="Safe and Accountable Federal Evaluations of Artificial Intelligence Act (SAFE AI Act), discussion draft", status_base="Proposed",
         status_note="A discussion draft from Reps. Don Beyer, Sara Jacobs and Celeste Maloy, released December 2, 2026 after an outline on November 19. Not yet introduced, so it has no bill number. Incident reporting would start 90 days after it became law.",
         starts="", starts_note="Incident reporting would begin 90 days after enactment.",
@@ -221,6 +462,20 @@ laws = [
         summary="Would also require published safety frameworks, 30 days’ notice before a new frontier training run and before deployment, CAISI examiners stationed at developers, notice to affected third parties within 72 hours, and a root-cause report within 60 days. It would let the Commerce Secretary order a halt or recall in an emergency, make developers liable for foreseeable harm to third parties, and leave stricter state laws in place.",
         family="safe_ai", nexus="us", sort=12.5, source_name="Rep. Sara Jacobs, SAFE AI Act discussion draft (PDF)", source_url=US_SAFE_AI),
     law(id="us_frontier", grp="pending", level="Federal", jurisdiction="United States", short="FRONTIER Act",
+        facts=[("Introduced", "July 23, 2026")],
+        measures=[
+            ("Covered models and developers",
+             "The bill covers models trained with more than 10^26 operations, with tiers set by revenue and AI spending.", []),
+            ("Critical safety incident reports",
+             "Developers would report critical safety incidents to the US Department of Commerce, under a new Under Secretary for AI Security.", [
+                "We did not confirm the exact definition of an incident or the deadline.",
+                "Independent verifiers would refer imminent catastrophic risk to Commerce within 72 hours.",
+             ]),
+            ("Preemption of state rules",
+             "The bill would stop states from adding new duties on frontier transparency, audits and incident reporting.", []),
+            ("Penalties and enforcement",
+             "Penalties run up to $1 million per violation per day.", []),
+        ],
         name="FRONTIER Act (H.R. 9925)", status_base="Proposed",
         status_note="Introduced July 23, 2026. It would stop states from adding new duties on frontier transparency, audits and incident reporting.",
         covered="Models over 10^26 operations, with tiers set by revenue and AI spending.", compute_exp=26,
@@ -230,6 +485,16 @@ laws = [
         penalty="Up to $1 million per violation per day",
         family="info", nexus="us", sort=13, source_name="Congress.gov, H.R. 9925 (FRONTIER Act)", source_url=US_HR9925),
     law(id="us_armsa", grp="pending", level="Federal", jurisdiction="United States", short="AI Risk Management and Security Act",
+        facts=[("Introduced", "September 2026, by Senators Warner, Schatz and Kim, as S. 5576"),
+               ("Status", "A request to pass it by unanimous consent was blocked in the Senate on September 29, 2026.")],
+        measures=[
+            ("Safety plans and incident reports",
+             "The bill requires safety plans and incident reports, due within 30 days, or within 72 hours for an imminent national security threat.", []),
+            ("AI Safety Board",
+             "The bill would create an AI Safety Board at the Commerce Department.", []),
+            ("Not confirmed",
+             "We did not confirm who the bill covers, who would receive reports or what the penalties are.", []),
+        ],
         name="AI Risk Management and Security Act of 2026 (Senate)", status_base="Proposed",
         status_note="Introduced in September 2026 by Senators Warner, Schatz and Kim as S. 5576. A request to pass it by unanimous consent was blocked in the Senate on September 29, 2026.",
         covered="Not confirmed.", trigger="Would require safety plans and incident reports.",
@@ -237,18 +502,89 @@ laws = [
         recipient="Not confirmed. The bill would create an AI Safety Board at Commerce.", penalty="Not confirmed",
         family="info", nexus="us", sort=14, source_name="Congress.gov, S. 5576", source_url=US_S5576),
     law(id="mi_hb4668", grp="pending", jurisdiction="Michigan", short="Michigan HB 4668",
+        facts=[("Introduced", "June 24, 2025"),
+               ("Status", "In a House committee, with no floor vote")],
+        measures=[
+            ("Covered developers",
+             "The bill covers “large developers” of foundation models, defined by how much they spend on computing power.", []),
+            ("Safety protocols, audits and whistleblower protection",
+             "The bill requires published safety and security protocols, risk assessments, third-party audits and whistleblower protection.", []),
+            ("Not confirmed",
+             "We did not confirm whether the bill requires incident reports.", []),
+        ],
         name="Michigan AI Safety and Security Transparency Act (HB 4668)", status_base="Proposed",
         status_note="Introduced June 24, 2025. Still in a House committee, with no floor vote.",
         covered="“Large developers” of foundation models, defined by compute spending.",
         trigger="Would require published safety and security protocols, risk assessments, third-party audits and whistleblower protection. We did not confirm an incident-reporting duty.",
         family="none", nexus="mi", sort=15, source_name="Michigan Legislature, HB 4668", source_url=MI),
     law(id="nj_a5275", grp="pending", jurisdiction="New Jersey", short="New Jersey A.5275",
-        name="New Jersey frontier AI bill (A.5275)", status_base="Proposed",
-        status_note="Listed by one outside tracker as introduced June 15, 2026 and sent to an Assembly committee. We did not check the bill text.",
-        covered="Per the tracker: large frontier developers with over $100 million in revenue.",
-        trigger="Not confirmed.",
-        family="none", nexus="nj", sort=16, source_name="New Jersey Legislature, A.5275 text", source_url=NJ_A5275),
+        facts=[("Introduced", "June 15, 2026, by Assemblyman Andrew Macurdy"),
+               ("Status", "Sent to an Assembly committee, according to one outside tracker"),
+               ("Would start", "Six months after it is enacted. Most of it would expire five years later.")],
+        measures=[
+            ("Covered models and developers",
+             "The bill covers large frontier developers with users in New Jersey: those with more than $100 million in yearly revenue that train models with more than 10^26 operations.", [
+                "A frontier model is a foundation model trained with more than 10^26 integer or floating-point operations, counting fine-tuning, reinforcement learning and other material modifications.",
+                "A large frontier developer is one that, with its affiliates, had more than $100 million in gross revenue in the previous calendar year.",
+                "Catastrophic harm is the death or serious injury of 25 or more people, or $1 billion in property damage, from a single incident involving a frontier model.",
+                "The harm must come from a model giving expert-level help with an illegal firearm, a lethal autonomous weapon, a chemical, biological, radiological or nuclear weapon or an explosive device, committing murder, assault or theft without meaningful human oversight, or evading the control of its developer or user.",
+             ]),
+            ("Risk management protocols",
+             "A large developer must write and follow protocols to assess and reduce the risk of its frontier models contributing to catastrophic harm.", [
+                "The protocols cover the development, storage, use and deployment of a frontier model.",
+                "The developer must review them every year and update them as appropriate.",
+             ]),
+            ("Risk management disclosure",
+             "Every year, a large developer must send the Attorney General a written explanation of those protocols.", [
+                "The Attorney General must require the disclosure to map the developer’s actions to the suggested actions in the latest NIST AI Risk Management Framework, or to a use-case profile based on it.",
+                "For each suggested action, the developer must say whether it is relevant, whether it was adopted, how it was implemented or why it was not, and who is responsible for it.",
+                "The developer must mark the sections that a generative AI system wrote, edited or contributed to.",
+                "The Attorney General may switch to other standards if the NIST framework is out of date and no longer being updated.",
+             ]),
+            ("New model risk disclosure",
+             "A large developer must send the Attorney General a risk disclosure before or when it deploys a new or substantially modified frontier model.", [
+                "The disclosure gives the developer’s assessments of catastrophic risk from the model, in enough detail for a third party to replicate them exactly.",
+                "It also gives the results, the extent to which third-party evaluators were involved, and the other steps taken under the Attorney General’s rules.",
+             ]),
+            ("Publication of disclosures",
+             "The Attorney General must publish every disclosure on the Department of Law and Public Safety’s website.", [
+                "Redactions are allowed to protect trade secrets, cybersecurity, public safety, employees’ privacy or national security, or to comply with other law.",
+             ]),
+            ("Audits",
+             "The Attorney General may audit a large developer for compliance, or hire a private firm to do it.", [
+                "The Attorney General acts in consultation with the New Jersey Office of Homeland Security and Preparedness, here and in writing the rules.",
+             ]),
+            ("No incident reports",
+             "The bill does not require incident reports. It defines a critical safety incident, in the same four parts as California SB 53, but attaches no reporting duty to it.", []),
+            ("Penalties and enforcement",
+             "The Attorney General can collect a civil penalty of $100,000 for each violation.", [
+                "A penalty applies when a large developer fails to submit a required disclosure, or makes a materially false or misleading statement in one.",
+                "A statement about catastrophic risk that is found to be reasonable and made in good faith is exempt.",
+             ]),
+            ("Expiry and review",
+             "Most of the bill would expire five years after it takes effect.", [
+                "At least one year before then, the Attorney General must send the Legislature recommended revisions to the bill’s definitions and other provisions.",
+             ]),
+        ],
+        name="New Jersey A.5275: risk disclosures to the Attorney General", status_base="Proposed",
+        status_note="Introduced June 15, 2026 by Assemblyman Andrew Macurdy. It requires no incident reports.",
+        starts_note="Would take effect six months after it is enacted, and most of it would expire five years later.",
+        citation="Assembly Bill 5275, 222nd Legislature, as introduced",
+        covered="Large frontier developers that have users in New Jersey. A frontier developer has trained a model with more than 10^26 operations; a large one had more than $100 million in gross revenue in the previous year, counting affiliates.",
+        compute_exp=26,
+        trigger="No incident reports. The bill defines a “critical safety incident” in the same four parts as California but attaches no reporting duty to it. It would require risk protocols, a yearly risk management disclosure and a new model risk disclosure for each new or substantially modified frontier model.",
+        recipient="New Jersey Attorney General", penalty="$100,000 per violation", enforcer="New Jersey Attorney General",
+        family="none", nexus="nj", sort=16, source_name="New Jersey Legislature, A.5275 as introduced", source_url=NJ_A5275),
     law(id="oh_hb628", grp="pending", jurisdiction="Ohio", short="Ohio HB 628",
+        facts=[("Introduced", "December 11, 2025"),
+               ("Status", "In the House Technology and Innovation Committee. Hearings were held in March 2026.")],
+        measures=[
+            ("Voluntary verification",
+             "The bill lets the Attorney General license independent verification organizations, and AI developers could choose to be verified.", [
+                "Verification is voluntary.",
+                "The bill has no incident-reporting duty.",
+             ]),
+        ],
         name="Ohio HB 628 (independent verification organizations)", status_base="Proposed",
         status_note="Introduced December 11, 2025. In the House Technology and Innovation Committee; hearings held March 2026.",
         covered="AI developers that choose to be verified.",
@@ -598,8 +934,8 @@ sources = [
          used_for="Proposed federal incident reporting to CAISI within 72 hours"),
     dict(id="src32", kind="News", title="Rogue Agent Incident Dashboard", publisher="Nightingale", url="https://nightingaleai.org/incidents/",
          used_for="Real incidents to step through in the Incident Explorer"),
-    dict(id="src13", kind="Bill", title="A.5275 text", publisher="New Jersey Legislature", url=NJ_A5275,
-         used_for="New Jersey proposed bill"),
+    dict(id="src13", kind="Bill", title="A.5275, as introduced", publisher="New Jersey Legislature", url=NJ_A5275,
+         used_for="New Jersey proposed bill: covered developers, required disclosures, penalties"),
     # Executive actions and official guidance
     dict(id="src14", kind="Executive action", title="Executive Order 14365, Ensuring a National Policy Framework for AI", publisher="Federal Register", url=US_EO14365,
          used_for="Federal challenges to state AI laws"),
@@ -751,28 +1087,92 @@ AMENDS = {
         ("Penalties", "Up to $1 million per violation, for large developers only",
          "Up to the greater of $1 million or a share of global revenue (still blank) per violation per day, for any frontier developer, plus court orders. After a court judgment, up to the greater of $3 million or a share of revenue (also blank)"),
     ], adds=[
-        "A new tier, “very large frontier developers”: those spending over $1 billion a year on frontier models",
-        "Monthly public “frontier visibility reports” from May 5, 2027: the top model’s capabilities, a staff survey on how AI affects research productivity, and how compute is split",
-        "Independent verification of those reports from October 1, 2028",
-        "A cap on the share of compute used for frontier R&D, from April 1, 2027 (the share is still blank)",
-        "A waiting period before a newly changed model can be used for R&D (the number of days is still blank)",
-        "Cal OES reviews the cap every three months from July 1, 2027, and can change it by regulation",
+        ("Very large frontier developers",
+         "The bill creates a new tier: frontier developers that spent more than $1 billion on frontier model work in the past 12 months.", [
+            "Spending counts research, development, evaluation and security, including staff pay, equity and computing costs, across a developer and its affiliates.",
+         ]),
+        ("Frontier visibility reports",
+         "A very large developer must publish a report every month on its top model’s capabilities, its researchers’ use of AI and how it uses its computing power.", [
+            "The first report is due by May 5, 2027, and one is due on the fifth day of each month after that.",
+            "Each report assesses the developer’s most capable frontier model, released or not, for capabilities relevant to catastrophic or security risk.",
+            "It gives the results of a voluntary, anonymous survey asking research staff how far frontier models raised or lowered their productivity.",
+            "It shows total computing power and the shares used for serving customers, safety and security, research and development, and other work.",
+            "A material change must be published in a supplement within 10 days.",
+            "Reports may be redacted to protect trade secrets, cybersecurity, public safety or national security, but the unredacted version goes to Cal OES.",
+         ]),
+        ("Independent verification",
+         "From October 1, 2028, a report counts only if an independent verification organization has verified it.", [
+            "The report must name the verifier and say which parts it verified.",
+            "The bill also states an intent to have embedded evaluators verify the reports and the limits below.",
+         ]),
+        ("Computing cap on research and development",
+         "From April 1, 2027, a very large developer may use only a set share of its computing power for frontier research and development. The share is still blank.", [
+            "Cal OES must review the cap every three months from July 1, 2027.",
+            "By regulation, Cal OES may change the cap, or replace or add to it with other measures needed to keep capabilities from advancing faster than risks can be managed.",
+         ]),
+        ("Waiting period for changed models",
+         "For a set number of days after a model’s weights last changed, a very large developer may not use the model for its own research and development. The number is still blank.", [
+            "In that period the model may only be trained, evaluated, served to customers or run for safety and security.",
+            "The developer also may not use what the model produces in that period to materially improve model architectures or training.",
+            "The rule starts on April 1, 2027.",
+         ]),
     ], keeps="SB 53’s incident definition, its 15-day reporting deadline and its 24-hour rule for imminent risk stay the same. Reports would still go to Cal OES, and the Attorney General would still enforce."),
     "ca_sb11": dict(base="ca_sb53", intro="Adds one section to SB 53’s chapter.", changes=[], adds=[
-        "A pause on training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without documented human review and sign-off before each round",
-        "The pause applies only to frontier developers incorporated or headquartered in California, wherever their computers are",
-        "It ends for a developer when the Government Operations Agency certifies, with an independent check, that the developer can monitor and control such systems",
-        "Penalties of up to $1 million a day, sought by the Attorney General, and loss of California’s R&D tax credit after a court judgment",
-        "Exemptions for air-gapped safety research and for federal defense or intelligence contracts",
+        ("Pause on automated self-improvement",
+         "A California-based frontier developer must pause training, fine-tuning or commercial deployment in which a model modifies itself or trains a successor without human sign-off.", [
+            "The pause covers an automated process in which a frontier model repeatedly modifies its own source code, weights or architecture, or trains a successor model.",
+            "It applies unless a person evaluates and explicitly authorizes each training round, with documentation.",
+            "It covers developers incorporated or headquartered in California, wherever their computing infrastructure is.",
+         ]),
+        ("Exemptions",
+         "Contained safety research and federal defense or intelligence work are exempt.", [
+            "Air-gapped safety, alignment or interpretability research is exempt if the model’s weights and outputs are not commercially deployed or connected to outside networks.",
+            "Work under an active contract with the US Department of War or a US intelligence agency is exempt.",
+         ]),
+        ("Ending the pause",
+         "The pause lasts until the Government Operations Agency certifies that the developer can monitor and control AI systems that build more advanced AI.", [
+            "The certification goes to the Legislature in writing and rests on verification by an independent verification organization.",
+         ]),
+        ("Penalties and enforcement",
+         "The Attorney General can seek up to $1 million for each day of noncompliance.", [
+            "After a final judgment, the developer loses California’s research and development tax credit for that year and for as long as the violation continues.",
+            "The Franchise Tax Board also takes back credits claimed for years in which a violation occurred.",
+         ]),
     ], keeps="Nothing already in SB 53 is changed, and the bill requires no incident reports."),
     "ca_sb13": dict(base="ca_sb53", intro="A separate new chapter that applies to frontier developers as SB 53 defines them.", changes=[], adds=[
-        "Every frontier developer must contract with an independent verification organization for ongoing oversight, with full access",
-        "The Government Operations Agency sets outcome, practice and security standards",
-        "The verification organization reports directly to the agency; the developer cannot edit or delay its reports",
-        "The verification organization investigates major incidents and checks that problems were fixed",
-        "Developers must disclose how they use AI to build AI, including recursive self-improvement",
-        "Developers must keep a tested emergency shutdown plan that works even if normal controls fail",
-        "A civil penalty, with the amount still blank, recovered by the Attorney General",
+        ("Independent verification organizations",
+         "Every frontier developer must contract with an independent verification organization (IVO) and submit to its ongoing oversight.", [
+            "The developer must give the IVO access to its data, models, systems, employees, training environments and records, including physical access when needed.",
+            "The IVO reviews the developer’s AI systems through development, internal testing, internal use and public release.",
+            "Its regular evaluations cover safety and risk, model development, misuse, incident response and emergency plans.",
+            "The developer may not reduce the IVO’s access, interfere with it or retaliate against it.",
+         ]),
+        ("Reports to the Government Operations Agency",
+         "The IVO sends each evaluation straight to the Government Operations Agency as an unredacted report.", [
+            "The developer may not edit, redact or delay a report.",
+            "A senior official of the developer must review each report and certify that the IVO had the required access and complete, accurate information.",
+            "The agency keeps unredacted reports confidential. A redacted public version may be published.",
+         ]),
+        ("State safety standards",
+         "The Government Operations Agency must set outcome, practice and security standards for frontier models.", [
+            "Outcome standards set acceptable risk levels that a developer must show it has met.",
+            "Practice standards require specific safety measures where they are needed to meet an outcome standard.",
+            "Security standards protect model weights, source code, credentials and training infrastructure from theft or unauthorized access.",
+         ]),
+        ("Recursive self-improvement disclosures",
+         "A developer must disclose to its IVO and the agency how it uses AI to design, train, test and improve other AI systems.", [
+            "It must report how much of its AI development is done by automated systems, and set measurable thresholds for that automation.",
+            "The IVO reviews training environments, runs extra evaluations when a system reaches a significant level of automation in its own development, and checks that the developer can monitor, control and stop such systems.",
+            "If a developer cannot show adequate safeguards, the IVO must promptly notify the agency, which may refer the matter to the Attorney General.",
+         ]),
+        ("Risk containment protocols",
+         "A developer must keep a protocol that lets it shut down and contain its frontier models in an emergency, even if its normal controls fail.", [
+            "The IVO tests the protocol on an ongoing basis and reports the results to the agency.",
+         ]),
+        ("Penalties and enforcement",
+         "The Attorney General can seek a civil penalty for a violation. The amount is still blank.", [
+            "The agency may refer suspected violations to the Attorney General.",
+         ]),
     ], keeps="Nothing already in SB 53 is changed, and developers send no incident reports to the state under this bill."),
 }
 # A change is (topic, now, would[, note]), or a dict with "sub": a list of (label, now, would) for a
@@ -783,7 +1183,7 @@ def _change(c):
                     sub=[dict(label=x[0], now=x[1], would=x[2]) for x in c["sub"]])
     return dict(topic=c[0], now=c[1], would=c[2], note=(c[3] if len(c) > 3 else ""), sub=[])
 # The new measures, grouped for reading: (heading, indexes into that bill's "adds" list).
-ADD_GROUPS = {'ca_sb27': [('Who it covers', [0]), ('Reporting', [1, 2]), ('Limits on development', [3, 4, 5])], 'ca_sb11': [('The pause', [0, 1, 4]), ('Ending the pause', [2]), ('Enforcement', [3])], 'ca_sb13': [('Independent oversight', [0, 2, 3]), ('Standards', [1]), ('Developer duties', [4, 5]), ('Enforcement', [6])]}
+ADD_GROUPS = {}
 # A bill whose "adds" is already a list of group tuples is flattened here, and its groups kept.
 for _id, _a in AMENDS.items():
     if _a["adds"] and isinstance(_a["adds"][0], tuple):

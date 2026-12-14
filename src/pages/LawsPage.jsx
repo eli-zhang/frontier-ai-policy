@@ -1,10 +1,51 @@
 import { useRef, useState } from 'react';
 import { DATA, lawGroup, GROUP_LABEL } from '../lib/model.js';
 import { shortDate, bySort, Rich, ExtLink } from '../lib/util.jsx';
-import { LawBadge, Pillar, Pairs } from '../components/Bits.jsx';
+import { longDate } from '../lib/rules.js';
+import { LawBadge, Pillar } from '../components/Bits.jsx';
 import { usePaged, Pager } from '../components/Pager.jsx';
 import JumpBar from '../components/JumpBar.jsx';
 import { replaceRoute, slugOf, Link } from '../router.jsx';
+
+// The short facts under a law's title, as label and value pairs. An enacted law's dates come from its
+// own fields, so "Starts" turns into "Started" once the chosen date reaches it; a bill lists its own.
+function headerFacts(l, asof) {
+  const rows = [];
+  if (l.grp !== 'pending') {
+    if (l.introduced) rows.push(['Introduced', l.introduced]);
+    if (l.signed) rows.push([l.signed_label || 'Signed', longDate(l.signed)]);
+  }
+  rows.push(...(l.facts || []));
+  if (l.grp !== 'pending' && l.starts) rows.push([l.starts <= asof ? 'Started' : 'Starts', longDate(l.starts)]);
+  return rows;
+}
+
+// Measures in named groups. A group with a summary shows it, and keeps any items behind a "Details"
+// toggle; a group without one lists its items. `plain` is the fallback list when there are no groups.
+function MeasureGroups({ groups, plain = [] }) {
+  return (
+    <div className="fr-adds">
+      {groups && groups.length
+        ? groups.map((g) => (
+          <div key={g.title} className="fr-add-group">
+            <h5>{g.title}</h5>
+            {g.summary ? (
+              <>
+                <p className="fr-add-sum"><Rich text={g.summary} /></p>
+                {g.items.length > 0 && (
+                  <details className="fr-chg-more">
+                    <summary aria-label={'Details: ' + g.title}>Details</summary>
+                    <ul className="fr-ag-items">{g.items.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>
+                  </details>
+                )}
+              </>
+            ) : <ul className="fr-ag-items">{g.items.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>}
+          </div>
+        ))
+        : <ul className="fr-ag-items">{plain.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>}
+    </div>
+  );
+}
 
 // For a bill that amends or builds on an earlier law, two sections: the new measures it adds, then
 // each rule it changes, shown as now and then. The line on how the bill relates to the earlier law
@@ -24,25 +65,7 @@ function Changes({ law, base, onOpen }) {
       {a.adds.length > 0 && (
         <Pillar icon="scope" title="New measures">
           {a.changes.length === 0 && intro}
-          <div className="fr-adds">
-            {a.add_groups && a.add_groups.length
-              ? a.add_groups.map((g) => (
-                <div key={g.title} className="fr-add-group">
-                  <h5>{g.title}</h5>
-                  {/* A group with a summary shows it, and keeps its items behind a toggle. */}
-                  {g.summary ? (
-                    <>
-                      <p className="fr-add-sum"><Rich text={g.summary} /></p>
-                      <details className="fr-chg-more">
-                        <summary aria-label={'Details: ' + g.title}>Details</summary>
-                        <ul className="fr-ag-items">{g.items.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>
-                      </details>
-                    </>
-                  ) : <ul className="fr-ag-items">{g.items.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>}
-                </div>
-              ))
-              : <ul className="fr-ag-items">{a.adds.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>}
-          </div>
+          <MeasureGroups groups={a.add_groups} plain={a.adds} />
         </Pillar>
       )}
       {a.changes.length > 0 && (
@@ -151,27 +174,15 @@ export default function LawsPage({ asof, sub, status, setStatus, onExploreBills 
             <header className="fr-insp-head">
               <div className="fr-insp-top"><span className="fr-eyebrow">{(sel.jurisdiction + ' · ' + kind(sel)).toUpperCase()}</span><LawBadge law={sel} asof={asof} /></div>
               <h3 className="fr-insp-title">{sel.name}</h3>
-              {(sel.signed || sel.starts) && <div className="fr-insp-meta fr-mono">{sel.signed && <span>Signed {shortDate(sel.signed)}</span>}{sel.starts && <span className="fr-strong">Starts {shortDate(sel.starts)}</span>}</div>}
-              {/* A bill with listed facts (when it was introduced, whether it is an urgency bill) shows those; others show their notes. */}
-              {sel.facts && sel.facts.length > 0
-                ? <dl className="fr-facts">{sel.facts.map(([k, v]) => [<dt key={k + 't'}>{k}</dt>, <dd key={k + 'd'}>{v}</dd>])}</dl>
-                : (
-                  <>
-                    {sel.status_note && <p className="fr-note">{sel.status_note}</p>}
-                    {sel.starts_note && <p className="fr-note">{sel.starts_note}</p>}
-                  </>
-                )}
+              {/* Every law and bill shows the same short facts; a note is the fallback for one with none. */}
+              {headerFacts(sel, asof).length > 0
+                ? <dl className="fr-facts">{headerFacts(sel, asof).map(([k, v]) => [<dt key={k + 't'}>{k}</dt>, <dd key={k + 'd'}>{v}</dd>])}</dl>
+                : sel.status_note && <p className="fr-note">{sel.status_note}</p>}
             </header>
-            {/* A bill that amends an earlier law is shown as new measures and changes; the usual sections would repeat them. */}
-            {sel.amends ? <Changes law={sel} base={DATA.laws.find((l) => l.id === sel.amends.base)} onOpen={pick} /> : (
-              <>
-                <Pillar icon="scope" title="Coverage and criteria"><Pairs items={[['Covers', sel.covered && <Rich text={sel.covered} />], ['Triggers a report', sel.trigger && <Rich text={sel.trigger} />]]} /></Pillar>
-                <Pillar icon="send" title="What must be sent, and where">
-                  <Pairs items={[['Deadline', sel.deadline], ['Urgent cases', sel.imminent], ['Send to', sel.recipient]]} />
-                </Pillar>
-                <Pillar icon="shield" title="Enforcement"><Pairs items={[['Maximum penalty', sel.penalty], ['Enforced by', sel.enforcer], ['Also', sel.summary]]} /></Pillar>
-              </>
-            )}
+            {/* Every law and bill is described the same way: named measures, each with a one-sentence summary
+                and optional details. A bill that amends an earlier law also lists what it would change. */}
+            {sel.amends ? <Changes law={sel} base={DATA.laws.find((l) => l.id === sel.amends.base)} onOpen={pick} />
+              : <Pillar icon="scope" title="Measures"><MeasureGroups groups={sel.measures} /></Pillar>}
             <footer className="fr-insp-foot">
               {sel.citation && <p className="fr-note">{sel.citation}</p>}
               <p className="fr-src">Source: <ExtLink url={sel.source_url}>{sel.source_name}</ExtLink></p>
