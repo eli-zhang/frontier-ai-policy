@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 
 export const PAGES = [
-  { id: 'home', label: 'Dashboard' },
+  { id: 'home', label: 'Incident Explorer' },
   { id: 'timeline', label: 'Timeline' },
   { id: 'laws', label: 'Laws' },
   { id: 'filings', label: 'Required filings' },

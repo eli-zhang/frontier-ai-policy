@@ -26,7 +26,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Clean addresses on the live site; a VITE_ROUTER=hash build (artifact preview) uses #name.
 const HASH = process.argv.includes('--hash');
-const ROUTES = ['', 'timeline', 'laws', 'laws/il-sb315', 'filings', 'agencies', 'agencies/eu-aia', 'sources'];
+const ROUTES = ['', 'timeline', 'laws', 'laws/il-sb315', 'laws/ca-ab1', 'filings', 'agencies', 'agencies/eu-aia', 'sources'];
 const visit = (r) => {
   if (HASH) { w.location.hash = r.replace('/', '-'); return; }
   w.history.pushState(null, '', '/' + r);

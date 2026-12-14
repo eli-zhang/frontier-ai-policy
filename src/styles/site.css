@@ -758,3 +758,82 @@ fieldset.fr-field{gap:10px}
 .fr-ex-date legend{float:left;width:100%;padding:0;margin-bottom:2px;font-size:14px;font-weight:600}
 .fr-ex-date .fr-toggle{display:flex;align-items:center;font-size:15px}
 .fr-ex-date input{margin:0;flex:none}
+
+/* Agency powers: one row per agency, with a one-line summary per law. In the reading panel
+   every law has the same groups (receives, can do, limits, public). Proposed bills are muted
+   and carry the underlined "Proposed" label used elsewhere for key 2. */
+.fr-agencies td{vertical-align:top}
+.fr-ag-duties{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fr-ag-duties li{display:grid;gap:1px;font-size:14px;line-height:1.45}
+.fr-ag-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.fr-ag-law{font-weight:600}
+.fr-ag-sum{color:var(--color-fg-muted)}
+.fr-ag-duties li.is-proposed .fr-ag-law{font-weight:500;color:var(--color-fg-muted)}
+.fr-ag-prop{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);border-bottom:1px solid currentColor;line-height:1.3}
+.fr-ag-about{margin:6px 0 0;color:var(--color-fg-muted)}
+/* The panel's grid gap is 22px; pull the law list up so it sits 12px below the header rule, the same as its own bottom padding. */
+.fr-ag-laws{margin:-10px 0 0;padding:0 0 12px;border-bottom:1px solid var(--color-border-line);display:grid;gap:12px}
+.fr-ag-laws ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fr-ag-laws li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
+.fr-ag-bills{margin:0;padding:0;border:0;min-width:0;display:grid;gap:8px}
+.fr-ag-bills legend{float:left;width:100%;padding:0;margin-bottom:2px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted)}
+.fr-ag-bills .fr-toggle{display:flex;align-items:center;gap:10px;font-size:14px}
+.fr-ag-bills input{margin:0;flex:none;width:18px;height:18px}
+.fr-ag-bills .fr-ag-lawname{flex:1;font-weight:500}
+.fr-ag-lawname{font-weight:600}
+.fr-ag-group{display:grid;gap:6px;padding-top:16px}
+.fr-ag-group h4{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.fr-ag-items{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.55;max-width:68ch}
+.fr-ag-items li::marker{color:var(--color-fg-muted)}
+.fr-ag-tags{display:block;font-size:12.5px;line-height:1.4;color:var(--color-fg-muted)}
+.fr-inspector .fr-ag-group+.fr-insp-foot{margin-top:18px}
+
+/* Agency powers: the bill picker, and the split between current law and what picked bills add. */
+.fr-ag-left{margin:0;font-size:14px;line-height:1.5;color:var(--color-fg-muted)}
+.fr-ag-sub{display:grid;gap:4px}
+.fr-ag-sub h5{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);line-height:1.5}
+.fr-ag-sub.is-add{margin-top:8px;padding:8px 0 8px 12px;border-left:3px solid var(--c1)}
+.fr-ag-sub.is-add h5{color:var(--c1)}
+.fr-ag-sub.is-add .fr-ag-items{list-style-type:"+  "}
+.fr-ag-sub.is-add .fr-ag-items li::marker{color:var(--c1);font-weight:600}
+.fr-ag-none{margin:0;font-size:14px;color:var(--color-fg-muted)}
+
+/* Laws page: what an amending bill changes. Each rule is shown as "now" and under the bill. */
+.fr-chg-intro{margin:0;font-size:14px;line-height:1.55}
+.fr-chg{display:grid}
+.fr-chg-row{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--color-border-line)}
+.fr-chg-row:first-child{border-top:0;padding-top:2px}
+.fr-chg-row h5{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+.fr-chg-row dl{margin:0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:3px 12px;font-size:14px;line-height:1.5}
+.fr-chg-row dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);padding-top:3px}
+.fr-chg-row dt.is-new{color:var(--c1)}
+.fr-chg-row dd{margin:0}
+.fr-chg-row dd.is-now{color:var(--color-fg-muted)}
+@media (max-width:520px){.fr-chg-row dl{grid-template-columns:72px minmax(0,1fr)}}
+
+/* Timeline table: proposed rows are grey and lead with the underlined "Proposed" label. */
+.fr-tl-prop{margin-right:10px}
+@media (min-width:900px){.fr-dates td:nth-child(2){white-space:nowrap}}
+
+/* Home page notice pointing to the new California bills: a slim strip with a navy rule. */
+.fr-notice{margin:0;padding:10px 16px;border:1px solid var(--color-border-line);border-left:3px solid var(--c1);background:var(--color-bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;font-size:14px;line-height:1.5}
+.fr-notice a{white-space:nowrap;font-weight:600}
+/* A rule broken into parts: indented, each part with its own now-and-then pair. */
+.fr-chg-sub{display:grid;gap:10px;margin-top:4px;padding-left:12px;border-left:2px solid var(--color-border-line)}
+.fr-chg-sub>div{display:grid;gap:3px}
+.fr-chg-sub h6{margin:0;font-size:14px;font-weight:500;line-height:1.4}
+.fr-chg-note{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--color-fg-muted)}
+.fr-chg-more{margin-top:4px}
+.fr-chg-more>summary{cursor:pointer;font-size:14px;color:var(--fr-primary);width:max-content}
+.fr-chg-more[open]>summary{margin-bottom:8px}
+/* Laws page: a bill's new measures, in groups named after each measure and divided like the changed rules. */
+.fr-adds{display:grid}
+/* Items are marked with a small navy square, like the status markers elsewhere on the site. */
+.fr-adds .fr-ag-items{list-style:none;padding-left:0}
+.fr-adds .fr-ag-items li{position:relative;padding-left:16px}
+.fr-adds .fr-ag-items li::before{content:"";position:absolute;left:0;top:.56em;width:6px;height:6px;background:var(--c1)}
+.fr-add-group{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--color-border-line)}
+.fr-add-group:first-child{border-top:0;padding-top:2px}
+.fr-add-group:last-child{padding-bottom:0}
+.fr-add-group h5{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+.fr-add-sum{margin:0;font-size:14px;line-height:1.55;max-width:68ch}

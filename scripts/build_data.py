@@ -141,21 +141,21 @@ laws = [
         family="tfaia", nexus="ma", sort=10, source_name="Massachusetts Legislature, S.3228 text", source_url=MA_BILL),
     law(id="ca_ab1", grp="pending", jurisdiction="California", short="California AB 1",
         name="ASSURE Act: AI Safety Standards, Uniform Review, and Enforcement Act (AB 1)", status_base="Proposed",
-        status_note="Introduced December 7, 2026 by Assemblymember Rebecca Bauer-Kahan, with Senator Padilla and Speaker Rivas as coauthors. It rewrites SB 53. Some amounts, such as the property-damage line and the revenue share in penalties, are still blank.",
+        status_note="Introduced December 7, 2026 by Assemblymember Rebecca Bauer-Kahan, with Senator Padilla as principal coauthor and Assembly Member Rivas as coauthor. It rewrites SB 53. Some amounts, such as the property-damage line and the revenue share in penalties, are still blank.",
         starts="", starts_note="An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
         citation="Would amend Cal. Bus. & Prof. Code § 22757.10 and following, and add Gov. Code § 8586.51",
         covered="Any foundation model trained with more than 10^25 operations, counting fine-tuning, reinforcement learning and synthetic-data generation, or any model that has, or is reasonably likely to have, a dangerous capability at any size. Developers that, with affiliates, spent under $10 million on frontier model R&D in the past 12 months are left out. “Large” frontier developers spent over $100 million.",
         compute_exp=25,
-        trigger="A “critical safety incident” would include, with no injury needed: unauthorized access to, change of or transfer of unreleased model weights; and, while the model is using a dangerous capability, impairing someone else’s computer systems, weakening safeguards (by concealing its actions, deceiving people or resisting shutdown), recursive self-improvement, or running copies of itself or moving its weights to outside systems without authorization. Death or serious injury to one person, or property damage above a set amount, also counts. So does a near miss: an event that was substantially likely to become one of these without timely intervention. Behavior inside an evaluation built to draw it out does not count.",
-        deadline="24 hours after learning facts that make an incident reasonably likely", deadline_short="24 hours", deadline_hours=24,
+        trigger="A “critical safety incident” would include, with no injury needed: unauthorized access to, change of or transfer of unreleased model weights; and, while the model is using a dangerous capability, impairing someone else’s computer systems, weakening safeguards (by concealing its actions, deceiving people or resisting shutdown), recursive self-improvement, or running copies of itself or moving its weights to outside systems without authorization. Death or serious injury to one person, or property damage above a set amount, also counts. So does a near miss: an event that was substantially likely to become one of these without timely intervention. For weakening safeguards, self-improvement and self-copying, behavior inside an evaluation built to draw it out does not count.",
+        deadline="24 hours after learning facts that give a reasonable belief an incident has happened", deadline_short="24 hours", deadline_hours=24,
         imminent="Within 1 hour, tell an appropriate authority, such as law enforcement, if the incident poses an imminent risk of death or serious physical injury.",
-        recipient="Cal OES (and the developer’s embedded evaluator)", penalty="Up to the greater of $1 million or a share of global revenue (left blank) per violation per day; up to $3 million or a larger share for later violations",
+        recipient="Cal OES (and the developer’s embedded evaluator)", penalty="Up to the greater of $1 million or a share of global revenue (left blank) per violation per day, for any frontier developer; for later violations, up to the greater of $3 million or a share of revenue (also blank) per day",
         enforcer="California Attorney General",
-        summary="Would also: notify materially affected third parties within 48 hours; publish each report sent to Cal OES within 30 days, with redactions; place state-assigned embedded evaluators inside large frontier developers; require testing before internal use or release; send quarterly risk reports to Cal OES from March 31, 2027; and let Cal OES issue emergency orders to stop a model’s training, use or release.",
+        summary="Would also: notify materially affected third parties within 48 hours; publish each report sent to Cal OES within 30 days, with redactions; place state-assigned embedded evaluators inside large frontier developers; require testing before internal use or release; send quarterly risk reports to Cal OES from March 31, 2027; let Cal OES issue emergency orders to stop a model’s training, use or release; and have Cal OES set up a California Frontier AI Preparedness Center by January 1, 2028.",
         family="ca_ab1", nexus="ca", sort=11.2, source_name="California Legislature, AB 1 (2027–28), as introduced", source_url=CA_AB1),
     law(id="ca_sb27", grp="pending", jurisdiction="California", short="California SB 27",
         name="Keeping Human Control of AI Act (SB 27): very large frontier developers", status_base="Proposed",
-        status_note="Introduced December 7, 2026 by Senator Josh Becker. The compute share and the lag period are still blank.",
+        status_note="Introduced December 7, 2026 by Senator Josh Becker. Its sponsors call it the Keeping Human Control of AI Act; the bill text does not use that name. The compute share, the waiting period and the revenue share in penalties are still blank.",
         starts="", starts_note="An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
         citation="Would amend Cal. Bus. & Prof. Code § 22757.11 and add §§ 22757.20–22757.24",
         covered="Lowers SB 53’s “frontier model” line from 10^26 to 10^25 operations, so SB 53’s existing duties, including 15-day incident reports, would reach those models. Its new duties apply to “very large” frontier developers: over $1 billion a year on frontier model R&D, including staff pay and compute.",
@@ -163,7 +163,7 @@ laws = [
         trigger="No new incident type. SB 53’s four-part definition stays, applied from 10^25 operations.",
         deadline="15 days (SB 53’s existing rule)", deadline_short="15 days", deadline_hours=360,
         imminent="Within 24 hours for imminent risk of death or serious injury (SB 53’s existing rule).",
-        recipient="Cal OES", penalty="Up to the greater of $1 million or a share of global revenue (left blank) per violation per day; then up to $3 million or a larger share",
+        recipient="Cal OES", penalty="Up to the greater of $1 million or a share of global revenue (left blank) per violation per day; after a court judgment, up to the greater of $3 million or a share of revenue (also blank)",
         enforcer="California Attorney General",
         summary="Would also require monthly public “frontier visibility reports” from May 5, 2027 (capabilities, an employee productivity survey, and how compute is split), verified by an independent verification organization from October 1, 2028; cap the share of compute spent on frontier R&D from April 1, 2027; bar using a newly changed model for R&D for a set number of days; and let Cal OES change those limits every 3 months from July 1, 2027.",
         family="tfaia", nexus="ca", sort=11.4, source_name="California Legislature, SB 27 (2027–28), as introduced", source_url=CA_SB27),
@@ -184,7 +184,7 @@ laws = [
         citation="Would add Cal. Bus. & Prof. Code § 22757.17",
         covered="Frontier developers incorporated in California or with their main offices here, wherever their computers are.",
         compute_exp=26,
-        trigger="No incident reports. It would pause training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without a documented human review before each round. Air-gapped safety research and federal defense or intelligence contracts are exempt.",
+        trigger="No incident reports. It would pause training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without documented human review and explicit sign-off before each round. Air-gapped safety research and federal defense or intelligence contracts are exempt.",
         recipient="—", penalty="Up to $1 million per day, and loss of California’s R&D tax credit", enforcer="California Attorney General",
         summary="The pause would last until the Government Operations Agency certifies, with an independent verification organization’s check, that the developer can monitor and control AI systems that build more advanced AI.",
         family="info", nexus="ca", sort=11.8, source_name="California Legislature, SB 11 (2027–28), as introduced", source_url=CA_SB11),
@@ -222,7 +222,7 @@ laws = [
         family="info", nexus="us", sort=13, source_name="Congress.gov, H.R. 9925 (FRONTIER Act)", source_url=US_HR9925),
     law(id="us_armsa", grp="pending", level="Federal", jurisdiction="United States", short="AI Risk Management and Security Act",
         name="AI Risk Management and Security Act of 2026 (Senate)", status_base="Proposed",
-        status_note="A request to pass it by unanimous consent was blocked in the Senate on September 29, 2026.",
+        status_note="Introduced in September 2026 by Senators Warner, Schatz and Kim as S. 5576. A request to pass it by unanimous consent was blocked in the Senate on September 29, 2026.",
         covered="Not confirmed.", trigger="Would require safety plans and incident reports.",
         deadline="30 days, or 72 hours for imminent national security threats",
         recipient="Not confirmed. The bill would create an AI Safety Board at Commerce.", penalty="Not confirmed",
@@ -241,7 +241,7 @@ laws = [
         family="none", nexus="nj", sort=16, source_name="New Jersey Legislature, A.5275 text", source_url=NJ_A5275),
     law(id="oh_hb628", grp="pending", jurisdiction="Ohio", short="Ohio HB 628",
         name="Ohio HB 628 (independent verification organizations)", status_base="Proposed",
-        status_note="In the House Technology and Innovation Committee; hearings held March 2026.",
+        status_note="Introduced December 11, 2025. In the House Technology and Innovation Committee; hearings held March 2026.",
         covered="AI developers that choose to be verified.",
         trigger="No incident-reporting duty. Would let the Attorney General license independent verification organizations. Verification would be voluntary.",
         family="none", nexus="oh", sort=17, source_name="Ohio Legislature, HB 628", source_url=OH),
@@ -414,8 +414,8 @@ powers = [
          sort=10, source_name="Massachusetts Legislature, S.3228 text", source_url=MA_BILL),
     dict(law_id="ca_ab1", grp="pending", law="California AB 1", agency_short="Cal OES", enforcer_short="California Attorney General", can_halt="Yes", first_public="",
          receiver="Cal OES, through a new California Frontier AI Preparedness Center, would receive incident reports, quarterly risk reports, and reports from state-assigned embedded evaluators. The Attorney General enforces.",
-         can_do="Assign embedded evaluators to each large frontier developer, with access to its staff, computing, facilities and models. Have an evaluator investigate an incident. Issue emergency orders to stop a model’s research, development, use or release, contain an incident, or disclose information. Adopt rules, including a process to order corrective action. Pass reports to the Attorney General, the Legislature, the Governor and the federal government.",
-         limits="Still a bill, with some amounts left blank. Penalties are recovered only by the Attorney General in court. A developer can comply by meeting a federal standard that Cal OES designates as equivalent.",
+         can_do="Assign embedded evaluators to each large frontier developer, with access to its staff, computing, facilities and models. Have an evaluator investigate an incident. Issue emergency orders to stop a model’s research, development, use or release, contain an incident, or disclose information. Write binding regulations, which can include a process for ordering a developer to fix problems. Send anything it receives to the Attorney General. Set up and lead the California Frontier AI Preparedness Center by January 1, 2028.",
+         limits="Still a bill, with some amounts left blank. Penalties are recovered only by the Attorney General in court.",
          public_output="Developers would publish each report sent to Cal OES within 30 days, with redactions. Evaluators would publish their final reports and incident investigations. Cal OES’s yearly anonymized incident report would continue.",
          sort=11.2, source_name="California Legislature, AB 1 (2027–28), as introduced", source_url=CA_AB1),
     dict(law_id="ca_sb27", grp="pending", law="California SB 27", agency_short="Cal OES", enforcer_short="California Attorney General", can_halt="No", first_public="2027-05-05",
@@ -497,8 +497,9 @@ timeline = [
     ev("t37", "2026-12-07", "California", "ca_sb13", "California SB 13 (AI Safety Act) introduced", status="pending", src=CA_SB13),
     ev("t38", "2026-12-07", "California", "ca_sb11", "California SB 11 (self-improvement moratorium) introduced", status="pending", src=CA_SB11),
     ev("t35", "2027-03-31", "California", "ca_ab1", "AB 1: first quarterly risk reports to Cal OES due, if enacted", status="pending", src=CA_AB1),
+    ev("t42", "2028-01-01", "California", "ca_ab1", "AB 1: deadline for Cal OES to set up the California Frontier AI Preparedness Center, if enacted", status="pending", src=CA_AB1),
     ev("t39", "2027-05-05", "California", "ca_sb27", "SB 27: first monthly frontier visibility reports due, if enacted", status="pending", src=CA_SB27),
-    ev("t36", "2027-04-01", "California", "ca_sb27", "SB 27 compute cap and deployment lag would begin, if enacted", status="pending", src=CA_SB27),
+    ev("t36", "2027-04-01", "California", "ca_sb27", "SB 27 compute cap and waiting period for newly changed models would begin, if enacted", status="pending", src=CA_SB27),
     ev("t26", "2027-07-01", "Other states", "ma_s3228", "Massachusetts provisions would take effect, if enacted", status="pending", src=MA_BILL),
     ev("t27", "2027-08-02", "EU", "eu_aia", "EU deadline for models that were already on the market before August 2025", src=EU_AIA),
     ev("t28", "2027-12-01", "California", "ca_sb813", "California AI auditor registry due", src=CA_AB1405),
@@ -587,7 +588,7 @@ sources = [
     dict(id="src33", kind="Bill", title="SAFE AI Act, discussion draft", publisher="Office of Rep. Sara Jacobs", url=US_SAFE_AI,
          used_for="Proposed federal incident reporting to CAISI within 72 hours"),
     dict(id="src32", kind="News", title="Rogue Agent Incident Dashboard", publisher="Nightingale", url="https://nightingaleai.org/incidents/",
-         used_for="Real incidents to step through on the Dashboard"),
+         used_for="Real incidents to step through in the Incident Explorer"),
     dict(id="src13", kind="Bill", title="A.5275 text", publisher="New Jersey Legislature", url=NJ_A5275,
          used_for="New Jersey proposed bill"),
     # Executive actions and official guidance
@@ -631,6 +632,165 @@ def write(name, rows, how):
     print(name, len(rows))
 
 os.makedirs(OUT, exist_ok=True)
+# When each proposed bill was put forward: (date, label shown beside it). The Laws page sorts by this.
+PROPOSED = {
+    "ca_ab1": ("2026-12-07", "Introduced"), "ca_sb27": ("2026-12-07", "Introduced"),
+    "ca_sb13": ("2026-12-07", "Introduced"), "ca_sb11": ("2026-12-07", "Introduced"),
+    "us_safe_ai": ("2026-12-02", "Draft released"),
+    "us_armsa": ("2026-09-29", "Introduced"),
+    "ma_s3228": ("2026-07-24", "Passed Senate"),
+    "us_frontier": ("2026-07-23", "Introduced"),
+    "us_hr9477": ("2026-06-25", "Introduced"),
+    "nj_a5275": ("2026-06-15", "Introduced"),
+    "oh_hb628": ("2025-12-11", "Introduced"),
+    "mi_hb4668": ("2025-06-24", "Introduced"),
+}
+for _l in laws:
+    _l["proposed"], _l["proposed_label"] = PROPOSED.get(_l["id"], ("", ""))
+    assert _l["grp"] != "pending" or _l["proposed"], _l["id"]
+# Bills that amend or build on an earlier law. On the Laws page these replace the usual
+# coverage, reporting and enforcement sections, so everything a reader needs must be here:
+#   base     the law being changed
+#   intro    one line on how the bill relates to it
+#   changes  (topic, what the law says now, what the bill would say[, note]), or a dict with sub-parts
+#   adds     new measures the bill introduces: a flat list (grouped by ADD_GROUPS below), or a list of
+#            (group heading, [items]) or (group heading, summary, [items]) tuples. A group with a
+#            summary shows the summary, with its items behind a “Details” toggle
+#   keeps    what stays the same
+AMENDS = {
+    "ca_ab1": dict(base="ca_sb53", intro="Rewrites SB 53 and renames it the ASSURE Act.", changes=[
+        ("Models covered", "Trained with more than 10^26 operations, counting fine-tuning and reinforcement learning",
+         "Trained with more than 10^25 operations, now also counting synthetic-data generation, or any model that has, or is reasonably likely to have, a dangerous capability, whatever its size"),
+        ("Developers covered", "Anyone who trains such a model. “Large” means over $500 million in yearly revenue",
+         "Developers spending under $10 million a year on frontier models are left out. “Large” means over $100 million a year spent on frontier model R&D"),
+        dict(topic="What counts as an incident", summary=dict(now="Four kinds, most needing death, injury or catastrophic harm", would="Seven kinds, most needing no injury at all, plus near misses. Cal OES could add more"), sub=[
+            ("Model weights accessed, changed or taken without permission",
+             "Counts only if death or bodily injury results", "Counts with no injury needed, for unreleased weights"),
+            ("Loss of control of a model",
+             "Counts only if it causes death or bodily injury",
+             "Counts with no injury needed: resisting shutdown, or running copies of itself or moving its weights to outside systems"),
+            ("Deceiving the developer or weakening safeguards",
+             "Counts only if it shows materially increased catastrophic risk",
+             "Counts whenever it materially weakens safeguards, including by concealing actions or deceiving people"),
+            ("Harm to people or property",
+             "Counts when a catastrophic risk comes true: more than 50 people killed or seriously hurt, or over $1 billion in damage",
+             "Counts from one death or serious injury, or property damage above an amount that is still blank"),
+            ("Damage to other people’s computer systems", "Not listed", "Counts, with no injury needed"),
+            ("Recursive self-improvement", "Not listed", "Counts"),
+            ("A near miss", "Not listed", "Counts. A near miss is an event where one of the incidents above was substantially likely to happen, and only timely action or luck prevented it"),
+            ("Other kinds of incidents", "Incident types are fixed in the law and cannot be changed", "Cal OES could add other kinds of comparable risk by regulation"),
+         ], note="In both versions, deception does not count inside an evaluation built to draw it out. AB 1 applies the same exception to loss of control and self-improvement."),
+        ("Deadline to report", "15 days after discovery",
+         "24 hours after learning facts that give a reasonable belief an incident has happened"),
+        ("Imminent risk to life", "Tell an appropriate authority within 24 hours", "Within 1 hour"),
+        ("Who must report", "Frontier developers", "Frontier developers and their embedded evaluators. A developer must also tell its evaluator"),
+        ("Risk reporting to Cal OES", "Summaries of risk from internal use of models, every three months",
+         "Full unredacted risk reports every three months from March 31, 2027, published within 30 days with redactions"),
+        ("Safety framework", "Reviewed once a year", "Reviewed every quarter, with more required topics"),
+        ("Transparency reports", "Every frontier developer, when it deploys a new model", "Large developers only, with more required content"),
+        ("Penalties", "Up to $1 million per violation, for large developers only",
+         "Up to the greater of $1 million or a share of global revenue (still blank) per violation per day, for any frontier developer. For later violations, up to the greater of $3 million or a share of revenue (also blank) per day"),
+        ("Whistleblower protection", "Employees who work on the risk of critical safety incidents",
+         "All employees, former employees, contractors, advisors, board members and officers. Disclosures to Cal OES, the Legislature and evaluators are also protected"),
+    ], adds=[
+        # Each group is named after the measure it describes and opens with a one-sentence summary; its
+        # items are the details a reader can expand. Every sentence is in the present tense and names
+        # who must or may do what.
+        ("Embedded third-party evaluators",
+         "Independent evaluators assigned by Cal OES assess each large developer’s frontier models before use or release and report to the state.", [
+            "Cal OES assigns one or more independent evaluators to each large developer. The developer must pay them and give them timely access to the information, staff, computing resources, facilities and models they need.",
+            "An evaluator must assess each frontier model before the developer uses or releases it. The developer may not go ahead until the evaluator has reported to Cal OES.",
+            "Evaluators also report to Cal OES on the developer’s compliance every year and on catastrophic risk at least every 90 days, starting by April 1, 2027. Their final reports are published, with redactions.",
+            "A developer may not interfere with an evaluator’s findings or reports, and only Cal OES can remove or replace an evaluator.",
+        ]),
+        ("Suspension procedure",
+         "A developer may use or release a frontier model only while its catastrophic risk is negligible, and must be able to suspend it promptly.", [
+            "Before using or releasing a frontier model, a developer must assess it for catastrophic risk and add safeguards until the chance of that risk materializing is negligible. If the developer later finds that the chance is not negligible, it must promptly suspend use and release.",
+            "Every frontier developer must also have a documented protocol that lets it promptly suspend work on its frontier models and contain a critical safety incident.",
+        ]),
+        ("Safety investment ratio",
+         "A large developer must publish each year the share of its AI research and development spending that goes to evaluating or mitigating catastrophic risk.", [
+            "The first figure is due by February 1, 2028, and each figure covers the previous calendar year.",
+            "An evaluator must verify the figure before it is published.",
+        ]),
+        ("Emergency and corrective orders",
+         "Cal OES may order a developer to stop work on a model, contain an incident or take corrective action.", [
+            "Cal OES may issue an emergency order when immediate action is needed to make a critical safety incident less likely or less severe.",
+            "An emergency order can require a developer to stop work on a model, contain an incident, disclose information or give an evaluator access.",
+            "By regulation, Cal OES may also create a process for ordering a developer to take corrective action.",
+        ]),
+        ("Continuous human oversight",
+         "A developer must keep each frontier model under continuous human oversight and store a record of its actions for five years.", [
+            "A developer must keep each frontier model under active and continuous human oversight, although a person need not approve every action or output.",
+            "A developer must record the actions its frontier models take, in enough detail to reconstruct the full sequence, and keep the records for at least five years.",
+        ]),
+        ("Notices to Cal OES and affected third parties",
+         "Developers must give Cal OES advance notice of their frontier models, and must notify affected third parties within 48 hours of an incident.", [
+            "A developer must tell Cal OES who it is before it first uses or releases a frontier model. A large developer must also give Cal OES 30 days’ notice before it first starts training a model that is likely to qualify as a frontier model.",
+            "Within 48 hours of discovering a critical safety incident, a developer must notify every third party the incident has materially affected.",
+        ]),
+        ("California Frontier AI Preparedness Center",
+         "Cal OES must set up a center by January 1, 2028, to administer the ASSURE Act and track catastrophic risk.", [
+            "The center collects, assesses and publishes information on catastrophic risk, and writes a statewide strategy for reducing it.",
+            "The center runs a frontier AI response team to detect and respond to catastrophic risk.",
+            "The Governor may appoint up to 10 frontier AI safety officers to the center, on Cal OES’s recommendation.",
+        ]),
+    ],
+    keeps="Reports would still go to Cal OES, and the Attorney General would still be the only enforcer."),
+    "ca_sb27": dict(base="ca_sb53", intro="Adds new sections to SB 53, lowers its model threshold and adds a tougher penalty section.", changes=[
+        ("Models covered", "Trained with more than 10^26 operations", "Trained with more than 10^25 operations, so SB 53’s duties, including incident reports, reach more models"),
+        ("Penalties", "Up to $1 million per violation, for large developers only",
+         "Up to the greater of $1 million or a share of global revenue (still blank) per violation per day, for any frontier developer, plus court orders. After a court judgment, up to the greater of $3 million or a share of revenue (also blank)"),
+    ], adds=[
+        "A new tier, “very large frontier developers”: those spending over $1 billion a year on frontier models",
+        "Monthly public “frontier visibility reports” from May 5, 2027: the top model’s capabilities, a staff survey on how AI affects research productivity, and how compute is split",
+        "Independent verification of those reports from October 1, 2028",
+        "A cap on the share of compute used for frontier R&D, from April 1, 2027 (the share is still blank)",
+        "A waiting period before a newly changed model can be used for R&D (the number of days is still blank)",
+        "Cal OES reviews the cap every three months from July 1, 2027, and can change it by regulation",
+    ], keeps="SB 53’s incident definition, its 15-day reporting deadline and its 24-hour rule for imminent risk stay the same. Reports would still go to Cal OES, and the Attorney General would still enforce."),
+    "ca_sb11": dict(base="ca_sb53", intro="Adds one section to SB 53’s chapter.", changes=[], adds=[
+        "A pause on training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without documented human review and sign-off before each round",
+        "The pause applies only to frontier developers incorporated or headquartered in California, wherever their computers are",
+        "It ends for a developer when the Government Operations Agency certifies, with an independent check, that the developer can monitor and control such systems",
+        "Penalties of up to $1 million a day, sought by the Attorney General, and loss of California’s R&D tax credit after a court judgment",
+        "Exemptions for air-gapped safety research and for federal defense or intelligence contracts",
+    ], keeps="Nothing already in SB 53 is changed, and the bill requires no incident reports."),
+    "ca_sb13": dict(base="ca_sb53", intro="A separate new chapter that applies to frontier developers as SB 53 defines them.", changes=[], adds=[
+        "Every frontier developer must contract with an independent verification organization for ongoing oversight, with full access",
+        "The Government Operations Agency sets outcome, practice and security standards",
+        "The verification organization reports directly to the agency; the developer cannot edit or delay its reports",
+        "The verification organization investigates major incidents and checks that problems were fixed",
+        "Developers must disclose how they use AI to build AI, including recursive self-improvement",
+        "Developers must keep a tested emergency shutdown plan that works even if normal controls fail",
+        "A civil penalty, with the amount still blank, recovered by the Attorney General",
+    ], keeps="Nothing already in SB 53 is changed, and developers send no incident reports to the state under this bill."),
+}
+# A change is (topic, now, would[, note]), or a dict with "sub": a list of (label, now, would) for a
+# rule that is clearer broken into parts.
+def _change(c):
+    if isinstance(c, dict):
+        return dict(topic=c["topic"], now=c.get("summary", {}).get("now", ""), would=c.get("summary", {}).get("would", ""), note=c.get("note", ""),
+                    sub=[dict(label=x[0], now=x[1], would=x[2]) for x in c["sub"]])
+    return dict(topic=c[0], now=c[1], would=c[2], note=(c[3] if len(c) > 3 else ""), sub=[])
+# The new measures, grouped for reading: (heading, indexes into that bill's "adds" list).
+ADD_GROUPS = {'ca_sb27': [('Who it covers', [0]), ('Reporting', [1, 2]), ('Limits on development', [3, 4, 5])], 'ca_sb11': [('The pause', [0, 1, 4]), ('Ending the pause', [2]), ('Enforcement', [3])], 'ca_sb13': [('Independent oversight', [0, 2, 3]), ('Standards', [1]), ('Developer duties', [4, 5]), ('Enforcement', [6])]}
+# A bill whose "adds" is already a list of group tuples is flattened here, and its groups kept.
+for _id, _a in AMENDS.items():
+    if _a["adds"] and isinstance(_a["adds"][0], tuple):
+        assert _id not in ADD_GROUPS, _id
+        _a["add_groups"] = [dict(title=g[0], summary=(g[1] if len(g) == 3 else ""), items=list(g[-1])) for g in _a["adds"]]
+        _a["adds"] = [x for g in _a["add_groups"] for x in g["items"]]
+        assert all(g["items"] for g in _a["add_groups"]) and len(set(_a["adds"])) == len(_a["adds"]), _id
+for _id, _groups in ADD_GROUPS.items():
+    _n = len(AMENDS[_id]["adds"])
+    assert sorted(i for _, ix in _groups for i in ix) == list(range(_n)), _id
+    AMENDS[_id]["add_groups"] = [dict(title=t, summary="", items=[AMENDS[_id]["adds"][i] for i in ix]) for t, ix in _groups]
+for _l in laws:
+    _a = AMENDS.get(_l["id"])
+    _l["amends"] = dict(base=_a["base"], intro=_a["intro"], keeps=_a["keeps"], adds=_a["adds"],
+                        add_groups=_a.get("add_groups", []),
+                        changes=[_change(c) for c in _a["changes"]]) if _a else None
 write("laws", laws, "Compiled by Claude from the statutes, bills and reports named in each row’s source.")
 FILING_SHORT = {
     # id: (group, short deadline, short recipient, public?)
@@ -661,8 +821,240 @@ for _f in filings:
     _f.update(group=_g, when_short=_w, to_short=_t, public_short=_p)
 write("filings", filings, "Compiled by Claude from the statutes and summaries linked in each row.")
 write("powers", powers, "Compiled by Claude from each law’s text and the two California reports.")
-TL_KIND = {'t40': 'other', 't41': 'other', 't33': 'other', 't34': 'other', 't35': 'other', 't36': 'effect', 't37': 'other', 't38': 'other', 't39': 'other', 't02': 'signed', 't03': 'signed', 't04': 'signed', 't06': 'signed', 't07': 'signed', 't08': 'signed', 't10': 'signed', 't14': 'signed', 't15': 'signed', 't16': 'signed', 't01': 'effect', 't05': 'effect', 't13': 'effect', 't17': 'effect', 't19': 'effect', 't20': 'effect', 't21': 'effect', 't22': 'effect', 't23': 'effect', 't26': 'effect', 't29': 'effect', 't30': 'effect', 't31': 'effect', 't32': 'effect', 't09': 'other', 't11': 'other', 't12': 'other', 't18': 'other', 't24': 'other', 't25': 'other', 't27': 'other', 't28': 'other'}
+
+# The Agency powers page lists agencies, each with what it does under each law.
+# Every law entry uses the same groups. The page merges them across an agency’s laws and tags each
+# item with the laws it comes from, so the same duty under two laws should use the same words.
+#   summary  one line for the table
+#   receives what is sent to it
+#   can      what it can do
+#   limits   what it cannot do, or conditions on its powers
+#   public   what the public sees
+#   notes    anything else worth knowing
+#   penalty  True to show the law's penalties under this agency
+def L(law_id, summary, receives=(), can=(), limits=(), public=(), note=(), penalty=False):
+    notes = [note] if isinstance(note, str) and note else list(note or [])
+    return dict(law_id=law_id, summary=summary, receives=list(receives), can=list(can), limits=list(limits),
+                public=list(public), notes=notes, penalty=penalty)
+def ag(id, name, short, place, about, laws_, sort):
+    return dict(id=id, name=name, short=short, place=place, about=about, sort=sort, laws=laws_)
+agencies = [
+    ag("cal-oes", "California Governor’s Office of Emergency Services", "Cal OES", "California",
+       "California’s emergency management agency. It runs the reporting system for frontier AI incidents.", [
+        L("ca_sb53", "Receives incident reports and risk summaries, and publishes a yearly report",
+          receives=["Critical safety incident reports",
+                    "Summaries of catastrophic-risk assessments from large developers’ internal use of models, every three months",
+                    "Incident reports from members of the public"],
+          can=["Run the reporting system used by developers and the public",
+               "Review the reports",
+               "Share them with the Legislature, the Governor, the federal government or other state agencies",
+               "Publish a yearly anonymized report on incidents, starting January 1, 2027"],
+          limits=["Little power to ask follow-up questions, investigate, or order a fix or a shutdown",
+                  "Relies on voluntary cooperation, court orders and general emergency powers"],
+          public=["A yearly anonymized summary of the reports, starting January 1, 2027"]),
+        L("ca_ab1", "Would set up the Frontier AI Preparedness Center, receive more reports, assign embedded evaluators and issue emergency orders",
+          receives=["Critical safety incident reports within 24 hours instead of 15 days, and from embedded evaluators as well as developers",
+                    "Notice from each frontier developer before it first uses or releases a frontier model",
+                    "Notice from a large developer 30 days before it first trains a likely frontier model",
+                    "Unredacted risk reports from large developers every three months, from March 31, 2027",
+                    "Embedded evaluators’ reports: a yearly compliance report, an evaluation of each model before use or release, and a risk assessment every 90 days",
+                    "Embedded evaluators’ prompt notice of violations and of incidents that have happened or are imminent",
+                    "Embedded evaluators’ incident investigation reports",
+                    "Whistleblower disclosures from developers’ staff, contractors and board members"],
+          can=["Set up and lead the California Frontier AI Preparedness Center by January 1, 2028, to run the Act and to collect and publish information on catastrophic risk",
+               "Recommend up to 10 frontier AI safety officers for the Governor to appoint",
+               "Write a statewide strategy for assessing and reducing catastrophic risk",
+               "Set up a frontier AI response team to detect and respond to catastrophic risk",
+               "Recommend that the Governor declare a state of emergency over catastrophic risk, when it believes one is needed",
+               "Assign embedded evaluators to each large frontier developer, with access to its staff, computing, facilities and models, and remove or replace them",
+               "Require an evaluator to investigate a critical safety incident",
+               "Issue emergency orders to stop a model’s research, development, use or release, contain an incident, disclose information, or give an evaluator access",
+               "Write binding regulations to carry out the law, including adding new incident types and dangerous capabilities",
+               "Set up a process for ordering a developer to fix problems; it would not be available until Cal OES writes the regulations for it",
+               "Send anything it receives to the Attorney General"],
+          limits=["Cannot collect penalties itself; only the Attorney General can, in court"],
+          public=["Its yearly anonymized incident report would continue",
+                  "Developers would publish each report sent to Cal OES within 30 days, with redactions",
+                  "Evaluators would publish their final reports and incident investigations"]),
+        L("ca_sb27", "Would receive unredacted monthly reports, and review a new cap on the compute the largest developers use for frontier R&D",
+          receives=["The unredacted version of any monthly frontier visibility report that a developer redacts. Developers publish these reports on their own websites; each covers the top model’s capabilities, a staff survey on how AI affects research productivity, and how computing power is split between serving customers, safety, research and development, and other uses",
+                    "Critical safety incident reports from more models: those above 10^25 operations"],
+          can=["Review a new compute cap every 3 months, from July 1, 2027. From April 1, 2027, the bill would cap the share of computing power that the largest developers (those spending over $1 billion a year on frontier models) can use for research and development of frontier models. The share is still blank in the bill",
+               "Change, replace or add to that cap by regulation: limit how fast capabilities advance, limit compute or model use for frontier R&D, or require a minimum share of compute for safety",
+               "Require developers to provide any additional information that is “reasonably necessary” to conduct reviews",
+               "Add new items to monthly reporting requirements, and change the categories developers use to break down their compute use",
+               "Share what it receives with the Governor, the Attorney General, the federal government or another state agency, if they keep it confidential",
+               "Publish what it receives in aggregate, without naming any developer"],
+          limits=["No power to order a fix or shutdown of a specific model",
+                  "Must keep what it receives confidential, unless the developer publishes it or Cal OES releases it in aggregate",
+                  "Cannot collect penalties itself; only the Attorney General can, in court"],
+          public=["Cal OES may publish aggregated information",
+                  "Developers would publish monthly frontier visibility reports from May 5, 2027"]),
+       ], 1),
+    ag("ca-ag", "California Attorney General", "California Attorney General", "California",
+       "California’s chief law officer. Brings civil cases to collect penalties.", [
+        L("ca_sb53", "Sues for penalties, as the only enforcer",
+          receives=["Whistleblower disclosures from developers’ employees"],
+          can=["Sue for a civil penalty when a large developer fails to report, fails to publish a required document, makes a false statement, or does not follow its own framework",
+               "Share incident and whistleblower reports with the Legislature, the Governor, the federal government or other state agencies",
+               "Publish a yearly anonymized report on whistleblower disclosures, starting January 1, 2027"],
+          limits=["The penalty section names large frontier developers only"],
+          public=["A yearly report on whistleblower disclosures"],
+          note="It is the only enforcer of SB 53.", penalty=True),
+        L("ca_ab1", "Would sue any frontier developer for penalties, charged per day",
+          receives=["Reports passed on by Cal OES"],
+          can=["Recover penalties in court",
+               "Recover penalties from any frontier developer, not only large ones, for any breach of the Act"],
+          note="It would be the only body able to recover penalties.", penalty=True),
+        L("ca_sb27", "Would sue for penalties and court orders",
+          receives=["Reports passed on by Cal OES"],
+          can=["Recover penalties in court",
+               "Ask a court to order a developer to comply"],
+          note="It would be the only body able to recover penalties.", penalty=True),
+        L("ca_sb13", "Would sue for penalties",
+          receives=["Suspected violations referred by the Government Operations Agency"],
+          can=["Recover penalties in court"],
+          limits=["The penalty amount is left blank in the bill"], penalty=True),
+        L("ca_sb11", "Would sue developers that break the pause",
+          can=["Sue a developer that breaks the pause on automated self-improvement",
+               "Notify the Franchise Tax Board after a final judgment, which ends the developer’s R&D tax credit"], penalty=True),
+       ], 2),
+    ag("ca-govops", "California Government Operations Agency", "Government Operations Agency", "California",
+       "The state agency that oversees California’s technology and operations departments. Under existing law it designates independent verification organizations and is setting up a registry of AI auditors.", [
+        L("ca_ab1", "Would be consulted when Cal OES assigns embedded evaluators",
+          can=["Advise Cal OES on which embedded evaluators to assign to each large developer"],
+          note="From December 1, 2027, embedded evaluators would have to be AI auditors registered with the agency."),
+        L("ca_sb13", "Would set standards and receive verification reports",
+          receives=["Unredacted evaluation reports sent directly by each developer’s independent verification organization, covering safety, misuse, major incidents and emergency shutdown tests",
+                    "A signed statement from a senior official of the developer with each report",
+                    "Each developer’s disclosure of how it uses AI to build AI, including recursive self-improvement, and how much of its development is automated",
+                    "Prompt notice from a verification organization when a developer cannot show adequate safeguards for recursive self-improvement"],
+          can=["Set outcome, practice and security standards for frontier models",
+               "Set the contract terms between developers and verification organizations",
+               "Refer suspected violations to the Attorney General",
+               "Write binding regulations",
+               "Publish redacted versions of the reports"],
+          limits=["No power to order a fix or shutdown", "Cannot collect penalties itself; only the Attorney General can"],
+          public=["The agency or the verification organization may publish redacted versions of the reports"]),
+        L("ca_sb11", "Would decide when a developer’s pause can end",
+          can=["End the pause for a developer by certifying to the Legislature that the developer can monitor and control AI systems used to build more advanced AI",
+               "The certification needs a check by an independent verification organization"],
+          limits=["Cannot impose the pause; it applies by law, not by agency order",
+                  "The pause covers only developers incorporated or headquartered in California"],
+          public=["Its certifications go to the Legislature"],
+          note="No reports go to the agency under this bill."),
+       ], 3),
+    ag("ny-dfs", "New York Department of Financial Services, frontier AI oversight office", "DFS oversight office", "New York",
+       "A new office inside New York’s financial regulator, set up by the RAISE Act.", [
+        L("ny_raise", "Receives incident reports, writes rules and keeps a registry of developers",
+          receives=["Incident reports", "Quarterly risk summaries", "The disclosure statement each developer files before operating"],
+          can=["Write rules",
+               "Keep a registry of large frontier developers and charge them for its costs",
+               "Share reports with other government bodies, including the Attorney General",
+               "Fine $1,000 a day for not filing a disclosure statement"],
+          limits=["Cannot request, audit or inspect anything beyond the required filings",
+                  "Cannot order a fix or a shutdown",
+                  "No independent audit of developers is required"],
+          public=["A public list of registered developers", "A yearly anonymized report with recommendations, starting January 1, 2028"]),
+       ], 4),
+    ag("ny-ag", "New York Attorney General", "New York Attorney General", "New York",
+       "New York’s chief law officer.", [
+        L("ny_raise", "Sues for penalties",
+          receives=["Reports shared by the DFS oversight office"],
+          can=["Sue for civil penalties"],
+          limits=["The penalty section names large frontier developers only"],
+          note="There are no private lawsuits under the Act.", penalty=True),
+       ], 5),
+    ag("il-iema", "Illinois Emergency Management Agency and Office of Homeland Security", "IEMA-OHS", "Illinois",
+       "Illinois’s emergency management and homeland security agency.", [
+        L("il_sb315", "Receives incident, risk and audit reports, and keeps a public registry",
+          receives=["Incident reports", "Risk summaries", "Independent audit reports", "Disclosure statements"],
+          can=["Keep a public registry of filers",
+               "Fine $1,000 a day for disclosure-statement violations",
+               "With the Attorney General, accept a federal regime as a substitute, but only if it includes third-party audits"],
+          limits=["We found no power to order a fix or a shutdown",
+                  "Other penalties are for the Attorney General to seek"],
+          public=["A public list of filers", "Public audit summaries", "A yearly anonymized report with recommended updates, starting January 1, 2029"],
+          note="Published frameworks and audits do not start until January 1, 2028."),
+       ], 6),
+    ag("il-ag", "Illinois Attorney General", "Illinois Attorney General", "Illinois",
+       "Illinois’s chief law officer.", [
+        L("il_sb315", "Receives incident and audit reports, and sues for penalties",
+          receives=["Incident reports", "Audit reports"],
+          can=["Sue for civil penalties",
+               "With IEMA-OHS, accept a federal regime as a substitute, but only if it includes third-party audits"],
+          limits=["We found no power to order a fix or a shutdown"],
+          note="There are no private lawsuits under the Act.", penalty=True),
+       ], 7),
+    ag("eu-ai-office", "EU AI Office (European Commission)", "EU AI Office", "European Union",
+       "The part of the European Commission that oversees general-purpose AI models.", [
+        L("eu_aia", "Receives serious incident reports, and can evaluate, restrict and fine",
+          receives=["Serious incident reports"],
+          can=["Request documents and information",
+               "Run its own evaluations of a model, including through its interface or source code",
+               "Require the provider to take measures",
+               "Restrict, withdraw or recall a model from the EU market",
+               "Fine the provider"],
+          limits=["The detailed day counts for reporting sit in a voluntary Code of Practice",
+                  "Models used only inside a company are generally outside the rules"],
+          public=["No routine public incident report"],
+          note="National authorities also receive reports where relevant.", penalty=True),
+       ], 8),
+    ag("ma-ag", "Massachusetts Attorney General", "Massachusetts Attorney General", "Massachusetts",
+       "Massachusetts’s chief law officer.", [
+        L("ma_s3228", "Would receive incident reports and enforce with penalties",
+          receives=["Incident reports"],
+          can=["Enforce with civil penalties"],
+          limits=["We did not confirm any power to investigate or order a fix"],
+          public=["Not confirmed"],
+          note="The provision dies if it is not passed by January 5, 2027.", penalty=True),
+       ], 9),
+    ag("us-commerce", "U.S. Department of Commerce", "Department of Commerce", "United States",
+       "The federal department that two proposed bills would make the home for AI incident reports.", [
+        L("us_hr9477", "Would receive incident reports",
+          receives=["Incident reports"],
+          limits=["We did not confirm other agency powers, or who would enforce the penalties"],
+          public=["Not confirmed"], penalty=True),
+        L("us_frontier", "Would receive incident reports, under a new Under Secretary",
+          receives=["Incident reports"],
+          limits=["We did not confirm the exact incident definition, the deadline or other agency powers"],
+          public=["Not confirmed"],
+          note=["Reports would go to a new Under Secretary for AI Security.",
+                "The bill would also stop states from adding new duties on frontier transparency, audits and incident reporting."], penalty=True),
+       ], 10),
+    ag("us-caisi", "Center for AI Standards and Innovation (CAISI)", "CAISI", "United States",
+       "A Commerce Department center for AI testing. The SAFE AI Act draft would make it a separate unit with a Senate-confirmed director.", [
+        L("us_safe_ai", "Would receive incident reports within 72 hours, examine developers and set penalties",
+          receives=["Incident reports, within 72 hours"],
+          can=["Pass reports to Congress, within 7 days for weight access or crossed capability thresholds",
+               "Pass reports to agencies such as CISA within 24 hours",
+               "Examine a developer for cause after an incident report, with examiners stationed on site",
+               "Require reports, records and access to model weights, and issue subpoenas",
+               "Order a developer to halt work beyond its own safety limits, require a safety case, and tighten reporting",
+               "Set penalties"],
+          limits=["Penalties come only after a findings letter and a chance to fix the problem",
+                  "Unpaid penalties are collected by the Attorney General, not CAISI",
+                  "An emergency halt or recall is ordered by the Commerce Secretary, not CAISI; it lapses after 72 hours unless a court extends it, for up to 90 days",
+                  "Most of the oversight sections would end after 10 years unless renewed"],
+          public=["Incident reports would be confidential and exempt from public records requests",
+                  "They could be shared with Congress, courts and states under agreements"],
+          note="This is a discussion draft, not yet introduced.", penalty=True),
+       ], 11),
+    ag("us-ai-safety-board", "AI Safety Board (Department of Commerce)", "AI Safety Board", "United States",
+       "A board the AI Risk Management and Security Act would create at Commerce.", [
+        L("us_armsa", "Role not confirmed",
+          limits=["We did not confirm whether reports would go to the board, or its powers"],
+          note=["The bill would create the board and require safety plans and incident reports.",
+                "A request to pass it by unanimous consent was blocked on September 29, 2026."]),
+       ], 12),
+]
+_law_ids = {l["id"] for l in laws}
+for _a in agencies:
+    for _l in _a["laws"]:
+        assert _l["law_id"] in _law_ids, _l["law_id"]
+write("agencies", agencies, "Compiled by Claude from each law’s text; grouped by agency.")
+TL_KIND = {'t42': 'other', 't40': 'other', 't41': 'other', 't33': 'other', 't34': 'other', 't35': 'other', 't36': 'effect', 't37': 'other', 't38': 'other', 't39': 'other', 't02': 'signed', 't03': 'signed', 't04': 'signed', 't06': 'signed', 't07': 'signed', 't08': 'signed', 't10': 'signed', 't14': 'signed', 't15': 'signed', 't16': 'signed', 't01': 'effect', 't05': 'effect', 't13': 'effect', 't17': 'effect', 't19': 'effect', 't20': 'effect', 't21': 'effect', 't22': 'effect', 't23': 'effect', 't26': 'effect', 't29': 'effect', 't30': 'effect', 't31': 'effect', 't32': 'effect', 't09': 'other', 't11': 'other', 't12': 'other', 't18': 'other', 't24': 'other', 't25': 'other', 't27': 'other', 't28': 'other'}
 for _r in timeline:
     _r["kind"] = TL_KIND[_r["id"]]
 write("timeline", timeline, "Dates read from the sources linked in each row.")
-write("sources", sources, "List of the documents read for this dashboard.")
+write("sources", sources, "List of the documents read for this site.")

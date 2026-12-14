@@ -1,0 +1,583 @@
+{
+ "rows": [
+  {
+   "id": "cal-oes",
+   "name": "California Governor’s Office of Emergency Services",
+   "short": "Cal OES",
+   "place": "California",
+   "about": "California’s emergency management agency. It runs the reporting system for frontier AI incidents.",
+   "sort": 1,
+   "laws": [
+    {
+     "law_id": "ca_sb53",
+     "summary": "Receives incident reports and risk summaries, and publishes a yearly report",
+     "receives": [
+      "Critical safety incident reports",
+      "Summaries of catastrophic-risk assessments from large developers’ internal use of models, every three months",
+      "Incident reports from members of the public"
+     ],
+     "can": [
+      "Run the reporting system used by developers and the public",
+      "Review the reports",
+      "Share them with the Legislature, the Governor, the federal government or other state agencies",
+      "Publish a yearly anonymized report on incidents, starting January 1, 2027"
+     ],
+     "limits": [
+      "Little power to ask follow-up questions, investigate, or order a fix or a shutdown",
+      "Relies on voluntary cooperation, court orders and general emergency powers"
+     ],
+     "public": [
+      "A yearly anonymized summary of the reports, starting January 1, 2027"
+     ],
+     "notes": [],
+     "penalty": false
+    },
+    {
+     "law_id": "ca_ab1",
+     "summary": "Would set up the Frontier AI Preparedness Center, receive more reports, assign embedded evaluators and issue emergency orders",
+     "receives": [
+      "Critical safety incident reports within 24 hours instead of 15 days, and from embedded evaluators as well as developers",
+      "Notice from each frontier developer before it first uses or releases a frontier model",
+      "Notice from a large developer 30 days before it first trains a likely frontier model",
+      "Unredacted risk reports from large developers every three months, from March 31, 2027",
+      "Embedded evaluators’ reports: a yearly compliance report, an evaluation of each model before use or release, and a risk assessment every 90 days",
+      "Embedded evaluators’ prompt notice of violations and of incidents that have happened or are imminent",
+      "Embedded evaluators’ incident investigation reports",
+      "Whistleblower disclosures from developers’ staff, contractors and board members"
+     ],
+     "can": [
+      "Set up and lead the California Frontier AI Preparedness Center by January 1, 2028, to run the Act and to collect and publish information on catastrophic risk",
+      "Recommend up to 10 frontier AI safety officers for the Governor to appoint",
+      "Write a statewide strategy for assessing and reducing catastrophic risk",
+      "Set up a frontier AI response team to detect and respond to catastrophic risk",
+      "Recommend that the Governor declare a state of emergency over catastrophic risk, when it believes one is needed",
+      "Assign embedded evaluators to each large frontier developer, with access to its staff, computing, facilities and models, and remove or replace them",
+      "Require an evaluator to investigate a critical safety incident",
+      "Issue emergency orders to stop a model’s research, development, use or release, contain an incident, disclose information, or give an evaluator access",
+      "Write binding regulations to carry out the law, including adding new incident types and dangerous capabilities",
+      "Set up a process for ordering a developer to fix problems; it would not be available until Cal OES writes the regulations for it",
+      "Send anything it receives to the Attorney General"
+     ],
+     "limits": [
+      "Cannot collect penalties itself; only the Attorney General can, in court"
+     ],
+     "public": [
+      "Its yearly anonymized incident report would continue",
+      "Developers would publish each report sent to Cal OES within 30 days, with redactions",
+      "Evaluators would publish their final reports and incident investigations"
+     ],
+     "notes": [],
+     "penalty": false
+    },
+    {
+     "law_id": "ca_sb27",
+     "summary": "Would receive unredacted monthly reports, and review a new cap on the compute the largest developers use for frontier R&D",
+     "receives": [
+      "The unredacted version of any monthly frontier visibility report that a developer redacts. Developers publish these reports on their own websites; each covers the top model’s capabilities, a staff survey on how AI affects research productivity, and how computing power is split between serving customers, safety, research and development, and other uses",
+      "Critical safety incident reports from more models: those above 10^25 operations"
+     ],
+     "can": [
+      "Review a new compute cap every 3 months, from July 1, 2027. From April 1, 2027, the bill would cap the share of computing power that the largest developers (those spending over $1 billion a year on frontier models) can use for research and development of frontier models. The share is still blank in the bill",
+      "Change, replace or add to that cap by regulation: limit how fast capabilities advance, limit compute or model use for frontier R&D, or require a minimum share of compute for safety",
+      "Require developers to provide any additional information that is “reasonably necessary” to conduct reviews",
+      "Add new items to monthly reporting requirements, and change the categories developers use to break down their compute use",
+      "Share what it receives with the Governor, the Attorney General, the federal government or another state agency, if they keep it confidential",
+      "Publish what it receives in aggregate, without naming any developer"
+     ],
+     "limits": [
+      "No power to order a fix or shutdown of a specific model",
+      "Must keep what it receives confidential, unless the developer publishes it or Cal OES releases it in aggregate",
+      "Cannot collect penalties itself; only the Attorney General can, in court"
+     ],
+     "public": [
+      "Cal OES may publish aggregated information",
+      "Developers would publish monthly frontier visibility reports from May 5, 2027"
+     ],
+     "notes": [],
+     "penalty": false
+    }
+   ]
+  },
+  {
+   "id": "ca-ag",
+   "name": "California Attorney General",
+   "short": "California Attorney General",
+   "place": "California",
+   "about": "California’s chief law officer. Brings civil cases to collect penalties.",
+   "sort": 2,
+   "laws": [
+    {
+     "law_id": "ca_sb53",
+     "summary": "Sues for penalties, as the only enforcer",
+     "receives": [
+      "Whistleblower disclosures from developers’ employees"
+     ],
+     "can": [
+      "Sue for a civil penalty when a large developer fails to report, fails to publish a required document, makes a false statement, or does not follow its own framework",
+      "Share incident and whistleblower reports with the Legislature, the Governor, the federal government or other state agencies",
+      "Publish a yearly anonymized report on whistleblower disclosures, starting January 1, 2027"
+     ],
+     "limits": [
+      "The penalty section names large frontier developers only"
+     ],
+     "public": [
+      "A yearly report on whistleblower disclosures"
+     ],
+     "notes": [
+      "It is the only enforcer of SB 53."
+     ],
+     "penalty": true
+    },
+    {
+     "law_id": "ca_ab1",
+     "summary": "Would sue any frontier developer for penalties, charged per day",
+     "receives": [
+      "Reports passed on by Cal OES"
+     ],
+     "can": [
+      "Recover penalties in court",
+      "Recover penalties from any frontier developer, not only large ones, for any breach of the Act"
+     ],
+     "limits": [],
+     "public": [],
+     "notes": [
+      "It would be the only body able to recover penalties."
+     ],
+     "penalty": true
+    },
+    {
+     "law_id": "ca_sb27",
+     "summary": "Would sue for penalties and court orders",
+     "receives": [
+      "Reports passed on by Cal OES"
+     ],
+     "can": [
+      "Recover penalties in court",
+      "Ask a court to order a developer to comply"
+     ],
+     "limits": [],
+     "public": [],
+     "notes": [
+      "It would be the only body able to recover penalties."
+     ],
+     "penalty": true
+    },
+    {
+     "law_id": "ca_sb13",
+     "summary": "Would sue for penalties",
+     "receives": [
+      "Suspected violations referred by the Government Operations Agency"
+     ],
+     "can": [
+      "Recover penalties in court"
+     ],
+     "limits": [
+      "The penalty amount is left blank in the bill"
+     ],
+     "public": [],
+     "notes": [],
+     "penalty": true
+    },
+    {
+     "law_id": "ca_sb11",
+     "summary": "Would sue developers that break the pause",
+     "receives": [],
+     "can": [
+      "Sue a developer that breaks the pause on automated self-improvement",
+      "Notify the Franchise Tax Board after a final judgment, which ends the developer’s R&D tax credit"
+     ],
+     "limits": [],
+     "public": [],
+     "notes": [],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "ca-govops",
+   "name": "California Government Operations Agency",
+   "short": "Government Operations Agency",
+   "place": "California",
+   "about": "The state agency that oversees California’s technology and operations departments. Under existing law it designates independent verification organizations and is setting up a registry of AI auditors.",
+   "sort": 3,
+   "laws": [
+    {
+     "law_id": "ca_ab1",
+     "summary": "Would be consulted when Cal OES assigns embedded evaluators",
+     "receives": [],
+     "can": [
+      "Advise Cal OES on which embedded evaluators to assign to each large developer"
+     ],
+     "limits": [],
+     "public": [],
+     "notes": [
+      "From December 1, 2027, embedded evaluators would have to be AI auditors registered with the agency."
+     ],
+     "penalty": false
+    },
+    {
+     "law_id": "ca_sb13",
+     "summary": "Would set standards and receive verification reports",
+     "receives": [
+      "Unredacted evaluation reports sent directly by each developer’s independent verification organization, covering safety, misuse, major incidents and emergency shutdown tests",
+      "A signed statement from a senior official of the developer with each report",
+      "Each developer’s disclosure of how it uses AI to build AI, including recursive self-improvement, and how much of its development is automated",
+      "Prompt notice from a verification organization when a developer cannot show adequate safeguards for recursive self-improvement"
+     ],
+     "can": [
+      "Set outcome, practice and security standards for frontier models",
+      "Set the contract terms between developers and verification organizations",
+      "Refer suspected violations to the Attorney General",
+      "Write binding regulations",
+      "Publish redacted versions of the reports"
+     ],
+     "limits": [
+      "No power to order a fix or shutdown",
+      "Cannot collect penalties itself; only the Attorney General can"
+     ],
+     "public": [
+      "The agency or the verification organization may publish redacted versions of the reports"
+     ],
+     "notes": [],
+     "penalty": false
+    },
+    {
+     "law_id": "ca_sb11",
+     "summary": "Would decide when a developer’s pause can end",
+     "receives": [],
+     "can": [
+      "End the pause for a developer by certifying to the Legislature that the developer can monitor and control AI systems used to build more advanced AI",
+      "The certification needs a check by an independent verification organization"
+     ],
+     "limits": [
+      "Cannot impose the pause; it applies by law, not by agency order",
+      "The pause covers only developers incorporated or headquartered in California"
+     ],
+     "public": [
+      "Its certifications go to the Legislature"
+     ],
+     "notes": [
+      "No reports go to the agency under this bill."
+     ],
+     "penalty": false
+    }
+   ]
+  },
+  {
+   "id": "ny-dfs",
+   "name": "New York Department of Financial Services, frontier AI oversight office",
+   "short": "DFS oversight office",
+   "place": "New York",
+   "about": "A new office inside New York’s financial regulator, set up by the RAISE Act.",
+   "sort": 4,
+   "laws": [
+    {
+     "law_id": "ny_raise",
+     "summary": "Receives incident reports, writes rules and keeps a registry of developers",
+     "receives": [
+      "Incident reports",
+      "Quarterly risk summaries",
+      "The disclosure statement each developer files before operating"
+     ],
+     "can": [
+      "Write rules",
+      "Keep a registry of large frontier developers and charge them for its costs",
+      "Share reports with other government bodies, including the Attorney General",
+      "Fine $1,000 a day for not filing a disclosure statement"
+     ],
+     "limits": [
+      "Cannot request, audit or inspect anything beyond the required filings",
+      "Cannot order a fix or a shutdown",
+      "No independent audit of developers is required"
+     ],
+     "public": [
+      "A public list of registered developers",
+      "A yearly anonymized report with recommendations, starting January 1, 2028"
+     ],
+     "notes": [],
+     "penalty": false
+    }
+   ]
+  },
+  {
+   "id": "ny-ag",
+   "name": "New York Attorney General",
+   "short": "New York Attorney General",
+   "place": "New York",
+   "about": "New York’s chief law officer.",
+   "sort": 5,
+   "laws": [
+    {
+     "law_id": "ny_raise",
+     "summary": "Sues for penalties",
+     "receives": [
+      "Reports shared by the DFS oversight office"
+     ],
+     "can": [
+      "Sue for civil penalties"
+     ],
+     "limits": [
+      "The penalty section names large frontier developers only"
+     ],
+     "public": [],
+     "notes": [
+      "There are no private lawsuits under the Act."
+     ],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "il-iema",
+   "name": "Illinois Emergency Management Agency and Office of Homeland Security",
+   "short": "IEMA-OHS",
+   "place": "Illinois",
+   "about": "Illinois’s emergency management and homeland security agency.",
+   "sort": 6,
+   "laws": [
+    {
+     "law_id": "il_sb315",
+     "summary": "Receives incident, risk and audit reports, and keeps a public registry",
+     "receives": [
+      "Incident reports",
+      "Risk summaries",
+      "Independent audit reports",
+      "Disclosure statements"
+     ],
+     "can": [
+      "Keep a public registry of filers",
+      "Fine $1,000 a day for disclosure-statement violations",
+      "With the Attorney General, accept a federal regime as a substitute, but only if it includes third-party audits"
+     ],
+     "limits": [
+      "We found no power to order a fix or a shutdown",
+      "Other penalties are for the Attorney General to seek"
+     ],
+     "public": [
+      "A public list of filers",
+      "Public audit summaries",
+      "A yearly anonymized report with recommended updates, starting January 1, 2029"
+     ],
+     "notes": [
+      "Published frameworks and audits do not start until January 1, 2028."
+     ],
+     "penalty": false
+    }
+   ]
+  },
+  {
+   "id": "il-ag",
+   "name": "Illinois Attorney General",
+   "short": "Illinois Attorney General",
+   "place": "Illinois",
+   "about": "Illinois’s chief law officer.",
+   "sort": 7,
+   "laws": [
+    {
+     "law_id": "il_sb315",
+     "summary": "Receives incident and audit reports, and sues for penalties",
+     "receives": [
+      "Incident reports",
+      "Audit reports"
+     ],
+     "can": [
+      "Sue for civil penalties",
+      "With IEMA-OHS, accept a federal regime as a substitute, but only if it includes third-party audits"
+     ],
+     "limits": [
+      "We found no power to order a fix or a shutdown"
+     ],
+     "public": [],
+     "notes": [
+      "There are no private lawsuits under the Act."
+     ],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "eu-ai-office",
+   "name": "EU AI Office (European Commission)",
+   "short": "EU AI Office",
+   "place": "European Union",
+   "about": "The part of the European Commission that oversees general-purpose AI models.",
+   "sort": 8,
+   "laws": [
+    {
+     "law_id": "eu_aia",
+     "summary": "Receives serious incident reports, and can evaluate, restrict and fine",
+     "receives": [
+      "Serious incident reports"
+     ],
+     "can": [
+      "Request documents and information",
+      "Run its own evaluations of a model, including through its interface or source code",
+      "Require the provider to take measures",
+      "Restrict, withdraw or recall a model from the EU market",
+      "Fine the provider"
+     ],
+     "limits": [
+      "The detailed day counts for reporting sit in a voluntary Code of Practice",
+      "Models used only inside a company are generally outside the rules"
+     ],
+     "public": [
+      "No routine public incident report"
+     ],
+     "notes": [
+      "National authorities also receive reports where relevant."
+     ],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "ma-ag",
+   "name": "Massachusetts Attorney General",
+   "short": "Massachusetts Attorney General",
+   "place": "Massachusetts",
+   "about": "Massachusetts’s chief law officer.",
+   "sort": 9,
+   "laws": [
+    {
+     "law_id": "ma_s3228",
+     "summary": "Would receive incident reports and enforce with penalties",
+     "receives": [
+      "Incident reports"
+     ],
+     "can": [
+      "Enforce with civil penalties"
+     ],
+     "limits": [
+      "We did not confirm any power to investigate or order a fix"
+     ],
+     "public": [
+      "Not confirmed"
+     ],
+     "notes": [
+      "The provision dies if it is not passed by January 5, 2027."
+     ],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "us-commerce",
+   "name": "U.S. Department of Commerce",
+   "short": "Department of Commerce",
+   "place": "United States",
+   "about": "The federal department that two proposed bills would make the home for AI incident reports.",
+   "sort": 10,
+   "laws": [
+    {
+     "law_id": "us_hr9477",
+     "summary": "Would receive incident reports",
+     "receives": [
+      "Incident reports"
+     ],
+     "can": [],
+     "limits": [
+      "We did not confirm other agency powers, or who would enforce the penalties"
+     ],
+     "public": [
+      "Not confirmed"
+     ],
+     "notes": [],
+     "penalty": true
+    },
+    {
+     "law_id": "us_frontier",
+     "summary": "Would receive incident reports, under a new Under Secretary",
+     "receives": [
+      "Incident reports"
+     ],
+     "can": [],
+     "limits": [
+      "We did not confirm the exact incident definition, the deadline or other agency powers"
+     ],
+     "public": [
+      "Not confirmed"
+     ],
+     "notes": [
+      "Reports would go to a new Under Secretary for AI Security.",
+      "The bill would also stop states from adding new duties on frontier transparency, audits and incident reporting."
+     ],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "us-caisi",
+   "name": "Center for AI Standards and Innovation (CAISI)",
+   "short": "CAISI",
+   "place": "United States",
+   "about": "A Commerce Department center for AI testing. The SAFE AI Act draft would make it a separate unit with a Senate-confirmed director.",
+   "sort": 11,
+   "laws": [
+    {
+     "law_id": "us_safe_ai",
+     "summary": "Would receive incident reports within 72 hours, examine developers and set penalties",
+     "receives": [
+      "Incident reports, within 72 hours"
+     ],
+     "can": [
+      "Pass reports to Congress, within 7 days for weight access or crossed capability thresholds",
+      "Pass reports to agencies such as CISA within 24 hours",
+      "Examine a developer for cause after an incident report, with examiners stationed on site",
+      "Require reports, records and access to model weights, and issue subpoenas",
+      "Order a developer to halt work beyond its own safety limits, require a safety case, and tighten reporting",
+      "Set penalties"
+     ],
+     "limits": [
+      "Penalties come only after a findings letter and a chance to fix the problem",
+      "Unpaid penalties are collected by the Attorney General, not CAISI",
+      "An emergency halt or recall is ordered by the Commerce Secretary, not CAISI; it lapses after 72 hours unless a court extends it, for up to 90 days",
+      "Most of the oversight sections would end after 10 years unless renewed"
+     ],
+     "public": [
+      "Incident reports would be confidential and exempt from public records requests",
+      "They could be shared with Congress, courts and states under agreements"
+     ],
+     "notes": [
+      "This is a discussion draft, not yet introduced."
+     ],
+     "penalty": true
+    }
+   ]
+  },
+  {
+   "id": "us-ai-safety-board",
+   "name": "AI Safety Board (Department of Commerce)",
+   "short": "AI Safety Board",
+   "place": "United States",
+   "about": "A board the AI Risk Management and Security Act would create at Commerce.",
+   "sort": 12,
+   "laws": [
+    {
+     "law_id": "us_armsa",
+     "summary": "Role not confirmed",
+     "receives": [],
+     "can": [],
+     "limits": [
+      "We did not confirm whether reports would go to the board, or its powers"
+     ],
+     "public": [],
+     "notes": [
+      "The bill would create the board and require safety plans and incident reports.",
+      "A request to pass it by unanimous consent was blocked on September 29, 2026."
+     ],
+     "penalty": false
+    }
+   ]
+  }
+ ],
+ "meta": [
+  {
+   "label": "Compiled",
+   "value": "2026-12-10"
+  },
+  {
+   "label": "How",
+   "value": "Compiled by Claude from each law’s text; grouped by agency."
+  }
+ ]
+}

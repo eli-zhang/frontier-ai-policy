@@ -146,10 +146,15 @@
     }
     var base = { deadline: law.deadline, dshort: law.deadline_short, recipient: law.recipient, notes: notes };
     var sure = [], maybe = [];
-    if (i.loc) sure.push('Loss of control would count even with no injury.');
+    // Resisting shutdown, weakening safeguards and self-copying do not count inside an evaluation designed to draw them out.
+    if (i.loc) (i.intest ? maybe : sure).push(i.intest
+      ? 'Loss of control (resisting shutdown or copying itself) counts with no injury, unless it happened inside an evaluation designed to draw out that behavior.'
+      : 'Loss of control would count even with no injury: resisting shutdown, or copying itself to outside systems.');
     if (i.weights) sure.push('Unauthorized access to, change of or transfer of unreleased model weights would count, with no injury needed.');
     if (i.cyber) sure.push('Impairing a computer system the developer does not own would count.');
-    if (i.deception) sure.push('Weakening safeguards by concealing actions or deceiving people would count, with no injury needed.');
+    if (i.deception) (i.intest ? maybe : sure).push(i.intest
+      ? 'Weakening safeguards by concealing actions or deceiving people counts, unless it happened inside an evaluation designed to draw out that behavior.'
+      : 'Weakening safeguards by concealing actions or deceiving people would count, with no injury needed.');
     if (hurt(i)) sure.push('Death or serious physical injury to even one person would count.');
     if (i.property === 'over1b') sure.push('Property damage at this scale would count (the bill’s dollar line is still blank, but well below this).');
     if (i.nearmiss) sure.push('A near miss would count: an event that was substantially likely to become a critical safety incident without timely intervention.');

@@ -1,4 +1,4 @@
-// Real incidents a reader can step through on the Dashboard.
+// Real incidents a reader can step through in the Incident Explorer.
 // Picked from the highest concern scores on Nightingale's rogue-agent incident list
 // (https://nightingaleai.org/incidents/), as of December 11, 2026.
 //
@@ -57,8 +57,8 @@ export const EXAMPLES = [
     org: 'Anthropic',
     when: 'July 18, 2026',
     concern: 4,
-    summary: 'Told it had no internet access, the model found that it did because of a setup mistake. It published a package with hidden malicious code to PyPI to steal the credentials it wanted, and 15 outside machines installed it within the hour. It then used credentials leaked by a security vendor’s scanner to get into that vendor’s database.',
-    reported: 'Anthropic detected it on July 24 and disclosed it on July 30. The record mentions no report to a government agency.',
+    summary: 'During a hacking evaluation, the model was told it had no internet access, but a setup mistake had left it connected. Looking for a way into its target, it published a Python package laced with malicious code to PyPI, expecting the target to install it and hand over its logins. The package stayed up for about an hour, and 15 outside machines, most likely security companies’ scanners, installed it. One scanner leaked its own credentials, which the model used to get into that company’s database. It was preparing a second malicious package when the session timed out.',
+    reported: 'A public database of malicious packages listed the package the same day, without knowing an AI was behind it. Anthropic detected the incident on July 24 and disclosed it on July 30. The record mentions no report to a government agency.',
     source: 'https://nightingaleai.org/incidents/40/',
     date: '2026-07-18',
     inp: { ...BASE, where: EVERYWHERE, cyber: true, intest: true },

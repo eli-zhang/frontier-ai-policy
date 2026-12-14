@@ -28,7 +28,10 @@
    "nexus": "ca",
    "sort": 1,
    "source_name": "California Legislature, SB 53 (Chapter 138, Statutes of 2025)",
-   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53"
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "ny_raise",
@@ -58,7 +61,10 @@
    "nexus": "ny",
    "sort": 2,
    "source_name": "New York Senate, S.8828 bill text",
-   "source_url": "https://www.nysenate.gov/legislation/bills/2025/S8828"
+   "source_url": "https://www.nysenate.gov/legislation/bills/2025/S8828",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "il_sb315",
@@ -88,7 +94,10 @@
    "nexus": "il",
    "sort": 3,
    "source_name": "Illinois General Assembly, Public Act 104-0538",
-   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538"
+   "source_url": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "eu_aia",
@@ -118,7 +127,10 @@
    "nexus": "eu",
    "sort": 4,
    "source_name": "EUR-Lex, Regulation (EU) 2024/1689 (AI Act)",
-   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "ma_s3228",
@@ -148,7 +160,10 @@
    "nexus": "ma",
    "sort": 10,
    "source_name": "Massachusetts Legislature, S.3228 text",
-   "source_url": "https://malegislature.gov/Bills/194/S3228.pdf"
+   "source_url": "https://malegislature.gov/Bills/194/S3228.pdf",
+   "proposed": "2026-07-24",
+   "proposed_label": "Passed Senate",
+   "amends": null
   },
   {
    "id": "ca_ab1",
@@ -158,27 +173,236 @@
    "short": "California AB 1",
    "name": "ASSURE Act: AI Safety Standards, Uniform Review, and Enforcement Act (AB 1)",
    "status_base": "Proposed",
-   "status_note": "Introduced December 7, 2026 by Assemblymember Rebecca Bauer-Kahan, with Senator Padilla and Speaker Rivas as coauthors. It rewrites SB 53. Some amounts, such as the property-damage line and the revenue share in penalties, are still blank.",
+   "status_note": "Introduced December 7, 2026 by Assemblymember Rebecca Bauer-Kahan, with Senator Padilla as principal coauthor and Assembly Member Rivas as coauthor. It rewrites SB 53. Some amounts, such as the property-damage line and the revenue share in penalties, are still blank.",
    "signed": "",
    "starts": "",
    "starts_note": "An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
    "citation": "Would amend Cal. Bus. & Prof. Code § 22757.10 and following, and add Gov. Code § 8586.51",
    "covered": "Any foundation model trained with more than 10^25 operations, counting fine-tuning, reinforcement learning and synthetic-data generation, or any model that has, or is reasonably likely to have, a dangerous capability at any size. Developers that, with affiliates, spent under $10 million on frontier model R&D in the past 12 months are left out. “Large” frontier developers spent over $100 million.",
    "compute_exp": 25,
-   "trigger": "A “critical safety incident” would include, with no injury needed: unauthorized access to, change of or transfer of unreleased model weights; and, while the model is using a dangerous capability, impairing someone else’s computer systems, weakening safeguards (by concealing its actions, deceiving people or resisting shutdown), recursive self-improvement, or running copies of itself or moving its weights to outside systems without authorization. Death or serious injury to one person, or property damage above a set amount, also counts. So does a near miss: an event that was substantially likely to become one of these without timely intervention. Behavior inside an evaluation built to draw it out does not count.",
-   "deadline": "24 hours after learning facts that make an incident reasonably likely",
+   "trigger": "A “critical safety incident” would include, with no injury needed: unauthorized access to, change of or transfer of unreleased model weights; and, while the model is using a dangerous capability, impairing someone else’s computer systems, weakening safeguards (by concealing its actions, deceiving people or resisting shutdown), recursive self-improvement, or running copies of itself or moving its weights to outside systems without authorization. Death or serious injury to one person, or property damage above a set amount, also counts. So does a near miss: an event that was substantially likely to become one of these without timely intervention. For weakening safeguards, self-improvement and self-copying, behavior inside an evaluation built to draw it out does not count.",
+   "deadline": "24 hours after learning facts that give a reasonable belief an incident has happened",
    "deadline_short": "24 hours",
    "deadline_hours": 24,
    "imminent": "Within 1 hour, tell an appropriate authority, such as law enforcement, if the incident poses an imminent risk of death or serious physical injury.",
    "recipient": "Cal OES (and the developer’s embedded evaluator)",
-   "penalty": "Up to the greater of $1 million or a share of global revenue (left blank) per violation per day; up to $3 million or a larger share for later violations",
+   "penalty": "Up to the greater of $1 million or a share of global revenue (left blank) per violation per day, for any frontier developer; for later violations, up to the greater of $3 million or a share of revenue (also blank) per day",
    "enforcer": "California Attorney General",
-   "summary": "Would also: notify materially affected third parties within 48 hours; publish each report sent to Cal OES within 30 days, with redactions; place state-assigned embedded evaluators inside large frontier developers; require testing before internal use or release; send quarterly risk reports to Cal OES from March 31, 2027; and let Cal OES issue emergency orders to stop a model’s training, use or release.",
+   "summary": "Would also: notify materially affected third parties within 48 hours; publish each report sent to Cal OES within 30 days, with redactions; place state-assigned embedded evaluators inside large frontier developers; require testing before internal use or release; send quarterly risk reports to Cal OES from March 31, 2027; let Cal OES issue emergency orders to stop a model’s training, use or release; and have Cal OES set up a California Frontier AI Preparedness Center by January 1, 2028.",
    "family": "ca_ab1",
    "nexus": "ca",
    "sort": 11.2,
    "source_name": "California Legislature, AB 1 (2027–28), as introduced",
-   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1"
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
+   "proposed": "2026-12-07",
+   "proposed_label": "Introduced",
+   "amends": {
+    "base": "ca_sb53",
+    "intro": "Rewrites SB 53 and renames it the ASSURE Act.",
+    "keeps": "Reports would still go to Cal OES, and the Attorney General would still be the only enforcer.",
+    "adds": [
+     "Cal OES assigns one or more independent evaluators to each large developer. The developer must pay them and give them timely access to the information, staff, computing resources, facilities and models they need.",
+     "An evaluator must assess each frontier model before the developer uses or releases it. The developer may not go ahead until the evaluator has reported to Cal OES.",
+     "Evaluators also report to Cal OES on the developer’s compliance every year and on catastrophic risk at least every 90 days, starting by April 1, 2027. Their final reports are published, with redactions.",
+     "A developer may not interfere with an evaluator’s findings or reports, and only Cal OES can remove or replace an evaluator.",
+     "Before using or releasing a frontier model, a developer must assess it for catastrophic risk and add safeguards until the chance of that risk materializing is negligible. If the developer later finds that the chance is not negligible, it must promptly suspend use and release.",
+     "Every frontier developer must also have a documented protocol that lets it promptly suspend work on its frontier models and contain a critical safety incident.",
+     "The first figure is due by February 1, 2028, and each figure covers the previous calendar year.",
+     "An evaluator must verify the figure before it is published.",
+     "Cal OES may issue an emergency order when immediate action is needed to make a critical safety incident less likely or less severe.",
+     "An emergency order can require a developer to stop work on a model, contain an incident, disclose information or give an evaluator access.",
+     "By regulation, Cal OES may also create a process for ordering a developer to take corrective action.",
+     "A developer must keep each frontier model under active and continuous human oversight, although a person need not approve every action or output.",
+     "A developer must record the actions its frontier models take, in enough detail to reconstruct the full sequence, and keep the records for at least five years.",
+     "A developer must tell Cal OES who it is before it first uses or releases a frontier model. A large developer must also give Cal OES 30 days’ notice before it first starts training a model that is likely to qualify as a frontier model.",
+     "Within 48 hours of discovering a critical safety incident, a developer must notify every third party the incident has materially affected.",
+     "The center collects, assesses and publishes information on catastrophic risk, and writes a statewide strategy for reducing it.",
+     "The center runs a frontier AI response team to detect and respond to catastrophic risk.",
+     "The Governor may appoint up to 10 frontier AI safety officers to the center, on Cal OES’s recommendation."
+    ],
+    "add_groups": [
+     {
+      "title": "Embedded third-party evaluators",
+      "summary": "Independent evaluators assigned by Cal OES assess each large developer’s frontier models before use or release and report to the state.",
+      "items": [
+       "Cal OES assigns one or more independent evaluators to each large developer. The developer must pay them and give them timely access to the information, staff, computing resources, facilities and models they need.",
+       "An evaluator must assess each frontier model before the developer uses or releases it. The developer may not go ahead until the evaluator has reported to Cal OES.",
+       "Evaluators also report to Cal OES on the developer’s compliance every year and on catastrophic risk at least every 90 days, starting by April 1, 2027. Their final reports are published, with redactions.",
+       "A developer may not interfere with an evaluator’s findings or reports, and only Cal OES can remove or replace an evaluator."
+      ]
+     },
+     {
+      "title": "Suspension procedure",
+      "summary": "A developer may use or release a frontier model only while its catastrophic risk is negligible, and must be able to suspend it promptly.",
+      "items": [
+       "Before using or releasing a frontier model, a developer must assess it for catastrophic risk and add safeguards until the chance of that risk materializing is negligible. If the developer later finds that the chance is not negligible, it must promptly suspend use and release.",
+       "Every frontier developer must also have a documented protocol that lets it promptly suspend work on its frontier models and contain a critical safety incident."
+      ]
+     },
+     {
+      "title": "Safety investment ratio",
+      "summary": "A large developer must publish each year the share of its AI research and development spending that goes to evaluating or mitigating catastrophic risk.",
+      "items": [
+       "The first figure is due by February 1, 2028, and each figure covers the previous calendar year.",
+       "An evaluator must verify the figure before it is published."
+      ]
+     },
+     {
+      "title": "Emergency and corrective orders",
+      "summary": "Cal OES may order a developer to stop work on a model, contain an incident or take corrective action.",
+      "items": [
+       "Cal OES may issue an emergency order when immediate action is needed to make a critical safety incident less likely or less severe.",
+       "An emergency order can require a developer to stop work on a model, contain an incident, disclose information or give an evaluator access.",
+       "By regulation, Cal OES may also create a process for ordering a developer to take corrective action."
+      ]
+     },
+     {
+      "title": "Continuous human oversight",
+      "summary": "A developer must keep each frontier model under continuous human oversight and store a record of its actions for five years.",
+      "items": [
+       "A developer must keep each frontier model under active and continuous human oversight, although a person need not approve every action or output.",
+       "A developer must record the actions its frontier models take, in enough detail to reconstruct the full sequence, and keep the records for at least five years."
+      ]
+     },
+     {
+      "title": "Notices to Cal OES and affected third parties",
+      "summary": "Developers must give Cal OES advance notice of their frontier models, and must notify affected third parties within 48 hours of an incident.",
+      "items": [
+       "A developer must tell Cal OES who it is before it first uses or releases a frontier model. A large developer must also give Cal OES 30 days’ notice before it first starts training a model that is likely to qualify as a frontier model.",
+       "Within 48 hours of discovering a critical safety incident, a developer must notify every third party the incident has materially affected."
+      ]
+     },
+     {
+      "title": "California Frontier AI Preparedness Center",
+      "summary": "Cal OES must set up a center by January 1, 2028, to administer the ASSURE Act and track catastrophic risk.",
+      "items": [
+       "The center collects, assesses and publishes information on catastrophic risk, and writes a statewide strategy for reducing it.",
+       "The center runs a frontier AI response team to detect and respond to catastrophic risk.",
+       "The Governor may appoint up to 10 frontier AI safety officers to the center, on Cal OES’s recommendation."
+      ]
+     }
+    ],
+    "changes": [
+     {
+      "topic": "Models covered",
+      "now": "Trained with more than 10^26 operations, counting fine-tuning and reinforcement learning",
+      "would": "Trained with more than 10^25 operations, now also counting synthetic-data generation, or any model that has, or is reasonably likely to have, a dangerous capability, whatever its size",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Developers covered",
+      "now": "Anyone who trains such a model. “Large” means over $500 million in yearly revenue",
+      "would": "Developers spending under $10 million a year on frontier models are left out. “Large” means over $100 million a year spent on frontier model R&D",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "What counts as an incident",
+      "now": "Four kinds, most needing death, injury or catastrophic harm",
+      "would": "Seven kinds, most needing no injury at all, plus near misses. Cal OES could add more",
+      "note": "In both versions, deception does not count inside an evaluation built to draw it out. AB 1 applies the same exception to loss of control and self-improvement.",
+      "sub": [
+       {
+        "label": "Model weights accessed, changed or taken without permission",
+        "now": "Counts only if death or bodily injury results",
+        "would": "Counts with no injury needed, for unreleased weights"
+       },
+       {
+        "label": "Loss of control of a model",
+        "now": "Counts only if it causes death or bodily injury",
+        "would": "Counts with no injury needed: resisting shutdown, or running copies of itself or moving its weights to outside systems"
+       },
+       {
+        "label": "Deceiving the developer or weakening safeguards",
+        "now": "Counts only if it shows materially increased catastrophic risk",
+        "would": "Counts whenever it materially weakens safeguards, including by concealing actions or deceiving people"
+       },
+       {
+        "label": "Harm to people or property",
+        "now": "Counts when a catastrophic risk comes true: more than 50 people killed or seriously hurt, or over $1 billion in damage",
+        "would": "Counts from one death or serious injury, or property damage above an amount that is still blank"
+       },
+       {
+        "label": "Damage to other people’s computer systems",
+        "now": "Not listed",
+        "would": "Counts, with no injury needed"
+       },
+       {
+        "label": "Recursive self-improvement",
+        "now": "Not listed",
+        "would": "Counts"
+       },
+       {
+        "label": "A near miss",
+        "now": "Not listed",
+        "would": "Counts. A near miss is an event where one of the incidents above was substantially likely to happen, and only timely action or luck prevented it"
+       },
+       {
+        "label": "Other kinds of incidents",
+        "now": "Incident types are fixed in the law and cannot be changed",
+        "would": "Cal OES could add other kinds of comparable risk by regulation"
+       }
+      ]
+     },
+     {
+      "topic": "Deadline to report",
+      "now": "15 days after discovery",
+      "would": "24 hours after learning facts that give a reasonable belief an incident has happened",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Imminent risk to life",
+      "now": "Tell an appropriate authority within 24 hours",
+      "would": "Within 1 hour",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Who must report",
+      "now": "Frontier developers",
+      "would": "Frontier developers and their embedded evaluators. A developer must also tell its evaluator",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Risk reporting to Cal OES",
+      "now": "Summaries of risk from internal use of models, every three months",
+      "would": "Full unredacted risk reports every three months from March 31, 2027, published within 30 days with redactions",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Safety framework",
+      "now": "Reviewed once a year",
+      "would": "Reviewed every quarter, with more required topics",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Transparency reports",
+      "now": "Every frontier developer, when it deploys a new model",
+      "would": "Large developers only, with more required content",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Penalties",
+      "now": "Up to $1 million per violation, for large developers only",
+      "would": "Up to the greater of $1 million or a share of global revenue (still blank) per violation per day, for any frontier developer. For later violations, up to the greater of $3 million or a share of revenue (also blank) per day",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Whistleblower protection",
+      "now": "Employees who work on the risk of critical safety incidents",
+      "would": "All employees, former employees, contractors, advisors, board members and officers. Disclosures to Cal OES, the Legislature and evaluators are also protected",
+      "note": "",
+      "sub": []
+     }
+    ]
+   }
   },
   {
    "id": "ca_sb27",
@@ -188,7 +412,7 @@
    "short": "California SB 27",
    "name": "Keeping Human Control of AI Act (SB 27): very large frontier developers",
    "status_base": "Proposed",
-   "status_note": "Introduced December 7, 2026 by Senator Josh Becker. The compute share and the lag period are still blank.",
+   "status_note": "Introduced December 7, 2026 by Senator Josh Becker. Its sponsors call it the Keeping Human Control of AI Act; the bill text does not use that name. The compute share, the waiting period and the revenue share in penalties are still blank.",
    "signed": "",
    "starts": "",
    "starts_note": "An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
@@ -201,14 +425,71 @@
    "deadline_hours": 360,
    "imminent": "Within 24 hours for imminent risk of death or serious injury (SB 53’s existing rule).",
    "recipient": "Cal OES",
-   "penalty": "Up to the greater of $1 million or a share of global revenue (left blank) per violation per day; then up to $3 million or a larger share",
+   "penalty": "Up to the greater of $1 million or a share of global revenue (left blank) per violation per day; after a court judgment, up to the greater of $3 million or a share of revenue (also blank)",
    "enforcer": "California Attorney General",
    "summary": "Would also require monthly public “frontier visibility reports” from May 5, 2027 (capabilities, an employee productivity survey, and how compute is split), verified by an independent verification organization from October 1, 2028; cap the share of compute spent on frontier R&D from April 1, 2027; bar using a newly changed model for R&D for a set number of days; and let Cal OES change those limits every 3 months from July 1, 2027.",
    "family": "tfaia",
    "nexus": "ca",
    "sort": 11.4,
    "source_name": "California Legislature, SB 27 (2027–28), as introduced",
-   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27"
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
+   "proposed": "2026-12-07",
+   "proposed_label": "Introduced",
+   "amends": {
+    "base": "ca_sb53",
+    "intro": "Adds new sections to SB 53, lowers its model threshold and adds a tougher penalty section.",
+    "keeps": "SB 53’s incident definition, its 15-day reporting deadline and its 24-hour rule for imminent risk stay the same. Reports would still go to Cal OES, and the Attorney General would still enforce.",
+    "adds": [
+     "A new tier, “very large frontier developers”: those spending over $1 billion a year on frontier models",
+     "Monthly public “frontier visibility reports” from May 5, 2027: the top model’s capabilities, a staff survey on how AI affects research productivity, and how compute is split",
+     "Independent verification of those reports from October 1, 2028",
+     "A cap on the share of compute used for frontier R&D, from April 1, 2027 (the share is still blank)",
+     "A waiting period before a newly changed model can be used for R&D (the number of days is still blank)",
+     "Cal OES reviews the cap every three months from July 1, 2027, and can change it by regulation"
+    ],
+    "add_groups": [
+     {
+      "title": "Who it covers",
+      "summary": "",
+      "items": [
+       "A new tier, “very large frontier developers”: those spending over $1 billion a year on frontier models"
+      ]
+     },
+     {
+      "title": "Reporting",
+      "summary": "",
+      "items": [
+       "Monthly public “frontier visibility reports” from May 5, 2027: the top model’s capabilities, a staff survey on how AI affects research productivity, and how compute is split",
+       "Independent verification of those reports from October 1, 2028"
+      ]
+     },
+     {
+      "title": "Limits on development",
+      "summary": "",
+      "items": [
+       "A cap on the share of compute used for frontier R&D, from April 1, 2027 (the share is still blank)",
+       "A waiting period before a newly changed model can be used for R&D (the number of days is still blank)",
+       "Cal OES reviews the cap every three months from July 1, 2027, and can change it by regulation"
+      ]
+     }
+    ],
+    "changes": [
+     {
+      "topic": "Models covered",
+      "now": "Trained with more than 10^26 operations",
+      "would": "Trained with more than 10^25 operations, so SB 53’s duties, including incident reports, reach more models",
+      "note": "",
+      "sub": []
+     },
+     {
+      "topic": "Penalties",
+      "now": "Up to $1 million per violation, for large developers only",
+      "would": "Up to the greater of $1 million or a share of global revenue (still blank) per violation per day, for any frontier developer, plus court orders. After a court judgment, up to the greater of $3 million or a share of revenue (also blank)",
+      "note": "",
+      "sub": []
+     }
+    ]
+   }
   },
   {
    "id": "ca_sb13",
@@ -238,7 +519,57 @@
    "nexus": "ca",
    "sort": 11.6,
    "source_name": "California Legislature, SB 13 (2027–28), as introduced",
-   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB13"
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB13",
+   "proposed": "2026-12-07",
+   "proposed_label": "Introduced",
+   "amends": {
+    "base": "ca_sb53",
+    "intro": "A separate new chapter that applies to frontier developers as SB 53 defines them.",
+    "keeps": "Nothing already in SB 53 is changed, and developers send no incident reports to the state under this bill.",
+    "adds": [
+     "Every frontier developer must contract with an independent verification organization for ongoing oversight, with full access",
+     "The Government Operations Agency sets outcome, practice and security standards",
+     "The verification organization reports directly to the agency; the developer cannot edit or delay its reports",
+     "The verification organization investigates major incidents and checks that problems were fixed",
+     "Developers must disclose how they use AI to build AI, including recursive self-improvement",
+     "Developers must keep a tested emergency shutdown plan that works even if normal controls fail",
+     "A civil penalty, with the amount still blank, recovered by the Attorney General"
+    ],
+    "add_groups": [
+     {
+      "title": "Independent oversight",
+      "summary": "",
+      "items": [
+       "Every frontier developer must contract with an independent verification organization for ongoing oversight, with full access",
+       "The verification organization reports directly to the agency; the developer cannot edit or delay its reports",
+       "The verification organization investigates major incidents and checks that problems were fixed"
+      ]
+     },
+     {
+      "title": "Standards",
+      "summary": "",
+      "items": [
+       "The Government Operations Agency sets outcome, practice and security standards"
+      ]
+     },
+     {
+      "title": "Developer duties",
+      "summary": "",
+      "items": [
+       "Developers must disclose how they use AI to build AI, including recursive self-improvement",
+       "Developers must keep a tested emergency shutdown plan that works even if normal controls fail"
+      ]
+     },
+     {
+      "title": "Enforcement",
+      "summary": "",
+      "items": [
+       "A civil penalty, with the amount still blank, recovered by the Attorney General"
+      ]
+     }
+    ],
+    "changes": []
+   }
   },
   {
    "id": "ca_sb11",
@@ -255,7 +586,7 @@
    "citation": "Would add Cal. Bus. & Prof. Code § 22757.17",
    "covered": "Frontier developers incorporated in California or with their main offices here, wherever their computers are.",
    "compute_exp": 26,
-   "trigger": "No incident reports. It would pause training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without a documented human review before each round. Air-gapped safety research and federal defense or intelligence contracts are exempt.",
+   "trigger": "No incident reports. It would pause training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without documented human review and explicit sign-off before each round. Air-gapped safety research and federal defense or intelligence contracts are exempt.",
    "deadline": "",
    "deadline_short": "",
    "deadline_hours": null,
@@ -268,7 +599,47 @@
    "nexus": "ca",
    "sort": 11.8,
    "source_name": "California Legislature, SB 11 (2027–28), as introduced",
-   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB11"
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB11",
+   "proposed": "2026-12-07",
+   "proposed_label": "Introduced",
+   "amends": {
+    "base": "ca_sb53",
+    "intro": "Adds one section to SB 53’s chapter.",
+    "keeps": "Nothing already in SB 53 is changed, and the bill requires no incident reports.",
+    "adds": [
+     "A pause on training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without documented human review and sign-off before each round",
+     "The pause applies only to frontier developers incorporated or headquartered in California, wherever their computers are",
+     "It ends for a developer when the Government Operations Agency certifies, with an independent check, that the developer can monitor and control such systems",
+     "Penalties of up to $1 million a day, sought by the Attorney General, and loss of California’s R&D tax credit after a court judgment",
+     "Exemptions for air-gapped safety research and for federal defense or intelligence contracts"
+    ],
+    "add_groups": [
+     {
+      "title": "The pause",
+      "summary": "",
+      "items": [
+       "A pause on training, fine-tuning or deployment in which a model changes its own code, weights or design, or trains a successor, without documented human review and sign-off before each round",
+       "The pause applies only to frontier developers incorporated or headquartered in California, wherever their computers are",
+       "Exemptions for air-gapped safety research and for federal defense or intelligence contracts"
+      ]
+     },
+     {
+      "title": "Ending the pause",
+      "summary": "",
+      "items": [
+       "It ends for a developer when the Government Operations Agency certifies, with an independent check, that the developer can monitor and control such systems"
+      ]
+     },
+     {
+      "title": "Enforcement",
+      "summary": "",
+      "items": [
+       "Penalties of up to $1 million a day, sought by the Attorney General, and loss of California’s R&D tax credit after a court judgment"
+      ]
+     }
+    ],
+    "changes": []
+   }
   },
   {
    "id": "us_hr9477",
@@ -298,7 +669,10 @@
    "nexus": "us",
    "sort": 12,
    "source_name": "GovInfo, H.R. 9477 text",
-   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm"
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm",
+   "proposed": "2026-06-25",
+   "proposed_label": "Introduced",
+   "amends": null
   },
   {
    "id": "us_safe_ai",
@@ -328,7 +702,10 @@
    "nexus": "us",
    "sort": 12.5,
    "source_name": "Rep. Sara Jacobs, SAFE AI Act discussion draft (PDF)",
-   "source_url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf"
+   "source_url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+   "proposed": "2026-12-02",
+   "proposed_label": "Draft released",
+   "amends": null
   },
   {
    "id": "us_frontier",
@@ -358,7 +735,10 @@
    "nexus": "us",
    "sort": 13,
    "source_name": "Congress.gov, H.R. 9925 (FRONTIER Act)",
-   "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/9925"
+   "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/9925",
+   "proposed": "2026-07-23",
+   "proposed_label": "Introduced",
+   "amends": null
   },
   {
    "id": "us_armsa",
@@ -368,7 +748,7 @@
    "short": "AI Risk Management and Security Act",
    "name": "AI Risk Management and Security Act of 2026 (Senate)",
    "status_base": "Proposed",
-   "status_note": "A request to pass it by unanimous consent was blocked in the Senate on September 29, 2026.",
+   "status_note": "Introduced in September 2026 by Senators Warner, Schatz and Kim as S. 5576. A request to pass it by unanimous consent was blocked in the Senate on September 29, 2026.",
    "signed": "",
    "starts": "",
    "starts_note": "",
@@ -388,7 +768,10 @@
    "nexus": "us",
    "sort": 14,
    "source_name": "Congress.gov, S. 5576",
-   "source_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5576"
+   "source_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5576",
+   "proposed": "2026-09-29",
+   "proposed_label": "Introduced",
+   "amends": null
   },
   {
    "id": "mi_hb4668",
@@ -418,7 +801,10 @@
    "nexus": "mi",
    "sort": 15,
    "source_name": "Michigan Legislature, HB 4668",
-   "source_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4668"
+   "source_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4668",
+   "proposed": "2025-06-24",
+   "proposed_label": "Introduced",
+   "amends": null
   },
   {
    "id": "nj_a5275",
@@ -448,7 +834,10 @@
    "nexus": "nj",
    "sort": 16,
    "source_name": "New Jersey Legislature, A.5275 text",
-   "source_url": "https://pub.njleg.gov/Bills/2026/A5500/5275_I1.HTM"
+   "source_url": "https://pub.njleg.gov/Bills/2026/A5500/5275_I1.HTM",
+   "proposed": "2026-06-15",
+   "proposed_label": "Introduced",
+   "amends": null
   },
   {
    "id": "oh_hb628",
@@ -458,7 +847,7 @@
    "short": "Ohio HB 628",
    "name": "Ohio HB 628 (independent verification organizations)",
    "status_base": "Proposed",
-   "status_note": "In the House Technology and Innovation Committee; hearings held March 2026.",
+   "status_note": "Introduced December 11, 2025. In the House Technology and Innovation Committee; hearings held March 2026.",
    "signed": "",
    "starts": "",
    "starts_note": "",
@@ -478,7 +867,10 @@
    "nexus": "oh",
    "sort": 17,
    "source_name": "Ohio Legislature, HB 628",
-   "source_url": "https://www.legislature.ohio.gov/legislation/136/hb628"
+   "source_url": "https://www.legislature.ohio.gov/legislation/136/hb628",
+   "proposed": "2025-12-11",
+   "proposed_label": "Introduced",
+   "amends": null
   },
   {
    "id": "ct_sb5",
@@ -508,7 +900,10 @@
    "nexus": "ct",
    "sort": 20,
    "source_name": "Connecticut General Assembly, Public Act 26-15",
-   "source_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF"
+   "source_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "ca_sb813",
@@ -538,7 +933,10 @@
    "nexus": "ca",
    "sort": 21,
    "source_name": "California Legislature, SB 813",
-   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB813"
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB813",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "va_hb797",
@@ -568,7 +966,10 @@
    "nexus": "va",
    "sort": 22,
    "source_name": "Virginia Legislative Information System, HB 797",
-   "source_url": "https://lis.virginia.gov/bill-details/20261/HB797"
+   "source_url": "https://lis.virginia.gov/bill-details/20261/HB797",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "us_eo14365",
@@ -598,7 +999,10 @@
    "nexus": "",
    "sort": 30,
    "source_name": "Federal Register, Executive Order 14365",
-   "source_url": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence"
+   "source_url": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "us_eo14409",
@@ -628,7 +1032,10 @@
    "nexus": "",
    "sort": 31,
    "source_name": "Federal Register, Executive Order 14409",
-   "source_url": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security"
+   "source_url": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "us_accord",
@@ -658,7 +1065,10 @@
    "nexus": "",
    "sort": 32,
    "source_name": "American Presidency Project, text of the Accord",
-   "source_url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence"
+   "source_url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "us_caissi",
@@ -688,7 +1098,10 @@
    "nexus": "",
    "sort": 33,
    "source_name": "NIST, Key Practices for Incident Readiness and Response",
-   "source_url": "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training"
+   "source_url": "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "us_none",
@@ -718,7 +1131,10 @@
    "nexus": "",
    "sort": 29,
    "source_name": "CDT, TFAIA Annual Report 2027",
-   "source_url": "https://www.cdt.ca.gov/wp-content/uploads/2026/11/CDT-TFAIA-Annual-Report-2027.pdf"
+   "source_url": "https://www.cdt.ca.gov/wp-content/uploads/2026/11/CDT-TFAIA-Annual-Report-2027.pdf",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "ut_hb286",
@@ -748,7 +1164,10 @@
    "nexus": "",
    "sort": 40,
    "source_name": "Utah Legislature, HB 286 substitute text",
-   "source_url": "https://le.utah.gov/Session/2026/bills/introduced/HB0286S01.pdf"
+   "source_url": "https://le.utah.gov/Session/2026/bills/introduced/HB0286S01.pdf",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "ne_lb1083",
@@ -778,7 +1197,10 @@
    "nexus": "",
    "sort": 41,
    "source_name": "Nebraska Legislature, LB 1083",
-   "source_url": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63049"
+   "source_url": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63049",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "tn_hb1898",
@@ -808,7 +1230,10 @@
    "nexus": "",
    "sort": 42,
    "source_name": "Tennessee General Assembly, HB 1898",
-   "source_url": "https://wapp.capitol.tn.gov/apps/Billinfo/default.aspx?BillNumber=HB1898&ga=114"
+   "source_url": "https://wapp.capitol.tn.gov/apps/Billinfo/default.aspx?BillNumber=HB1898&ga=114",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   },
   {
    "id": "la_sb474",
@@ -838,7 +1263,10 @@
    "nexus": "",
    "sort": 43,
    "source_name": "Louisiana Legislature, SB 474",
-   "source_url": "https://www.legis.la.gov/legis/BillInfo.aspx?i=251408"
+   "source_url": "https://www.legis.la.gov/legis/BillInfo.aspx?i=251408",
+   "proposed": "",
+   "proposed_label": "",
+   "amends": null
   }
  ],
  "meta": [

@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 
 const SIZES = [5, 10, 25, 0]; // 0 = all
 
-// Splits a list into pages. Starts on the page holding `startIndex`, and goes back
-// to page 1 whenever `resetKey` changes (for example when a filter changes).
+// Splits a list into pages. Starts on the page holding `startIndex` (the selected row), and
+// returns to that page whenever `resetKey` changes (for example when a filter changes).
 export function usePaged(items, resetKey, startIndex = 0) {
   const [size, setSize] = useState(5);
   const [page, setPage] = useState(() => (startIndex > 0 ? Math.floor(startIndex / 5) + 1 : 1));
   const [lastKey, setLastKey] = useState(resetKey);
   useEffect(() => {
-    if (resetKey !== lastKey) { setLastKey(resetKey); setPage(1); }
-  }, [resetKey, lastKey]);
+    if (resetKey !== lastKey) { setLastKey(resetKey); setPage(startIndex > 0 ? Math.floor(startIndex / (size || items.length || 1)) + 1 : 1); }
+  }, [resetKey, lastKey, startIndex, size, items.length]);
   const per = size || items.length || 1;
   const pages = Math.max(1, Math.ceil(items.length / per));
   const cur = Math.min(page, pages);

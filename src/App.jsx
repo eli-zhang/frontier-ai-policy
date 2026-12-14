@@ -17,23 +17,28 @@ export default function App() {
   const { page, sub } = useRoute();
   const [asof, setAsof] = useState(todayIso);
   const [showPending, setShowPending] = useState(false);
+  // Which proposed bills the Agency powers page includes. null means all of them.
+  const [bills, setBills] = useState(null);
+  // The Laws page's status filter lives here so the home page notice can open the page on "Proposed".
+  const [lawsStatus, setLawsStatus] = useState('all');
+  const exploreBills = () => { setShowPending(true); setBills(null); setLawsStatus('pending'); };
   const [inp, setInp] = useState(START);
   const shared = { asof, showPending, sub };
   const body = {
-    home: <HomePage {...shared} setAsof={setAsof} inp={inp} setInp={setInp} />,
+    home: <HomePage {...shared} setAsof={setAsof} inp={inp} setInp={setInp} onExploreBills={exploreBills} />,
     timeline: <TimelinePage {...shared} />,
-    laws: <LawsPage {...shared} />,
+    laws: <LawsPage {...shared} status={lawsStatus} setStatus={setLawsStatus} setShowPending={setShowPending} />,
     filings: <FilingsPage {...shared} />,
-    agencies: <AgenciesPage {...shared} />,
+    agencies: <AgenciesPage {...shared} setShowPending={setShowPending} bills={bills} setBills={setBills} />,
     sources: <SourcesPage {...shared} />
   }[page];
   return (
     <>
       <ScrollToTop page={page} />
       <NavBar page={page} />
-      {page !== 'sources' && page !== 'filings' && (
+      {page !== 'sources' && page !== 'filings' && page !== 'agencies' && (
         <div className="ctl-band"><div className="ctl-band-in">
-          <ControlBar asof={asof} setAsof={setAsof} showPending={showPending} setShowPending={setShowPending} noDate={page === 'agencies'} />
+          <ControlBar asof={asof} setAsof={setAsof} showPending={showPending} setShowPending={(v) => { setShowPending(v); setBills(null); }} noDate={page === 'agencies'} />
         </div></div>
       )}
       <main className="site">

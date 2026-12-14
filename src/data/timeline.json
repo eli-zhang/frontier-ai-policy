@@ -311,6 +311,16 @@
    "kind": "other"
   },
   {
+   "id": "t42",
+   "date": "2028-01-01",
+   "lane": "California",
+   "law_id": "ca_ab1",
+   "event": "AB 1: deadline for Cal OES to set up the California Frontier AI Preparedness Center, if enacted",
+   "status": "pending",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
+   "kind": "other"
+  },
+  {
    "id": "t39",
    "date": "2027-05-05",
    "lane": "California",
@@ -325,7 +335,7 @@
    "date": "2027-04-01",
    "lane": "California",
    "law_id": "ca_sb27",
-   "event": "SB 27 compute cap and deployment lag would begin, if enacted",
+   "event": "SB 27 compute cap and waiting period for newly changed models would begin, if enacted",
    "status": "pending",
    "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
    "kind": "effect"

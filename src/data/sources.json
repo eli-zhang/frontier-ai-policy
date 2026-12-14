@@ -142,7 +142,7 @@
    "title": "Rogue Agent Incident Dashboard",
    "publisher": "Nightingale",
    "url": "https://nightingaleai.org/incidents/",
-   "used_for": "Real incidents to step through on the Dashboard"
+   "used_for": "Real incidents to step through in the Incident Explorer"
   },
   {
    "id": "src13",
@@ -272,7 +272,7 @@
   },
   {
    "label": "How",
-   "value": "List of the documents read for this dashboard."
+   "value": "List of the documents read for this site."
   }
  ]
 }
