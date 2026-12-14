@@ -5,7 +5,7 @@ import { START } from './lib/start.js';
 import NavBar from './components/NavBar.jsx';
 import ControlBar from './components/ControlBar.jsx';
 import Footer from './components/Footer.jsx';
-import HomePage from './pages/HomePage.jsx';
+import ExplorerPage from './pages/ExplorerPage.jsx';
 import TimelinePage from './pages/TimelinePage.jsx';
 import LawsPage from './pages/LawsPage.jsx';
 import FilingsPage from './pages/FilingsPage.jsx';
@@ -16,20 +16,19 @@ import SourcesPage from './pages/SourcesPage.jsx';
 export default function App() {
   const { page, sub } = useRoute();
   const [asof, setAsof] = useState(todayIso);
-  const [showPending, setShowPending] = useState(false);
-  // Which proposed bills the Agency powers page includes. null means all of them.
-  const [bills, setBills] = useState(null);
-  // The Laws page's status filter lives here so the home page notice can open the page on "Proposed".
+  // Which proposed bills the Agency powers page includes: none to start with. null means all of them.
+  const [bills, setBills] = useState([]);
+  // The Laws page's status filter, and what its notice about the new bills does when followed.
   const [lawsStatus, setLawsStatus] = useState('all');
-  const exploreBills = () => { setShowPending(true); setBills(null); setLawsStatus('pending'); };
+  const exploreBills = () => setLawsStatus('pending');
   const [inp, setInp] = useState(START);
-  const shared = { asof, showPending, sub };
+  const shared = { asof, sub };
   const body = {
-    home: <HomePage {...shared} setAsof={setAsof} inp={inp} setInp={setInp} onExploreBills={exploreBills} />,
     timeline: <TimelinePage {...shared} />,
-    laws: <LawsPage {...shared} status={lawsStatus} setStatus={setLawsStatus} setShowPending={setShowPending} />,
+    laws: <LawsPage {...shared} status={lawsStatus} setStatus={setLawsStatus} onExploreBills={exploreBills} />,
+    explorer: <ExplorerPage {...shared} setAsof={setAsof} inp={inp} setInp={setInp} />,
     filings: <FilingsPage {...shared} />,
-    agencies: <AgenciesPage {...shared} setShowPending={setShowPending} bills={bills} setBills={setBills} />,
+    agencies: <AgenciesPage {...shared} bills={bills} setBills={setBills} />,
     sources: <SourcesPage {...shared} />
   }[page];
   return (
@@ -38,7 +37,7 @@ export default function App() {
       <NavBar page={page} />
       {page !== 'sources' && page !== 'filings' && page !== 'agencies' && (
         <div className="ctl-band"><div className="ctl-band-in">
-          <ControlBar asof={asof} setAsof={setAsof} showPending={showPending} setShowPending={(v) => { setShowPending(v); setBills(null); }} noDate={page === 'agencies'} />
+          <ControlBar asof={asof} setAsof={setAsof} />
         </div></div>
       )}
       <main className="site">

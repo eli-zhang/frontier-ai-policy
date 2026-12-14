@@ -158,7 +158,7 @@ function Check({ id, label, tip, inp, set }) {
   );
 }
 
-export default function Checker({ asof, setAsof, showPending, inp, setInp }) {
+export default function Checker({ asof, setAsof, inp, setInp }) {
   const [shown, setShown] = useState(false);
   const [exIndex, setExIndex] = useState(-1);
   const [exLoaded, setExLoaded] = useState(null);
@@ -186,7 +186,7 @@ export default function Checker({ asof, setAsof, showPending, inp, setInp }) {
     .slice().sort((a, b) => (isActive(b) ? 1 : 0) - (isActive(a) ? 1 : 0))
     .map((l) => ({ law: l, r: evaluate(l, full) }));
   const later = checkedPending().map((l) => ({ law: l, r: evaluate(l, full) }));
-  const visibleIds = now.concat(showPending ? later : []).map((x) => x.law.id);
+  const visibleIds = now.concat(later).map((x) => x.law.id);
   const allOpen = visibleIds.every((id) => openIds.has(id));
   return (
     <section className="fr-section" id="checker" aria-labelledby="checker-h">
@@ -259,7 +259,7 @@ export default function Checker({ asof, setAsof, showPending, inp, setInp }) {
               <div className="fr-reveal-in">
                 <p className="fr-field-label">Laws this will check</p>
                 <ul className="fr-reveal-list">
-                  {now.concat(showPending ? later : []).map(({ law }) => (
+                  {now.concat(later).map(({ law }) => (
                     <li key={law.id}>
                       <span className="fr-reveal-name">{law.short}</span>
                       <LawBadge law={law} asof={asof} />
@@ -274,19 +274,17 @@ export default function Checker({ asof, setAsof, showPending, inp, setInp }) {
               <div className="fr-res-bar">
                 <p className="fr-res-tally" role="status">
                   {tally(now)}
-                  {showPending && <><br />{tally(later, true)}</>}
+                  <br />{tally(later, true)}
                 </p>
                 <button type="button" className="fr-btn" onClick={() => setOpenIds(allOpen ? new Set() : new Set(visibleIds))}>
                   {allOpen ? 'Hide all information' : 'Show all information'}
                 </button>
               </div>
               <Groups items={now} openIds={openIds} toggle={toggle} />
-              {showPending && (
-                <div className="fr-cards fr-later">
-                  <h3 className="fr-h3">If proposed bills became law</h3>
-                  <Groups items={later} pending openIds={openIds} toggle={toggle} />
-                </div>
-              )}
+              <div className="fr-cards fr-later">
+                <h3 className="fr-h3">If proposed bills became law</h3>
+                <Groups items={later} pending openIds={openIds} toggle={toggle} />
+              </div>
             </>
           )}
         </div>

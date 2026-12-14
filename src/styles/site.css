@@ -346,6 +346,10 @@ a{color:var(--fr-primary)}
 .fr-dd-opt-label{flex:1}
 .fr-dd-opt-count{color:var(--color-fg-muted);font-size:12px;font-variant-numeric:tabular-nums}
 .fr-filters:has(.fr-dd-wrap){align-items:flex-end}
+/* A labelled dropdown in a filter row (Laws page: Status, Jurisdiction). */
+.fr-filters:has(.fr-filter-field){align-items:flex-end}
+.fr-filter-field{flex:0 1 220px;min-width:170px}
+@media (max-width:640px){.fr-filter-field{flex:1 1 150px;min-width:0}}
 @media (max-width:640px){.fr-dd-wrap{flex-basis:100%}}
 .fr-dates td:last-child{min-width:15em}
 .fr-fil-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;justify-content:space-between}
@@ -798,6 +802,11 @@ fieldset.fr-field{gap:10px}
 .fr-ag-sub.is-add .fr-ag-items li::marker{color:var(--c1);font-weight:600}
 .fr-ag-none{margin:0;font-size:14px;color:var(--color-fg-muted)}
 
+/* Laws page: short facts about a bill under its title, as label and value pairs. */
+.fr-facts{margin:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;font-size:14px;line-height:1.5}
+.fr-facts dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);padding-top:3px}
+.fr-facts dd{margin:0}
+
 /* Laws page: what an amending bill changes. Each rule is shown as "now" and under the bill. */
 .fr-chg-intro{margin:0;font-size:14px;line-height:1.55}
 .fr-chg{display:grid}
@@ -815,7 +824,7 @@ fieldset.fr-field{gap:10px}
 .fr-tl-prop{margin-right:10px}
 @media (min-width:900px){.fr-dates td:nth-child(2){white-space:nowrap}}
 
-/* Home page notice pointing to the new California bills: a slim strip with a navy rule. */
+/* Notice on the Laws page pointing to the new California bills: a slim strip with a navy rule. */
 .fr-notice{margin:0;padding:10px 16px;border:1px solid var(--color-border-line);border-left:3px solid var(--c1);background:var(--color-bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;font-size:14px;line-height:1.5}
 .fr-notice a{white-space:nowrap;font-weight:600}
 /* A rule broken into parts: indented, each part with its own now-and-then pair. */
@@ -837,3 +846,13 @@ fieldset.fr-field{gap:10px}
 .fr-add-group:last-child{padding-bottom:0}
 .fr-add-group h5{margin:0;font-size:14px;font-weight:600;line-height:1.4}
 .fr-add-sum{margin:0;font-size:14px;line-height:1.55;max-width:68ch}
+/* Bar pinned to the bottom of a narrow screen once a row is picked: it names what is showing in the
+   panel below the table and jumps to it. (The page already leaves room for the sticky header when scrolling.) */
+.fr-jump{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:var(--fr-navy);color:#FFFFFF;font-family:var(--font-anthropic-sans);box-shadow:0 -2px 8px rgb(0 0 0 / .18)}
+.fr-jump-text{margin:0;min-width:0;display:grid}
+.fr-jump-label{font-size:12px;line-height:1.4;color:#DFE1E2}
+.fr-jump-name{font-size:16px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fr-jump-btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#FFFFFF;color:#162E51;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fr-jump-btn:focus-visible{outline:3px solid var(--fr-gold);outline-offset:2px}
+.fr-inspector:focus:not(:focus-visible){outline:none}
+@media print{.fr-jump{display:none}}

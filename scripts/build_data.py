@@ -68,11 +68,14 @@ FOUR_PART = ("A “critical safety incident”. Four kinds count: (1) model weig
              "in a way that shows materially increased catastrophic risk.")
 
 def law(**k):
-    base = dict(id="", grp="", level="State", jurisdiction="", short="", name="", status_base="", status_note="",
+    base = dict(id="", grp="", level="State", jurisdiction="", short="", name="", status_base="", status_note="", facts=(),
                 signed="", starts="", starts_note="", citation="", covered="", compute_exp=None, trigger="",
                 deadline="", deadline_short="", deadline_hours=None, imminent="", recipient="", penalty="", enforcer="", summary="",
                 family="", nexus="", sort=0, source_name="", source_url="")
     base.update(k)
+    # facts: short (label, value) pairs shown under a bill's title on the Laws page, in place of its notes:
+    # when it was introduced, and a note on whether it is an urgency bill.
+    base["facts"] = [list(f) for f in base["facts"]]
     return base
 
 laws = [
@@ -141,8 +144,9 @@ laws = [
         family="tfaia", nexus="ma", sort=10, source_name="Massachusetts Legislature, S.3228 text", source_url=MA_BILL),
     law(id="ca_ab1", grp="pending", jurisdiction="California", short="California AB 1",
         name="ASSURE Act: AI Safety Standards, Uniform Review, and Enforcement Act (AB 1)", status_base="Proposed",
-        status_note="Introduced December 7, 2026 by Assemblymember Rebecca Bauer-Kahan, with Senator Padilla as principal coauthor and Assembly Member Rivas as coauthor. It rewrites SB 53. Some amounts, such as the property-damage line and the revenue share in penalties, are still blank.",
-        starts="", starts_note="An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
+        status_note="Introduced December 7, 2026. Some amounts, such as the property-damage line and the revenue share in penalties, are still blank.",
+        facts=[("Introduced", "December 7, 2026, by Assemblymember Rebecca Bauer-Kahan"),
+               ("Notes", "This is an urgency bill that takes effect as soon as it is signed. It needs a two-thirds vote in each house to pass.")],
         citation="Would amend Cal. Bus. & Prof. Code § 22757.10 and following, and add Gov. Code § 8586.51",
         covered="Any foundation model trained with more than 10^25 operations, counting fine-tuning, reinforcement learning and synthetic-data generation, or any model that has, or is reasonably likely to have, a dangerous capability at any size. Developers that, with affiliates, spent under $10 million on frontier model R&D in the past 12 months are left out. “Large” frontier developers spent over $100 million.",
         compute_exp=25,
@@ -155,8 +159,10 @@ laws = [
         family="ca_ab1", nexus="ca", sort=11.2, source_name="California Legislature, AB 1 (2027–28), as introduced", source_url=CA_AB1),
     law(id="ca_sb27", grp="pending", jurisdiction="California", short="California SB 27",
         name="Keeping Human Control of AI Act (SB 27): very large frontier developers", status_base="Proposed",
-        status_note="Introduced December 7, 2026 by Senator Josh Becker. Its sponsors call it the Keeping Human Control of AI Act; the bill text does not use that name. The compute share, the waiting period and the revenue share in penalties are still blank.",
-        starts="", starts_note="An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
+        status_note="Introduced December 7, 2026. The compute share, the waiting period and the revenue share in penalties are still blank.",
+        facts=[("Introduced", "December 7, 2026, by Senator Josh Becker"),
+               ("Notes", "This is an urgency bill that takes effect as soon as it is signed. It needs a two-thirds vote in each house to pass."),
+               ("Name", "“Keeping Human Control of AI Act” is its sponsors’ name. The bill text does not use it.")],
         citation="Would amend Cal. Bus. & Prof. Code § 22757.11 and add §§ 22757.20–22757.24",
         covered="Lowers SB 53’s “frontier model” line from 10^26 to 10^25 operations, so SB 53’s existing duties, including 15-day incident reports, would reach those models. Its new duties apply to “very large” frontier developers: over $1 billion a year on frontier model R&D, including staff pay and compute.",
         compute_exp=25,
@@ -169,7 +175,9 @@ laws = [
         family="tfaia", nexus="ca", sort=11.4, source_name="California Legislature, SB 27 (2027–28), as introduced", source_url=CA_SB27),
     law(id="ca_sb13", grp="pending", jurisdiction="California", short="California SB 13",
         name="AI Safety Act (SB 13): independent verification organizations", status_base="Proposed",
-        status_note="Introduced December 7, 2026 by Senator Jerry McNerney. A majority-vote bill, so it would normally take effect on January 1 after it is signed. The penalty amount is blank.",
+        status_note="Introduced December 7, 2026. The penalty amount is blank.",
+        facts=[("Introduced", "December 7, 2026, by Senator Jerry McNerney"),
+               ("Notes", "This is not an urgency bill. It needs a majority vote and would normally take effect on January 1 after it is signed.")],
         citation="Would add Cal. Gov. Code § 8898.5 and following",
         covered="Frontier developers as SB 53 defines them.",
         compute_exp=26,
@@ -179,8 +187,9 @@ laws = [
         family="info", nexus="ca", sort=11.6, source_name="California Legislature, SB 13 (2027–28), as introduced", source_url=CA_SB13),
     law(id="ca_sb11", grp="pending", jurisdiction="California", short="California SB 11",
         name="SB 11: moratorium on automated recursive self-improvement", status_base="Proposed",
-        status_note="Introduced December 7, 2026 by Senator Jerry McNerney.",
-        starts="", starts_note="An urgency bill: it would take effect as soon as it is signed. That needs a two-thirds vote in each house.",
+        status_note="Introduced December 7, 2026.",
+        facts=[("Introduced", "December 7, 2026, by Senator Jerry McNerney"),
+               ("Notes", "This is an urgency bill that takes effect as soon as it is signed. It needs a two-thirds vote in each house to pass.")],
         citation="Would add Cal. Bus. & Prof. Code § 22757.17",
         covered="Frontier developers incorporated in California or with their main offices here, wherever their computers are.",
         compute_exp=26,

@@ -8,7 +8,7 @@ export default function NavBar({ page }) {
   return (
     <header className="nav">
       <div className="nav-in">
-        <Link to="home" className="brand" onClick={() => setOpen(false)}>
+        <Link to="laws" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-name">Frontier AI Policy</span>
         </Link>
         <nav className="nav-links" aria-label="Pages">

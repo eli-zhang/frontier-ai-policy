@@ -1,7 +1,9 @@
+import { useRef, useState } from 'react';
 import { DATA, byId, lawGroup } from '../lib/model.js';
 import { ExtLink } from '../lib/util.jsx';
 import { LawBadge } from '../components/Bits.jsx';
 import { usePaged, Pager } from '../components/Pager.jsx';
+import JumpBar from '../components/JumpBar.jsx';
 import { replaceRoute, slugOf } from '../router.jsx';
 import agencies from '../data/agencies.json';
 
@@ -43,13 +45,10 @@ function lawsOf(agency, asof, picked) {
     .sort((a, b) => RANK[a.group] - RANK[b.group] || a.law.sort - b.law.sort);
 }
 
-export default function AgenciesPage({ sub, showPending, setShowPending, bills, setBills, asof }) {
-  // The picker and the site-wide "Show proposed bills" setting stay in step: none picked turns it off.
-  const picked = new Set(showPending ? (bills || BILLS.map((l) => l.id)) : []);
-  const setPicked = (next) => {
-    if (next.size === 0) { setShowPending(false); setBills(null); }
-    else { setBills(next.size === BILLS.length ? null : [...next]); setShowPending(true); }
-  };
+export default function AgenciesPage({ sub, bills, setBills, asof }) {
+  // Which proposed bills are ticked. None is ticked to start with; `bills` is null when all are.
+  const picked = new Set(bills || BILLS.map((l) => l.id));
+  const setPicked = (next) => setBills(next.size === BILLS.length ? null : [...next]);
 
   // Every agency is listed, so one that appears only in proposed bills can be opened and its bills ticked.
   // `bills` are the agency's proposed bills, ticked or not; `laws` are its enacted laws plus the ticked bills.
@@ -62,7 +61,11 @@ export default function AgenciesPage({ sub, showPending, setShowPending, bills, 
   const sel = rows.find((x) => x.a.id === sub)
     || rows.find((x) => x.a.laws.some((d) => slugOf(d.law_id) === sub && d.receives.length))
     || rows[0];
-  const pick = (x) => replaceRoute('agencies-' + x.a.id);
+  // On a phone the panel is below the table, so a pick is followed by a bar that jumps down to it.
+  const [rowPicked, setRowPicked] = useState(false);
+  const listRef = useRef(null);
+  const panelRef = useRef(null);
+  const pick = (x) => { setRowPicked(true); replaceRoute('agencies-' + x.a.id); };
   const pg = usePaged(rows, '', Math.max(0, rows.indexOf(sel)));
 
   const place = sel.a.place;
@@ -82,7 +85,7 @@ export default function AgenciesPage({ sub, showPending, setShowPending, bills, 
     <div className="fr-stack">
       <h1 className="fr-title">Agency powers</h1>
       <div className="fr-ledger-wrap">
-        <div className="fr-ledger-col">
+        <div className="fr-ledger-col" ref={listRef}>
           <div className="fr-scroll"><table className="fr-table fr-ledger fr-agencies">
             <thead><tr><th scope="col">Agency</th><th scope="col">Responsibilities</th></tr></thead>
             <tbody>{pg.rows.map((x) => (
@@ -107,7 +110,7 @@ export default function AgenciesPage({ sub, showPending, setShowPending, bills, 
           </table></div>
           <Pager p={pg} label="agencies" id="ag-pager" />
         </div>
-        <aside className="fr-card fr-inspector" aria-label="Selected agency">
+        <aside className="fr-card fr-inspector" aria-label="Selected agency" ref={panelRef} tabIndex={-1}>
           <header className="fr-insp-head">
             <div className="fr-insp-top"><span className="fr-eyebrow">{place.toUpperCase()}</span></div>
             <h3 className="fr-insp-title">{sel.a.name}</h3>
@@ -171,6 +174,7 @@ export default function AgenciesPage({ sub, showPending, setShowPending, bills, 
           </footer>}
         </aside>
       </div>
+      <JumpBar show={rowPicked} name={sel.a.short} label="Jump to agency info" listRef={listRef} panelRef={panelRef} />
     </div>
   );
 }

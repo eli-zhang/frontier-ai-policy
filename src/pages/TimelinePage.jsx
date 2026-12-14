@@ -164,8 +164,8 @@ function DateTable({ rows, past }) {
   );
 }
 
-export default function TimelinePage({ asof, showPending }) {
-  const rows = DATA.timeline.filter((r) => showPending || r.status !== 'pending').slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+export default function TimelinePage({ asof }) {
+  const rows = DATA.timeline.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const t = parseDate(asof);
   const next = rows.filter((r) => parseDate(r.date) >= t), past = rows.filter((r) => parseDate(r.date) < t);
   const [off, setOff] = useState(() => new Set());
@@ -186,7 +186,7 @@ export default function TimelinePage({ asof, showPending }) {
           <span><Swatch kind="signed" /> Signed</span>
           <span><Swatch kind="effect" /> Takes effect</span>
           <span><Swatch kind="other" /> Other step</span>
-          {showPending && <span><Swatch kind="effect" pending /> Proposed (dashed)</span>}
+          <span><Swatch kind="effect" pending /> Proposed (dashed)</span>
           <span>Numbers mark several dates close together</span>
         </p>
       </div>

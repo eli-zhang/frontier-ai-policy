@@ -26,7 +26,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Clean addresses on the live site; a VITE_ROUTER=hash build (artifact preview) uses #name.
 const HASH = process.argv.includes('--hash');
-const ROUTES = ['', 'timeline', 'laws', 'laws/il-sb315', 'laws/ca-ab1', 'filings', 'agencies', 'agencies/eu-aia', 'sources'];
+const ROUTES = ['', 'explorer', 'timeline', 'laws', 'laws/il-sb315', 'laws/ca-ab1', 'filings', 'agencies', 'agencies/eu-aia', 'sources'];
 const visit = (r) => {
   if (HASH) { w.location.hash = r.replace('/', '-'); return; }
   w.history.pushState(null, '', '/' + r);
@@ -42,6 +42,8 @@ const visit = (r) => {
     const title = h1 ? h1.textContent.trim() : '(no h1)';
     if (!h1) errors++;
     console.log(`/${r}: ${title}`);
+    // The root address is the Laws page.
+    if (r === '' && title !== 'Frontier AI Laws') { errors++; console.error('ERROR the home page is not the Laws page'); }
   }
   if (!HASH) {
     // Nav links must point at clean addresses and move without a reload.
@@ -57,8 +59,8 @@ const visit = (r) => {
     console.log('old #laws-ca-sb53 ->', w.location.pathname + w.location.hash);
     if (w.location.pathname !== '/laws/ca-sb53' || w.location.hash) errors++;
   }
-  // Open the checker results on the home page.
-  visit('');
+  // Open the checker results on the Incident Explorer page.
+  visit('explorer');
   await wait(60);
   const go = w.document.querySelector('.fr-btn-go');
   if (go) { go.click(); await wait(30); }

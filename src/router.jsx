@@ -1,4 +1,4 @@
-// A small router with clean addresses: /, /timeline, /laws, /laws/ca-sb53 and so on.
+// A small router with clean addresses: / (the Laws page), /laws/ca-sb53, /explorer, /timeline and so on.
 // Inside the code a route is still named "page" or "page-sub" (laws-ca-sb53);
 // toPath() turns that name into an address.
 //
@@ -7,14 +7,16 @@
 import { useEffect, useState } from 'react';
 
 export const PAGES = [
-  { id: 'home', label: 'Incident Explorer' },
+  { id: 'laws', label: 'Frontier AI Laws' },
+  { id: 'explorer', label: 'Incident Explorer' },
   { id: 'timeline', label: 'Timeline' },
-  { id: 'laws', label: 'Laws' },
   { id: 'filings', label: 'Required filings' },
   { id: 'agencies', label: 'Agency powers' },
   { id: 'sources', label: 'Sources' }
 ];
 const IDS = PAGES.map((p) => p.id);
+// The page shown at the site's root address.
+const HOME = 'laws';
 const EVT = 'fr-route';
 const HASH = import.meta.env.VITE_ROUTER === 'hash';
 
@@ -23,15 +25,18 @@ function split(name) {
   const dash = name.indexOf('-');
   const page = dash < 0 ? name : name.slice(0, dash);
   const sub = dash < 0 ? '' : name.slice(dash + 1);
-  if (page === 'checker') return { page: 'home', sub: 'checker' };
-  return IDS.includes(page) && page !== 'home' ? { page, sub } : { page: 'home', sub: '' };
+  // Old links to the checker, from when it was the home page.
+  if (page === 'checker') return { page: 'explorer', sub: '' };
+  return IDS.includes(page) ? { page, sub } : { page: HOME, sub: '' };
 }
 
 // Route name -> address.
 export function toPath(name) {
   const { page, sub } = split(String(name || ''));
-  if (HASH) return page === 'home' ? '#' : '#' + page + (sub ? '-' + sub : '');
-  return page === 'home' ? '/' : '/' + page + (sub ? '/' + sub : '');
+  // The home page with nothing selected is the root address; a selected law keeps /laws/<law>.
+  const home = page === HOME && !sub;
+  if (HASH) return home ? '#' : '#' + page + (sub ? '-' + sub : '');
+  return home ? '/' : '/' + page + (sub ? '/' + sub : '');
 }
 
 function readHash() {
@@ -48,7 +53,7 @@ function parse() {
     return split(old);
   }
   const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
-  if (!parts.length || parts[0] === 'index.html') return { page: 'home', sub: '' };
+  if (!parts.length || parts[0] === 'index.html') return { page: HOME, sub: '' };
   return split(parts[0] + (parts[1] ? '-' + parts[1] : ''));
 }
 
