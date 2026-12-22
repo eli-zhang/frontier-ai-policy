@@ -824,8 +824,8 @@ fieldset.fr-field{gap:10px}
 .fr-tl-prop{margin-right:10px}
 @media (min-width:900px){.fr-dates td:nth-child(2){white-space:nowrap}}
 
-/* Notice on the Laws page pointing to the new California bills: a slim strip with a navy rule. */
-.fr-notice{margin:0;padding:10px 16px;border:1px solid var(--color-border-line);border-left:3px solid var(--c1);background:var(--color-bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;font-size:14px;line-height:1.5}
+/* Notice on the Laws page pointing to the new California bills: yellow, like a law that requires a report in the Incident Explorer. */
+.fr-notice{margin:0;padding:10px 16px;border:2px solid var(--fr-gold);background:var(--fr-gold-bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;font-size:14px;line-height:1.5}
 .fr-notice a{white-space:nowrap;font-weight:600}
 /* A rule broken into parts: indented, each part with its own now-and-then pair. */
 .fr-chg-sub{display:grid;gap:10px;margin-top:4px;padding-left:12px;border-left:2px solid var(--color-border-line)}
